@@ -1,0 +1,17 @@
+.smrk-settings {
+  .smrk-bc-preview {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 8px 12px;
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  .smrk-bc-preview-text {
+    color: #50575e;
+  }
+}

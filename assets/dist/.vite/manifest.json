@@ -1,0 +1,83 @@
+{
+  "resources/js/admin.js": {
+    "file": "assets/admin-CzSk8tTJ.js",
+    "name": "admin",
+    "src": "resources/js/admin.js",
+    "isEntry": true,
+    "css": [
+      "assets/admin-CXJCP3cK.css"
+    ]
+  },
+  "resources/js/breadcrumbs-admin.js": {
+    "file": "assets/breadcrumbs-admin-BBaPBbyV.js",
+    "name": "breadcrumbs-admin",
+    "src": "resources/js/breadcrumbs-admin.js",
+    "isEntry": true,
+    "css": [
+      "assets/breadcrumbs-admin-DOPV39Y3.css"
+    ]
+  },
+  "resources/js/cookie-consent-admin.js": {
+    "file": "assets/cookie-consent-admin-DJ3Jon4p.js",
+    "name": "cookie-consent-admin",
+    "src": "resources/js/cookie-consent-admin.js",
+    "isEntry": true,
+    "css": [
+      "assets/cookie-consent-admin-ClbahsCh.css"
+    ]
+  },
+  "resources/js/cookie-consent.js": {
+    "file": "assets/cookie-consent-BUnYQFRn.js",
+    "name": "cookie-consent",
+    "src": "resources/js/cookie-consent.js",
+    "isEntry": true,
+    "css": [
+      "assets/cookie-consent-DRDZlMXm.css"
+    ]
+  },
+  "resources/js/duplicate-editor.js": {
+    "file": "assets/duplicate-editor-QgSQai31.js",
+    "name": "duplicate-editor",
+    "src": "resources/js/duplicate-editor.js",
+    "isEntry": true,
+    "css": [
+      "assets/duplicate-editor-DQscQaDf.css"
+    ]
+  },
+  "resources/js/media-folders.js": {
+    "file": "assets/media-folders-BjfZzQOx.js",
+    "name": "media-folders",
+    "src": "resources/js/media-folders.js",
+    "isEntry": true,
+    "css": [
+      "assets/media-folders-CFs9xMDM.css"
+    ]
+  },
+  "resources/js/reorder.js": {
+    "file": "assets/reorder-DsV1g-MW.js",
+    "name": "reorder",
+    "src": "resources/js/reorder.js",
+    "isEntry": true,
+    "css": [
+      "assets/reorder-CywvgvJi.css"
+    ]
+  },
+  "resources/js/seo-meta-box.js": {
+    "file": "assets/seo-meta-box-B2TaHs1A.js",
+    "name": "seo-meta-box",
+    "src": "resources/js/seo-meta-box.js",
+    "isEntry": true,
+    "css": [
+      "assets/seo-meta-box-FSzzjLiZ.css"
+    ]
+  },
+  "resources/js/seo-settings.js": {
+    "file": "assets/seo-settings-B0WFKTKS.js",
+    "name": "seo-settings",
+    "src": "resources/js/seo-settings.js",
+    "isEntry": true,
+    "css": [
+      "assets/seo-settings-DeS_ZBTk.css"
+    ]
+  }
+}

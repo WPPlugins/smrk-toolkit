@@ -1,0 +1,31 @@
+.smrk-seo-og-image {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-top: 6px;
+
+  img {
+    max-width: 200px;
+    height: auto;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+  }
+
+  .smrk-seo-og-image__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+}
+
+.smrk-seo-sitemap-url {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 16px;
+
+  input {
+    flex: 1 1 auto;
+    max-width: 480px;
+  }
+}

@@ -1,0 +1,2444 @@
+# Copyright (C) 2026 SMRK studio
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: SMRK Toolkit 1.0.4\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smrk-toolkit\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-07T07:22:25+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: smrk-toolkit\n"
+
+#. Plugin Name of the plugin
+#: smrk.php
+#: includes/Admin/views/settings-page.php:193
+#: includes/Settings.php:78
+msgid "SMRK Toolkit"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: smrk.php
+msgid "https://toolkit.smrkstudio.cz"
+msgstr ""
+
+#. Description of the plugin
+#: smrk.php
+msgid "A free modular WordPress toolkit — content duplication, manual ordering, search & replace, SEO, admin notice cleanup, redirects, Czech typography and more, each module switched on individually."
+msgstr ""
+
+#. Author of the plugin
+#: smrk.php
+msgid "SMRK studio"
+msgstr ""
+
+#. Author URI of the plugin
+#: smrk.php
+msgid "https://smrkstudio.cz"
+msgstr ""
+
+#: includes/Admin/MenuController.php:49
+#: includes/Admin/MenuController.php:50
+#: includes/Admin/views/settings-page.php:31
+#: includes/Admin/views/settings-page.php:75
+#: includes/Modules/Breadcrumbs/views/submenu.php:35
+#: includes/Modules/Cleanup/views/submenu.php:53
+#: includes/Modules/Seo/views/submenu.php:56
+msgid "Nastavení"
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:34
+#: includes/Modules/Breadcrumbs/BreadcrumbsModule.php:240
+#: includes/Modules/Cache/CacheModule.php:499
+#: includes/Modules/Cache/CacheModule.php:511
+#: includes/Modules/CleanFilenames/CleanFilenamesModule.php:140
+#: includes/Modules/CookieConsent/CookieConsentModule.php:780
+#: includes/Modules/CzechTypography/CzechTypographyModule.php:154
+#: includes/Modules/Duplicate/DuplicateModule.php:209
+#: includes/Modules/LoginPage/LoginPageModule.php:142
+#: includes/Modules/Reorder/ReorderModule.php:1154
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:96
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:142
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:181
+#: includes/Modules/Seo/SeoModule.php:356
+#: includes/Modules/SvgUpload/SvgUploadModule.php:348
+msgid "Nemáte oprávnění provést tuhle akci."
+msgstr ""
+
+#: includes/Admin/SettingsPage.php:45
+#: includes/Modules/AdminNotices/AdminNoticesModule.php:177
+#: includes/Modules/Backup/BackupModule.php:333
+#: includes/Modules/Breadcrumbs/BreadcrumbsModule.php:293
+#: includes/Modules/Cache/CacheModule.php:578
+#: includes/Modules/CleanFilenames/CleanFilenamesModule.php:108
+#: includes/Modules/Cleanup/CleanupModule.php:353
+#: includes/Modules/CookieConsent/CookieConsentModule.php:746
+#: includes/Modules/CzechTypography/CzechTypographyModule.php:175
+#: includes/Modules/Duplicate/DuplicateModule.php:220
+#: includes/Modules/LoginPage/LoginPageModule.php:216
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:413
+#: includes/Modules/Monitor404/Monitor404Module.php:195
+#: includes/Modules/Redirects/RedirectsModule.php:248
+#: includes/Modules/Reorder/ReorderModule.php:1273
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:345
+#: includes/Modules/Seo/SeoModule.php:412
+#: includes/Modules/SvgUpload/SvgUploadModule.php:378
+msgid "Nemáte oprávnění zobrazit tuto stránku."
+msgstr ""
+
+#: includes/Admin/views/settings-page-editor.php:20
+msgid "Zatím ti není povolena správa žádného modulu."
+msgstr ""
+
+#: includes/Admin/views/settings-page-editor.php:22
+msgid "Moduly, které smíš zobrazit a spravovat:"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:19
+msgid "Zapni si moduly, které chceš na tomhle webu používat."
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:22
+#: includes/Modules/Backup/views/submenu.php:27
+#: includes/Modules/Breadcrumbs/views/submenu.php:18
+#: includes/Modules/Cache/views/submenu.php:34
+#: includes/Modules/CleanFilenames/views/submenu.php:19
+#: includes/Modules/Cleanup/views/submenu.php:41
+#: includes/Modules/CookieConsent/views/submenu.php:70
+#: includes/Modules/CzechTypography/views/submenu.php:17
+#: includes/Modules/Duplicate/views/submenu.php:18
+#: includes/Modules/Reorder/views/submenu.php:19
+#: includes/Modules/Seo/views/submenu.php:26
+#: includes/Modules/SvgUpload/views/submenu.php:18
+msgid "Nastavení uloženo."
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:29
+msgid "Moduly"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:30
+msgid "Oprávnění"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:33
+#: includes/Modules/Breadcrumbs/views/submenu.php:36
+#: includes/Modules/Cache/views/submenu.php:54
+#: includes/Modules/CookieConsent/views/submenu.php:95
+msgid "Dokumentace"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:60
+msgid "Detekován konfliktní plugin — podrobnosti v nastavení modulu."
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:62
+msgid "Konflikt"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:67
+msgid "Detekován konfigurační stav, který stojí za pozornost — podrobnosti v nastavení modulu."
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:69
+msgid "Upozornění"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:82
+msgid "Zobrazit/skrýt v menu SMRK (modul zůstává aktivní)"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:111
+msgid "Viditelnost v menu SMRK a přístup role Editor (vidět a spravovat nastavení modulu, ne zapínání/vypínání zde na Rozcestníku) — u Editora nevyžaduje trvalou úpravu role, jde okamžitě vypnout."
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:125
+msgid "Zatím nemáš zapnutý žádný modul."
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:130
+msgid "Modul"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:131
+msgid "Viditelnost v menu"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:132
+msgid "Přístup pro Editora"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:157
+msgid "Zobrazit v menu"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:169
+msgid "Povolit"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:186
+msgid "Vlastní název"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:196
+msgid "Nahradí „SMRK“ v admin menu a v nadpisech všech modulových stránek. Prázdné pole = výchozí název."
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:200
+msgid "Poznámka o vývoji"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:204
+msgid "Skrýt „Vyvinulo SMRK studio ▲“ dole na téhle stránce"
+msgstr ""
+
+#: includes/Admin/views/settings-page.php:213
+#: includes/Modules/Backup/views/submenu.php:134
+#: includes/Modules/Breadcrumbs/views/submenu.php:76
+#: includes/Modules/Breadcrumbs/views/submenu.php:108
+#: includes/Modules/Breadcrumbs/views/submenu.php:189
+#: includes/Modules/Breadcrumbs/views/submenu.php:211
+#: includes/Modules/Cache/views/submenu.php:155
+#: includes/Modules/Cache/views/submenu.php:189
+#: includes/Modules/Cache/views/submenu.php:221
+#: includes/Modules/Cache/views/submenu.php:252
+#: includes/Modules/CleanFilenames/views/submenu.php:53
+#: includes/Modules/Cleanup/views/submenu.php:135
+#: includes/Modules/CookieConsent/views/submenu.php:573
+#: includes/Modules/CzechTypography/views/submenu.php:69
+#: includes/Modules/Duplicate/views/submenu.php:71
+#: includes/Modules/Reorder/views/submenu.php:171
+#: includes/Modules/Seo/views/submenu.php:141
+#: includes/Modules/Seo/views/submenu.php:188
+#: includes/Modules/SvgUpload/views/submenu.php:74
+msgid "Uložit nastavení"
+msgstr ""
+
+#. translators: %s: odkaz na smrkstudio.cz
+#: includes/Admin/views/settings-page.php:222
+#, php-format
+msgid "Vyvinulo %s ▲"
+msgstr ""
+
+#: includes/ModuleRegistry.php:42
+#: includes/Modules/Duplicate/DuplicateModule.php:36
+#: includes/Modules/Duplicate/DuplicateModule.php:48
+#: includes/Modules/Duplicate/views/submenu.php:15
+msgid "Duplikace"
+msgstr ""
+
+#: includes/ModuleRegistry.php:43
+#: includes/Modules/Duplicate/DuplicateModule.php:40
+msgid "Rychlé duplikování příspěvků a vlastních CPT vč. taxonomií a meta polí."
+msgstr ""
+
+#: includes/ModuleRegistry.php:48
+#: includes/Modules/Reorder/ReorderModule.php:77
+#: includes/Modules/Reorder/ReorderModule.php:89
+#: includes/Modules/Reorder/views/submenu.php:16
+msgid "Řazení"
+msgstr ""
+
+#: includes/ModuleRegistry.php:49
+#: includes/Modules/Reorder/ReorderModule.php:81
+msgid "Ruční řazení příspěvků a vlastních CPT přetažením."
+msgstr ""
+
+#: includes/ModuleRegistry.php:54
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:60
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:72
+#: includes/Modules/SearchReplace/views/submenu.php:18
+msgid "Search & Replace"
+msgstr ""
+
+#: includes/ModuleRegistry.php:55
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:64
+msgid "Hromadné vyhledání a nahrazení textu napříč databází, bezpečné pro serializovaná data."
+msgstr ""
+
+#: includes/ModuleRegistry.php:60
+#: includes/Modules/Seo/SeoModule.php:39
+#: includes/Modules/Seo/SeoModule.php:51
+#: includes/Modules/Seo/SeoModule.php:131
+#: includes/Modules/Seo/views/submenu.php:23
+msgid "SEO"
+msgstr ""
+
+#: includes/ModuleRegistry.php:61
+#: includes/Modules/Seo/SeoModule.php:43
+msgid "Základní SEO pole (title, popis, OG) a sitemapa pro projekty bez Rank Math/Yoast."
+msgstr ""
+
+#: includes/ModuleRegistry.php:66
+#: includes/Modules/AdminNotices/AdminNoticesModule.php:42
+#: includes/Modules/AdminNotices/AdminNoticesModule.php:54
+#: includes/Modules/AdminNotices/views/submenu.php:15
+msgid "Admin notices"
+msgstr ""
+
+#: includes/ModuleRegistry.php:67
+#: includes/Modules/AdminNotices/AdminNoticesModule.php:46
+msgid "Trvalé potlačení vybraných hlášek v administraci."
+msgstr ""
+
+#: includes/ModuleRegistry.php:72
+#: includes/Modules/Redirects/RedirectsModule.php:25
+#: includes/Modules/Redirects/RedirectsModule.php:37
+#: includes/Modules/Redirects/views/submenu.php:19
+msgid "Přesměrování"
+msgstr ""
+
+#: includes/ModuleRegistry.php:73
+#: includes/Modules/Redirects/RedirectsModule.php:29
+msgid "Vlastní přesměrování adres (301/302)."
+msgstr ""
+
+#: includes/ModuleRegistry.php:78
+#: includes/Modules/CleanFilenames/CleanFilenamesModule.php:33
+#: includes/Modules/CleanFilenames/CleanFilenamesModule.php:45
+#: includes/Modules/CleanFilenames/views/submenu.php:16
+msgid "Bezpečné názvy souborů"
+msgstr ""
+
+#: includes/ModuleRegistry.php:79
+#: includes/Modules/CleanFilenames/CleanFilenamesModule.php:37
+msgid "Automatický převod diakritiky a mezer v názvech nahrávaných souborů."
+msgstr ""
+
+#: includes/ModuleRegistry.php:84
+#: includes/Modules/CzechTypography/CzechTypographyModule.php:37
+#: includes/Modules/CzechTypography/CzechTypographyModule.php:49
+#: includes/Modules/CzechTypography/views/submenu.php:14
+msgid "Čeština: zalomení"
+msgstr ""
+
+#: includes/ModuleRegistry.php:85
+#: includes/Modules/CzechTypography/CzechTypographyModule.php:41
+msgid "Nedělitelné mezery za jednopísmennými předložkami a spojkami."
+msgstr ""
+
+#: includes/ModuleRegistry.php:90
+#: includes/Modules/LoginPage/LoginPageModule.php:36
+#: includes/Modules/LoginPage/LoginPageModule.php:48
+#: includes/Modules/LoginPage/views/submenu.php:17
+msgid "Login page"
+msgstr ""
+
+#: includes/ModuleRegistry.php:91
+#: includes/Modules/LoginPage/LoginPageModule.php:40
+msgid "Změna adresy přihlašovací stránky."
+msgstr ""
+
+#: includes/ModuleRegistry.php:96
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:40
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:52
+#: includes/Modules/MediaFolders/views/submenu.php:17
+msgid "Média adresáře"
+msgstr ""
+
+#: includes/ModuleRegistry.php:97
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:44
+msgid "Organizace Media Library do složek s drag & drop."
+msgstr ""
+
+#: includes/ModuleRegistry.php:102
+#: includes/Modules/Monitor404/Monitor404Module.php:44
+#: includes/Modules/Monitor404/Monitor404Module.php:56
+#: includes/Modules/Monitor404/views/submenu.php:15
+msgid "Monitor 404"
+msgstr ""
+
+#: includes/ModuleRegistry.php:103
+#: includes/Modules/Monitor404/Monitor404Module.php:48
+msgid "Přehled a sledování chyb 404 na webu."
+msgstr ""
+
+#: includes/ModuleRegistry.php:108
+#: includes/Modules/SvgUpload/SvgUploadModule.php:33
+#: includes/Modules/SvgUpload/SvgUploadModule.php:45
+#: includes/Modules/SvgUpload/views/submenu.php:15
+msgid "SVG upload"
+msgstr ""
+
+#: includes/ModuleRegistry.php:109
+#: includes/Modules/SvgUpload/SvgUploadModule.php:37
+msgid "Bezpečné nahrávání SVG souborů do médiatéky se sanitizací proti XSS."
+msgstr ""
+
+#: includes/ModuleRegistry.php:114
+#: includes/Modules/CookieConsent/CookieConsentModule.php:66
+#: includes/Modules/CookieConsent/CookieConsentModule.php:78
+#: includes/Modules/CookieConsent/views/submenu.php:67
+msgid "Cookies lišta"
+msgstr ""
+
+#: includes/ModuleRegistry.php:115
+#: includes/Modules/CookieConsent/CookieConsentModule.php:70
+msgid "GDPR lišta pro souhlas s cookies (vanilla-cookieconsent) — kategorie, barvy, texty po jazycích."
+msgstr ""
+
+#: includes/ModuleRegistry.php:120
+#: includes/Modules/Breadcrumbs/BreadcrumbsModule.php:32
+#: includes/Modules/Breadcrumbs/BreadcrumbsModule.php:44
+#: includes/Modules/Breadcrumbs/views/submenu.php:15
+msgid "Breadcrumbs"
+msgstr ""
+
+#: includes/ModuleRegistry.php:121
+#: includes/Modules/Breadcrumbs/BreadcrumbsModule.php:36
+msgid "Drobečková navigace — PHP funkce/shortcode s vlastními odkazy na taxonomie a archivní stránky per CPT."
+msgstr ""
+
+#: includes/ModuleRegistry.php:126
+#: includes/Modules/Backup/BackupModule.php:43
+#: includes/Modules/Backup/BackupModule.php:55
+#: includes/Modules/Backup/views/submenu.php:16
+msgid "Zálohování"
+msgstr ""
+
+#: includes/ModuleRegistry.php:127
+#: includes/Modules/Backup/BackupModule.php:47
+msgid "Zálohy databáze na klik i automaticky, s jednoduchou obnovou."
+msgstr ""
+
+#: includes/ModuleRegistry.php:132
+#: includes/Modules/Cleanup/CleanupModule.php:31
+#: includes/Modules/Cleanup/CleanupModule.php:43
+#: includes/Modules/Cleanup/views/submenu.php:13
+msgid "Cleanup"
+msgstr ""
+
+#: includes/ModuleRegistry.php:133
+#: includes/Modules/Cleanup/CleanupModule.php:35
+msgid "Bezpečné pročištění databáze — staré revize, koš, prošlé transients."
+msgstr ""
+
+#: includes/ModuleRegistry.php:138
+#: includes/Modules/Cache/CacheModule.php:42
+#: includes/Modules/Cache/CacheModule.php:54
+#: includes/Modules/Cache/views/submenu.php:17
+msgid "Cache Lite"
+msgstr ""
+
+#: includes/ModuleRegistry.php:139
+#: includes/Modules/Cache/CacheModule.php:46
+msgid "Lehká full-page HTML cache — bezpečné cachování, automatická invalidace, žádné CSS/JS/image optimalizace."
+msgstr ""
+
+#: includes/Modules/AdminNotices/views/submenu.php:18
+#: includes/Modules/LoginPage/views/submenu.php:20
+#: includes/Modules/Monitor404/views/submenu.php:18
+#: includes/Modules/Redirects/views/submenu.php:22
+msgid "Uloženo."
+msgstr ""
+
+#: includes/Modules/AdminNotices/views/submenu.php:22
+msgid "Historie i potlačené hlášky byly vymazány."
+msgstr ""
+
+#: includes/Modules/AdminNotices/views/submenu.php:28
+msgid "SMRK zachytává hlášky, které se v administraci zobrazí, a nabízí je tu k trvalému potlačení. Dole se objeví postupně — hlášku musíš nejdřív aspoň jednou vidět, aby se dostala do seznamu."
+msgstr ""
+
+#: includes/Modules/AdminNotices/views/submenu.php:31
+msgid "Pozor: potlačení může skrýt i důležité bezpečnostní/aktualizační upozornění — vybírej s rozvahou."
+msgstr ""
+
+#: includes/Modules/AdminNotices/views/submenu.php:36
+msgid "Zatím žádné hlášky nezachyceny — projdi si pár admin obrazovek a vrať se sem."
+msgstr ""
+
+#: includes/Modules/AdminNotices/views/submenu.php:44
+msgid "Potlačit"
+msgstr ""
+
+#: includes/Modules/AdminNotices/views/submenu.php:45
+msgid "Text hlášky"
+msgstr ""
+
+#: includes/Modules/AdminNotices/views/submenu.php:46
+msgid "Poprvé zachyceno"
+msgstr ""
+
+#: includes/Modules/AdminNotices/views/submenu.php:61
+#: includes/Modules/Cache/views/submenu.php:82
+#: includes/Modules/Cache/views/submenu.php:86
+#: includes/Modules/Cache/views/submenu.php:275
+#: includes/Modules/Monitor404/views/submenu.php:60
+msgid "zpět"
+msgstr ""
+
+#: includes/Modules/AdminNotices/views/submenu.php:68
+msgid "Uložit potlačené"
+msgstr ""
+
+#: includes/Modules/AdminNotices/views/submenu.php:72
+msgid "Opravdu vymazat celou historii a potlačené hlášky?"
+msgstr ""
+
+#: includes/Modules/AdminNotices/views/submenu.php:74
+msgid "Vymazat historii"
+msgstr ""
+
+#: includes/Modules/Backup/BackupModule.php:85
+msgid "WP-Cron je na tomhle webu vypnutý (DISABLE_WP_CRON) — automatické zálohy se nespustí, dokud je nebude spouštět skutečný systémový cron s parametrem wp-cron.php."
+msgstr ""
+
+#: includes/Modules/Backup/BackupModule.php:155
+#: includes/Modules/Backup/BackupModule.php:285
+msgid "Záloha nenalezena."
+msgstr ""
+
+#: includes/Modules/Backup/BackupModule.php:161
+#: includes/Modules/Backup/BackupModule.php:291
+msgid "Soubor zálohy chybí na disku."
+msgstr ""
+
+#: includes/Modules/Backup/BackupModule.php:166
+msgid "Automatická záloha před obnovou"
+msgstr ""
+
+#: includes/Modules/Backup/BackupModule.php:176
+msgid "Automatická záloha"
+msgstr ""
+
+#: includes/Modules/Backup/BackupModule.php:238
+msgid "Ruční záloha"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:19
+msgid "Záloha vytvořena."
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:21
+msgid "Záloha smazána."
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:23
+msgid "Obnova proběhla úspěšně. Pro jistotu přibyla ještě záloha stavu před obnovou."
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:36
+msgid "Zálohy databáze (.sql) — na klik i automaticky, uložené v uploads/smrk_backup/ pod náhodným názvem. Stažení i obnova jdou vždy přes tuhle stránku, soubory nejsou nikde veřejně odkázané."
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:41
+msgid "Zálohy"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:42
+msgid "Automatické zálohování"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:48
+msgid "Vytvořit zálohu teď"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:52
+msgid "Zatím žádné zálohy."
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:57
+#: includes/Modules/Cache/views/submenu.php:266
+msgid "Vytvořeno"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:58
+#: includes/Modules/Redirects/views/submenu.php:58
+#: includes/Modules/Redirects/views/submenu.php:111
+msgid "Typ"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:59
+msgid "Poznámka"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:60
+#: includes/Modules/Cache/views/submenu.php:265
+msgid "Velikost"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:61
+#: includes/Modules/Cache/views/submenu.php:267
+msgid "Akce"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:70
+msgid "Automatická"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:72
+msgid "Ruční"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:79
+msgid "Stáhnout"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:84
+msgid "Opravdu obnovit databázi z téhle zálohy? Aktuální stav se PŘEPÍŠE (i tak se ale pro jistotu ještě před obnovou uloží záloha aktuálního stavu)."
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:86
+#: includes/Modules/Monitor404/views/submenu.php:66
+msgid "Obnovit"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:91
+msgid "Opravdu smazat tuhle zálohu?"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:93
+#: includes/Modules/Cache/views/submenu.php:282
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:155
+#: includes/Modules/Monitor404/views/submenu.php:72
+#: includes/Modules/Redirects/views/submenu.php:131
+msgid "Smazat"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:110
+msgid "Automatické zálohy"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:114
+msgid "Zálohovat automaticky 1× denně"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:117
+msgid "Přes nativní WP-Cron — spustí se při první návštěvě webu po termínu, ne přesně na čas."
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:122
+msgid "Kolik automatických záloh držet"
+msgstr ""
+
+#: includes/Modules/Backup/views/submenu.php:126
+msgid "Starší automatické zálohy nad tenhle počet se po každé nové automaticky smažou. Ruční zálohy tenhle limit nepočítá a musí se mazat ručně."
+msgstr ""
+
+#. translators: %s: hledaný výraz
+#: includes/Modules/Breadcrumbs/BreadcrumbsBuilder.php:62
+#, php-format
+msgid "Výsledky hledání: %s"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/BreadcrumbsModule.php:118
+msgid "Drobečková navigace"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/BreadcrumbsModule.php:322
+#: includes/Modules/Breadcrumbs/views/submenu.php:32
+msgid "Domů"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:24
+msgid "Drobečková navigace k použití v šabloně — buď přes globální PHP funkci smrk_breadcrumbs() (v Twig dostupná automaticky, viz tab Dokumentace), nebo hotovým shortcode [smrk_breadcrumbs]."
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:33
+msgid "Oddělovač"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:34
+#: includes/Modules/Reorder/views/submenu.php:38
+#: includes/Modules/Seo/views/submenu.php:57
+msgid "CPT"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:43
+msgid "První odkaz na Domů"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:47
+msgid "Zobrazit jako první položku trasy"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:52
+msgid "Obsah"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:56
+#: includes/Modules/Breadcrumbs/views/submenu.php:88
+#: includes/Modules/CookieConsent/views/submenu.php:23
+msgid "Text"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:60
+#: includes/Modules/Breadcrumbs/views/submenu.php:92
+msgid "Vlastní HTML"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:68
+msgid "Např. vlastní ikona domečku."
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:84
+msgid "Oddělovač mezi položkami"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:100
+msgid "Např. SVG šipka."
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:113
+msgid "Nastavení podle typu obsahu"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:115
+msgid "Hlavní taxonomie a archivní stránka jsou nepovinné — bez nich se u nehierarchického obsahu ukáže jen Domů a název příspěvku (případně archiv CPT, pokud existuje)."
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:125
+msgid "Název příspěvku"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:137
+msgid "Hlavní taxonomie"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:139
+msgid "— Žádná —"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:164
+msgid "Bez odkazu"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:168
+msgid "Stránka se všemi příspěvky"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:170
+msgid "— Automaticky (archiv CPT, pokud existuje) —"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:171
+msgid "— Žádná (nezobrazovat) —"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:181
+#: includes/Modules/Seo/views/meta-box.php:31
+msgid "Náhled:"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:194
+#: includes/Modules/CookieConsent/views/submenu.php:86
+#: includes/Modules/CookieConsent/views/submenu.php:99
+msgid "Vzhled"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:198
+msgid "Výchozí CSS"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:202
+msgid "Nevkládat minimální výchozí CSS pro [smrk_breadcrumbs]"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:204
+msgid "Zapni, pokud si vzhled shortcode výstupu stylueš vlastním CSS v šabloně — třídy (.smrk-breadcrumbs, .smrk-breadcrumbs__sep...) zůstávají stejné."
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:219
+msgid "Vložení přes Twig"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:238
+msgid "Pole nese i item.is_html (true jen u Domů ve \"Vlastní HTML\" režimu) — v tomhle theme se nevyužívá, protože Twig auto-escaping je vypnuté. Na projektu, kde zapnuté je, přidej u HTML položek filtr |raw."
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:245
+msgid "Pozor: obal si include podmínkou"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:248
+msgid "Když je SMRK vypnutý/deaktivovaný, smrk_breadcrumbs() v Twig neexistuje a šablona, která ji volá, spadne na fatal error hned při načtení — samotný {% if %} kolem volání uvnitř TÉ SAMÉ šablony to nezachrání. Řešení: breadcrumbs vkládej přes {% include %} a ten obal podmínkou v místě, kam ho vkládáš:"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:254
+msgid "fn() je vestavěná Timber funkce (zavolá libovolnou PHP funkci podle jména) a je dostupná bez ohledu na to, jestli je SMRK aktivní — proto je bezpečné ji použít i jako podmínku."
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:261
+msgid "Použití v čistém PHP"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:280
+msgid "V čistém PHP na rozdíl od Twig žádný speciální trik potřeba není — function_exists() stačí, protože se vyhodnocuje až za běhu."
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:287
+msgid "Shortcode (klasický obsah / editor)"
+msgstr ""
+
+#: includes/Modules/Breadcrumbs/views/submenu.php:291
+msgid "Vykreslí kompletní <nav><ol> včetně schema.org BreadcrumbList mikrodat, s texty Domů/Oddělovač z nastavení výše."
+msgstr ""
+
+#: includes/Modules/Cache/CacheModule.php:377
+msgid "Promazat cache"
+msgstr ""
+
+#: includes/Modules/Cache/CacheModule.php:386
+msgid "Nastavení Cache Lite"
+msgstr ""
+
+#: includes/Modules/Cache/CacheModule.php:398
+msgid "Promazat cache této stránky"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:20
+msgid "Cache promazána."
+msgstr ""
+
+#. translators: %d: počet URL zařazených do preloadu
+#: includes/Modules/Cache/views/submenu.php:27
+#, php-format
+msgid "Preload spuštěn — do fronty zařazeno %d URL, postupně se zpracují na pozadí."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:42
+msgid "Lehká full-page HTML cache — žádné CSS/JS/image optimalizace, jen bezpečné ukládání vyrenderovaných stránek na disk a automatická invalidace při změnách obsahu."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:47
+msgid "Stav"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:48
+#: includes/Modules/SearchReplace/views/submenu.php:58
+msgid "Obecné"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:49
+msgid "Výjimky"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:53
+msgid "Debug"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:61
+msgid "Stav: Cache aktivní"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:66
+msgid "Stav: Cache vypnutá"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:73
+msgid "Cachovaných stránek"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:77
+msgid "Celková velikost"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:81
+msgid "Nejstarší záznam"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:82
+#: includes/Modules/Cache/views/submenu.php:86
+msgid "—"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:85
+msgid "Nejnovější záznam"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:94
+msgid "Promazat vše"
+msgstr ""
+
+#. translators: %d: počet URL zbývajících v preload frontě
+#: includes/Modules/Cache/views/submenu.php:102
+#, php-format
+msgid "Preload běží — zbývá %d URL"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:110
+msgid "Spustit preload"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:115
+msgid "Preload zkusí najít URL v sitemapě (nativní WP, Yoast, RankMath/AIOSEO) a postupně je (po malých dávkách přes WP-Cron) navštíví, ať jsou v cachi hned připravené. Bez jakékoliv sitemapy použije jako zálohu přímý výpis publikovaného obsahu."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:126
+msgid "Cache aktivní"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:130
+msgid "Zapnout full-page cache"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:132
+msgid "Vypni při vývoji/ladění — cache se pak globálně obchází bez ohledu na ostatní nastavení."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:136
+msgid "TTL (hodiny)"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:139
+msgid "Jak dlouho je záznam platný, než se považuje za expirovaný (výchozí 24). 0 = cache automaticky neexpiruje."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:143
+msgid "Preload po promazání"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:147
+msgid "Po kompletním promazání (tlačítko \"Promazat vše\" i admin bar) automaticky spustit preload"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:163
+msgid "Vlastní cookies"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:166
+msgid "Jeden název cookie na řádek. Pokud ji návštěvník má, cache se pro něj obchází."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:170
+msgid "Vyloučené URL"
+msgstr ""
+
+#. translators: 1: příklad vzoru, 2: příklad vzoru
+#: includes/Modules/Cache/views/submenu.php:177
+#, php-format
+msgid "Jedna cesta/vzor na řádek, podporuje wildcard *. Např. %1$s nebo %2$s."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:198
+msgid "Automaticky vyloučeno"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:201
+msgid "Košík, pokladna, Můj účet a requesty add-to-cart/wc-ajax se necachují nikdy, bez ohledu na nastavení níže."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:208
+msgid "Neprázdný košík"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:212
+msgid "Obcházet cache, když má návštěvník produkt v košíku"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:214
+msgid "Detekuje se přes WooCommerce cookie, ne přes bootování session — běžní návštěvníci bez produktů v košíku tak dál plně využijí cache."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:230
+msgid "Debug hlavičky"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:234
+msgid "Posílat X-SMRK-Cache: HIT/MISS/BYPASS (+ X-SMRK-Cache-Reason)"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:239
+#: includes/Modules/Cache/views/submenu.php:256
+msgid "Prohlížeč cache"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:243
+msgid "Zobrazovat seznam jednotlivých cachovaných URL níže"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:245
+msgid "Vypni na velkých webech, kde by výpis zbytečně zatěžoval admin stránku."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:259
+msgid "Cache je zatím prázdná."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:264
+msgid "URL"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:280
+msgid "Smazat tenhle záznam z cache?"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:289
+msgid "Zobrazeno nejnovějších 200 záznamů."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:299
+msgid "Ruční invalidace z jiného kódu/pluginu"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:302
+msgid "SMRK_Cache je globální PHP třída — funguje bez ohledu na to, jestli je modul Cache Lite zapnutý (purge na prázdné/neexistující cachi je jen no-op), takže ji jde bezpečně volat i z jiných pluginů bez tvrdé závislosti."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:314
+msgid "Hook pro pluginy bez znalosti SMRK_Cache třídy"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:317
+msgid "Alternativa úplně bez závislosti na SMRK_Cache — stačí zavolat standardní WP akci, Cache Lite si ji sama poslouchá a provede kompletní purge:"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:325
+msgid "Co už se automaticky purguje samo"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:328
+msgid "Publikace/úprava/smazání příspěvku, stránky nebo libovolného CPT (+ jeho archiv, blog index a homepage), komentáře, taxonomie, menu, ACF pole (vč. Options Page) a řazení (Reorder modul) — ruční volání výše je potřeba jen pro vlastní/cizí kód, který cache modul sám o sobě nevidí."
+msgstr ""
+
+#: includes/Modules/CleanFilenames/views/submenu.php:27
+msgid "Po zapnutí tohoto modulu se názvy nově nahrávaných souborů automaticky převedou na bezpečný tvar — diakritika a azbuka/řečtina se přepíšou na latinku, mezery a podtržítka na pomlčky, vše malými písmeny."
+msgstr ""
+
+#: includes/Modules/CleanFilenames/views/submenu.php:32
+msgid "Původní název souboru se zachová jako titulek přílohy v knihovně médií, takže zůstane čitelný i po přejmenování samotného souboru."
+msgstr ""
+
+#: includes/Modules/CleanFilenames/views/submenu.php:39
+msgid "Pro které soubory čištění provádět"
+msgstr ""
+
+#: includes/Modules/CleanFilenames/views/submenu.php:44
+msgid "Jen obrázky"
+msgstr ""
+
+#: includes/Modules/CleanFilenames/views/submenu.php:48
+msgid "Všechny typy souborů"
+msgstr ""
+
+#. translators: %d: počet záznamů
+#: includes/Modules/Cleanup/CleanupModule.php:96
+#, php-format
+msgid "%d záznam"
+msgid_plural "%d záznamů"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Modules/Cleanup/CleanupModule.php:141
+msgid "Před Cleanup"
+msgstr ""
+
+#. translators: %d: počet smazaných revizí
+#: includes/Modules/Cleanup/views/submenu.php:23
+#, php-format
+msgid "%d revize"
+msgid_plural "%d revizí"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: počet smazaných auto-draftů a položek koše
+#: includes/Modules/Cleanup/views/submenu.php:28
+#, php-format
+msgid "%d položka z auto-draftů/koše"
+msgid_plural "%d položek z auto-draftů/koše"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: počet prošlých transients
+#: includes/Modules/Cleanup/views/submenu.php:33
+#, php-format
+msgid "%d prošlý transient"
+msgid_plural "%d prošlých transients"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Modules/Cleanup/views/submenu.php:36
+msgid "Hotovo — smazáno: "
+msgstr ""
+
+#: includes/Modules/Cleanup/views/submenu.php:47
+msgid "Bezpečné pročištění databáze — vyber, co se má smazat, a spusť. Mazání jde vždy přes standardní WP funkce (ne přímo SQL), takže se uklidí i navázaná meta data."
+msgstr ""
+
+#: includes/Modules/Cleanup/views/submenu.php:52
+msgid "Provést"
+msgstr ""
+
+#. translators: %d: kolik revizí zůstane
+#: includes/Modules/Cleanup/views/submenu.php:66
+#, php-format
+msgid "Staré revize příspěvků (nechá posledních %d na příspěvek)"
+msgstr ""
+
+#. translators: 1: dny pro auto-drafty, 2: dny pro koš
+#: includes/Modules/Cleanup/views/submenu.php:77
+#, php-format
+msgid "Nedokončené koncepty starší %1$d dnů a koš (příspěvky i komentáře) starší %2$d dnů"
+msgstr ""
+
+#: includes/Modules/Cleanup/views/submenu.php:86
+msgid "Prošlé transients (dočasná cache data)"
+msgstr ""
+
+#: includes/Modules/Cleanup/views/submenu.php:95
+#: includes/Modules/SearchReplace/views/submenu.php:106
+msgid "Vytvořit zálohu databáze před spuštěním"
+msgstr ""
+
+#: includes/Modules/Cleanup/views/submenu.php:101
+msgid "Spustit pročištění"
+msgstr ""
+
+#: includes/Modules/Cleanup/views/submenu.php:113
+msgid "Kolik revizí na příspěvek nechat"
+msgstr ""
+
+#: includes/Modules/Cleanup/views/submenu.php:116
+msgid "Platí pro tlačítko \"Provést\" i napřed — WP si nově vzniklé revize nad tenhle počet sám průběžně maže."
+msgstr ""
+
+#: includes/Modules/Cleanup/views/submenu.php:120
+msgid "Stáří nedokončených konceptů (dny)"
+msgstr ""
+
+#: includes/Modules/Cleanup/views/submenu.php:126
+msgid "Stáří koše (dny)"
+msgstr ""
+
+#: includes/Modules/CookieConsent/CookieConsentModule.php:930
+#: includes/Modules/CookieConsent/views/submenu.php:46
+msgid "Podmínky používání cookies"
+msgstr ""
+
+#: includes/Modules/CookieConsent/CookieConsentModule.php:931
+#: includes/Modules/CookieConsent/views/submenu.php:51
+msgid "Zásady ochrany osobních údajů"
+msgstr ""
+
+#: includes/Modules/CookieConsent/CookieConsentModule.php:981
+#: includes/Modules/CookieConsent/CookieConsentModule.php:1026
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:198
+msgid "Nemáte oprávnění."
+msgstr ""
+
+#: includes/Modules/CookieConsent/CookieConsentModule.php:989
+msgid "Neznámý typ dokumentu."
+msgstr ""
+
+#: includes/Modules/CookieConsent/CookieConsentModule.php:992
+msgid "Nová stránka"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:22
+msgid "Pozadí"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:24
+msgid "Hlavní tlačítko"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:25
+msgid "Hlavní tlačítko (hover)"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:26
+msgid "Vedlejší tlačítko"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:27
+msgid "Vedlejší tlačítko (hover)"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:28
+msgid "Přepínač (zapnuto)"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:32
+msgid "Světlý"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:33
+msgid "Tmavý"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:34
+msgid "Automaticky (podle systému)"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:78
+msgid "GDPR lišta pro souhlas s cookies postavená na knihovně vanilla-cookieconsent. Návštěvník musí souhlas udělit aktivně — kategorie Analytické/Marketingové jsou vždy defaultně nezaškrtnuté."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:90
+msgid "GTM zatím není vyplněné"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:93
+#: includes/Modules/CookieConsent/views/submenu.php:268
+msgid "Texty"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:94
+#: includes/Modules/CookieConsent/views/submenu.php:454
+msgid "Generátor stránek"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:104
+msgid "Layout"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:116
+msgid "Pozice"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:125
+msgid "U layoutu \"bar\" se bere v úvahu jen nahoře/dole, zbytek knihovna sama ignoruje."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:129
+msgid "Tlačítka"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:133
+msgid "Stejně výrazná tlačítka (bez zvýraznění \"Přijmout vše\")"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:138
+msgid "Prohodit pořadí tlačítek"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:143
+msgid "Zobrazit jen 2 tlačítka na jednom řádku (bez tlačítka \"Nastavení cookies\")"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:146
+msgid "U layoutu \"box\" se pro tenhle režim modal mírně rozšíří (knihovnou podporovaná varianta \"wide\")."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:153
+msgid "Motiv"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:164
+msgid "Barvy"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:166
+msgid "Prázdné pole = použije se výchozí vzhled knihovny."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:187
+msgid "Zaoblení"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:189
+msgid "Jedna hodnota v px pro všechny 4 rohy. Prázdné pole = výchozí vzhled knihovny."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:193
+msgid "Zaoblení boxu (px)"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:205
+msgid "Zaoblení tlačítek (px)"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:218
+msgid "Kategorie"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:222
+msgid "Nezbytné — vždy nabízené a vždy zapnuté, nejde vypnout."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:226
+msgid "Nabízet kategorii Analytické"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:230
+msgid "Nabízet kategorii Marketingové"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:236
+msgid "Integrace"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:241
+msgid "Google Tag Manager"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:252
+msgid "Stačí vyplnit kód kontejneru (GTM-XXXXXXX) — modul sám vygeneruje standardní snippet do <head> a hned za <body>."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:256
+msgid "Vložit natvrdo bez blokování (souhlas a spouštění tagů si řeším sám přímo v GTM)"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:259
+msgid "Bez zaškrtnutí je skript v <head> automaticky zablokovaný do souhlasu s kategorií Analytické (musí být výše nabízená) — stejně jako u ostatních skriptů podle návodu nahoře. Záložní <noscript> za <body> se v tom případě nevkládá, bez JavaScriptu souhlas získat nejde."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:286
+#: includes/Modules/CookieConsent/views/submenu.php:354
+msgid "Nadpis"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:290
+msgid "Popis"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:294
+#: includes/Modules/CookieConsent/views/submenu.php:358
+msgid "Tlačítko \"Přijmout vše\""
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:298
+#: includes/Modules/CookieConsent/views/submenu.php:362
+msgid "Tlačítko \"Pouze nezbytné\""
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:302
+msgid "Tlačítko \"Nastavení cookies\""
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:306
+#: includes/Modules/CookieConsent/views/submenu.php:370
+msgid "Popisek \"Zavřít\" (ikona)"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:310
+msgid "Odkaz — Podmínky používání cookies"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:313
+#: includes/Modules/CookieConsent/views/submenu.php:328
+msgid "— Vybrat stránku —"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:320
+#: includes/Modules/CookieConsent/views/submenu.php:335
+msgid "Text odkazu"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:321
+#: includes/Modules/CookieConsent/views/submenu.php:336
+msgid "Vyber stránku ze seznamu, nebo vlož libovolnou URL ručně. Prázdné URL = odkaz se v patičce nezobrazí."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:325
+msgid "Odkaz — Zásady ochrany osobních údajů"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:340
+msgid "Patička — volitelné doplňkové HTML"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:343
+msgid "Zobrazí se za odkazy výše — volitelné, může obsahovat další HTML."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:349
+msgid "Panel nastavení"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:366
+msgid "Tlačítko \"Uložit nastavení\""
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:376
+msgid "Texty kategorií"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:386
+msgid "Nezbytné"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:387
+msgid "Analytické"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:388
+msgid "Marketingové"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:397
+msgid "Nadpis kategorie"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:404
+msgid "Popis kategorie"
+msgstr ""
+
+#. translators: 1: link to vanilla-cookieconsent docs
+#: includes/Modules/CookieConsent/views/submenu.php:422
+#, php-format
+msgid "Modul je postavený nad open-source knihovnou <strong>vanilla-cookieconsent</strong> (MIT licence). Kompletní dokumentace, všechny konfigurační možnosti a API najdeš na %s."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:433
+msgid "Jak zablokovat skript do souhlasu"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:436
+msgid "Samotné zapnutí modulu žádné skripty automaticky neblokuje. Externí skripty (Google Analytics, GTM apod.) je potřeba v šabloně označit přes data-category — knihovna je pak spustí až po odsouhlasení dané kategorie:"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:444
+msgid "Jak přidat odkaz \"Nastavení cookies\" na web"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:447
+msgid "Ano, jde to — třeba do patičky šablony. Kliknutím se znovu otevře panel s nastavením kategorií (užitečné hlavně v režimu \"jen 2 tlačítka\", kde tlačítko Nastavení cookies v liště chybí):"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:456
+msgid "Vyplň údaje o firmě, vygeneruj základní obsah pro Podmínky používání cookies a Zásady ochrany osobních údajů, zkopíruj ho do schránky a vlož do nově vytvořené stránky. Vyplněné údaje se ukládají, ať jde dokument kdykoliv v budoucnu snadno přegenerovat."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:459
+msgid "Údaje o firmě"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:460
+msgid "Použijí se v obou dokumentech níže a uloží se (Vygenerovat/Vytvořit stránku), ať je jde kdykoliv v budoucnu znovu přegenerovat."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:464
+msgid "Název firmy"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:468
+msgid "Adresa sídla"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:472
+msgid "IČ (volitelné)"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:476
+msgid "E-mail"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:480
+msgid "Telefon (volitelné)"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:484
+msgid "Název webu"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:488
+msgid "Účinnost od"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:501
+msgid "Web obsahuje formuláře (kontaktní, poptávkový...) — může jich být i víc"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:513
+msgid "Název formuláře, např. Kontaktní formulář"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:516
+msgid "Odebrat formulář"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:518
+msgid "Jaká pole tenhle formulář sbírá?"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:522
+msgid "např. Jméno"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:527
+msgid "Název pole"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:528
+msgid "+ Přidat pole"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:534
+msgid "+ Přidat další formulář"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:542
+msgid "Web má speciální sekci jen pro přihlášené uživatele"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:547
+msgid "Vygenerovat"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:548
+msgid "Kopírovat do schránky"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:552
+msgid "Stránka již existuje."
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:553
+msgid "Upravit"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:556
+msgid "Vytvořit prázdnou stránku"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:561
+#: includes/Modules/Seo/views/submenu.php:200
+msgid "Zkopírováno!"
+msgstr ""
+
+#: includes/Modules/CookieConsent/views/submenu.php:562
+msgid "Kopírování se nepodařilo, zkus to prosím ručně (výběr + Ctrl/Cmd+C)."
+msgstr ""
+
+#: includes/Modules/CzechTypography/views/submenu.php:25
+msgid "Po zapnutí tohoto modulu se za jednopísmenné předložky a spojky (k, s, v, z, o, u, a, i) vloží nedělitelná mezera, ať nezůstávají osamocené na konci řádku."
+msgstr ""
+
+#: includes/Modules/CzechTypography/views/submenu.php:30
+msgid "ACF pole"
+msgstr ""
+
+#: includes/Modules/CzechTypography/views/submenu.php:31
+msgid "ACF pole typu text/textarea/wysiwyg se ošetří automaticky při každém get_field()/the_field() — nezávisle na tom, jestli šablona používá Twig, PHP nebo cokoliv jiného, a bez nutnosti cokoliv ručně volat v šabloně."
+msgstr ""
+
+#: includes/Modules/CzechTypography/views/submenu.php:36
+msgid "Timber detekován"
+msgstr ""
+
+#: includes/Modules/CzechTypography/views/submenu.php:37
+msgid "Pro text, který neprochází ani ACF, ani WP content filtry (např. řetězec napsaný přímo v šabloně), je navíc k dispozici Twig filtr:"
+msgstr ""
+
+#: includes/Modules/CzechTypography/views/submenu.php:47
+msgid "Kde nedělitelné mezery použít"
+msgstr ""
+
+#: includes/Modules/CzechTypography/views/submenu.php:52
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:380
+msgid "Obsah příspěvků/stránek"
+msgstr ""
+
+#: includes/Modules/CzechTypography/views/submenu.php:56
+msgid "Nadpisy"
+msgstr ""
+
+#: includes/Modules/CzechTypography/views/submenu.php:60
+msgid "Perex/úryvek"
+msgstr ""
+
+#: includes/Modules/CzechTypography/views/submenu.php:64
+msgid "ACF pole (text, textarea, wysiwyg)"
+msgstr ""
+
+#: includes/Modules/Duplicate/DuplicateModule.php:73
+#: includes/Modules/Duplicate/DuplicateModule.php:96
+#: includes/Modules/Duplicate/DuplicateModule.php:131
+msgid "Duplikovat"
+msgstr ""
+
+#: includes/Modules/Duplicate/DuplicateModule.php:142
+msgid "Chybí ID obsahu k duplikaci."
+msgstr ""
+
+#: includes/Modules/Duplicate/DuplicateModule.php:150
+msgid "Obsah nebyl nalezen."
+msgstr ""
+
+#: includes/Modules/Duplicate/DuplicateModule.php:154
+msgid "Duplikace pro tenhle CPT není povolená nebo na ni nemáte oprávnění."
+msgstr ""
+
+#: includes/Modules/Duplicate/DuplicateModule.php:160
+msgid "Duplikace se nezdařila."
+msgstr ""
+
+#. translators: %s: odkaz na úpravu nové kopie
+#: includes/Modules/Duplicate/DuplicateModule.php:191
+#, php-format
+msgid "Obsah byl zduplikován. %s"
+msgstr ""
+
+#: includes/Modules/Duplicate/DuplicateModule.php:192
+msgid "Upravit kopii"
+msgstr ""
+
+#. translators: %s: původní název obsahu
+#: includes/Modules/Duplicate/PostDuplicator.php:36
+#, php-format
+msgid "%s (kopie)"
+msgstr ""
+
+#: includes/Modules/Duplicate/views/submenu.php:26
+msgid "Po zapnutí tohoto modulu se u vybraných CPT v seznamu (rychlé akce pod názvem) objeví nové tlačítko „Duplikovat“ a stejné tlačítko i v postranním panelu při editaci konkrétního obsahu."
+msgstr ""
+
+#: includes/Modules/Duplicate/views/submenu.php:29
+msgid "Duplikát se vytvoří jako koncept (draft) se zkopírovaným obsahem, taxonomiemi i všemi meta poli (vč. ACF) — originál zůstává beze změny."
+msgstr ""
+
+#: includes/Modules/Duplicate/views/submenu.php:33
+msgid "Detekován WooCommerce — produkty a objednávky proto v seznamu níže nejsou. WooCommerce má vlastní duplikaci produktů a duplikace objednávek nedává smysl."
+msgstr ""
+
+#: includes/Modules/Duplicate/views/submenu.php:41
+msgid "Pro které CPT duplikaci povolit"
+msgstr ""
+
+#: includes/Modules/Duplicate/views/submenu.php:57
+msgid "Zobrazení"
+msgstr ""
+
+#: includes/Modules/Duplicate/views/submenu.php:66
+msgid "Zobrazit button pro duplikaci v detailu"
+msgstr ""
+
+#: includes/Modules/LoginPage/LoginPageModule.php:119
+msgid "Stránka nenalezena."
+msgstr ""
+
+#: includes/Modules/LoginPage/LoginPageModule.php:120
+msgid "Stránka nenalezena"
+msgstr ""
+
+#: includes/Modules/LoginPage/LoginPageModule.php:178
+msgid "Zadaná adresa po očištění nedává platnou cestu."
+msgstr ""
+
+#: includes/Modules/LoginPage/LoginPageModule.php:182
+msgid "Tuhle adresu použít nelze — koliduje se systémovou cestou WordPressu."
+msgstr ""
+
+#: includes/Modules/LoginPage/LoginPageModule.php:196
+msgid "Tuhle adresu použít nelze — koliduje s existující stránkou/příspěvkem."
+msgstr ""
+
+#: includes/Modules/LoginPage/views/submenu.php:32
+msgid "Než uložíš, poznamenej si novou adresu — jinak se můžeš zamknout mimo administraci."
+msgstr ""
+
+#: includes/Modules/LoginPage/views/submenu.php:35
+msgid "Skryje výchozí wp-login.php (vrátí na něm 404) a nahradí ho adresou dle tvého výběru. Dokud pole níže neuložíš vyplněné, modul nic neblokuje."
+msgstr ""
+
+#: includes/Modules/LoginPage/views/submenu.php:42
+msgid "Aktuální přihlašovací adresa:"
+msgstr ""
+
+#: includes/Modules/LoginPage/views/submenu.php:54
+msgid "Vlastní adresa"
+msgstr ""
+
+#: includes/Modules/LoginPage/views/submenu.php:58
+msgid "Prázdné pole = modul nic neblokuje (bezpečný výchozí stav)."
+msgstr ""
+
+#: includes/Modules/LoginPage/views/submenu.php:65
+msgid "Uložit"
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:147
+#: includes/Modules/MediaFolders/views/submenu.php:31
+msgid "Složky"
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:148
+#: includes/Modules/Reorder/views/reorder-posts.php:96
+msgid "Vše"
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:149
+msgid "Nezařazené"
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:150
+msgid "+ Nová složka"
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:151
+msgid "Název nové složky:"
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:152
+msgid "Nový název složky:"
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:153
+msgid "Smazat tuhle složku? Přílohy uvnitř zůstanou zachované, jen se přesunou mezi Nezařazené."
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:154
+msgid "Přejmenovat"
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:237
+msgid "Vyplň název složky."
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:243
+msgid "Složku se nepodařilo vytvořit."
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:257
+msgid "Přejmenování se nepodařilo."
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:270
+msgid "Smazání se nepodařilo."
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:284
+msgid "Chybí složka nebo soubory."
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:289
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:310
+msgid "Nemáte oprávnění upravit jeden z vybraných souborů."
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:305
+msgid "Chybí soubory."
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:337
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:358
+msgid "Složka"
+msgstr ""
+
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:339
+#: includes/Modules/MediaFolders/MediaFoldersModule.php:373
+msgid "— Nezařazené —"
+msgstr ""
+
+#: includes/Modules/MediaFolders/views/submenu.php:24
+msgid "Složky pro organizaci Media Library — vlastní ovládání žije přímo na stránce Média, žádné nastavení tady dělat nemusíš."
+msgstr ""
+
+#: includes/Modules/MediaFolders/views/submenu.php:35
+msgid "Zařazené soubory"
+msgstr ""
+
+#: includes/Modules/MediaFolders/views/submenu.php:39
+msgid "Nezařazené soubory"
+msgstr ""
+
+#: includes/Modules/MediaFolders/views/submenu.php:43
+msgid "Celkem souborů"
+msgstr ""
+
+#: includes/Modules/MediaFolders/views/submenu.php:51
+msgid "Přejít do Médií"
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:24
+msgid "Přehled adres, na které narazili návštěvníci a skončily na 404. Časté šumy (favicon, robots.txt, .well-known) se vůbec nezaznamenávají."
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:30
+msgid "Skrýt ignorované"
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:32
+msgid "Zobrazit i ignorované"
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:37
+msgid "Zatím žádné zaznamenané 404."
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:42
+msgid "Adresa"
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:45
+msgid "Pokusy"
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:49
+msgid "Naposledy"
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:50
+msgid "Referrer"
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:63
+msgid "Vytvořit redirect"
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:68
+msgid "Ignorovat"
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:71
+msgid "Opravdu smazat tento záznam?"
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:80
+msgid "Opravdu vymazat celý log 404?"
+msgstr ""
+
+#: includes/Modules/Monitor404/views/submenu.php:82
+msgid "Vymazat log"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:26
+msgid "Vyplň prosím zdrojovou i cílovou adresu."
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:34
+msgid "Vlastní přesměrování adres. Zdrojová adresa je relativní cesta (např. /stara-stranka), cílová adresa může být relativní nebo úplná URL."
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:39
+msgid "Přidat"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:40
+msgid "Existující pravidla"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:50
+#: includes/Modules/Redirects/views/submenu.php:80
+#: includes/Modules/Redirects/views/submenu.php:109
+msgid "Zdroj"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:54
+#: includes/Modules/Redirects/views/submenu.php:84
+#: includes/Modules/Redirects/views/submenu.php:110
+msgid "Cíl"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:61
+msgid "301 — trvalé"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:62
+msgid "302 — dočasné"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:67
+msgid "Regulární výraz"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:71
+msgid "Zdroj chápat jako regulární výraz (PCRE, bez oddělovačů)"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:77
+msgid "Příklad — přesměrování celé přejmenované sekce"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:88
+msgid "Přesměruje např. /novinky/nazev-clanku na /aktuality/nazev-clanku. V cíli lze použít zpětné reference na zachycené skupiny ze zdroje ($1, $2...)."
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:97
+msgid "Přidat pravidlo"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:104
+msgid "Zatím žádná pravidla."
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:112
+msgid "Zásahy"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:126
+msgid "Vyzkoušet"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:130
+msgid "Opravdu smazat toto pravidlo?"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:222
+msgid "Tento CPT se řadí podle nativního sloupce menu_order:"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:236
+msgid "Tahle taxonomie nemá nativní pořadí — SMRK ho ukládá do term meta, query proto musí obsahovat orderby=meta_value_num:"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:249
+msgid "Pořadí příspěvků uvnitř konkrétní kategorie — u termu níže klikni na „Řazení příspěvků“, nebo v menu na „Pořadí“ a vyber taxonomii. Meta klíč (kompatibilní s pluginem Reorder by Term):"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:268
+msgid "Pořadí je uložené v postmeta kompatibilním s pluginem Reorder by Term — stejná query funguje na obou:"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:280
+msgid "SMRK — vzorové query (vývojářský mód):"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:530
+#: includes/Modules/Reorder/ReorderModule.php:531
+#: includes/Modules/Reorder/ReorderModule.php:584
+msgid "Pořadí"
+msgstr ""
+
+#. translators: %s: taxonomy label
+#: includes/Modules/Reorder/ReorderModule.php:556
+#, php-format
+msgid "Pořadí kategorií: %s"
+msgstr ""
+
+#. translators: %s: taxonomy label
+#: includes/Modules/Reorder/ReorderModule.php:557
+msgid "Pořadí kategorií"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:640
+msgid "Neplatné CPT."
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:861
+msgid "Neplatná taxonomie."
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:925
+msgid "Sbalit/rozbalit podřazené termy"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:931
+#: includes/Modules/Reorder/ReorderModule.php:986
+msgid "Přetáhnout"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:936
+msgid "Řazení příspěvků"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:938
+#: includes/Modules/Reorder/ReorderModule.php:1032
+msgid "Nahoru"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:939
+#: includes/Modules/Reorder/ReorderModule.php:1033
+msgid "Dolů"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:995
+msgid "(bez názvu)"
+msgstr ""
+
+#: includes/Modules/Reorder/ReorderModule.php:1077
+msgid "V téhle kategorii zatím nejsou žádné příspěvky."
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-posts.php:31
+msgid "Zpět na Pořadí kategorií"
+msgstr ""
+
+#. translators: 1: post type label, 2: term name
+#: includes/Modules/Reorder/views/reorder-posts.php:39
+#, php-format
+msgid "Pořadí: %1$s v kategorii „%2$s“"
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-posts.php:48
+msgid "Pořadí uvnitř téhle kategorie — příspěvek může být zároveň v jiných kategoriích s jiným pořadím. Přetáhni položky myší za úchyt, nebo použij šipky. Ukládá se okamžitě."
+msgstr ""
+
+#. translators: 1: post type label, 2: taxonomy label
+#: includes/Modules/Reorder/views/reorder-posts.php:57
+#, php-format
+msgid "Pořadí: %1$s podle %2$s"
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-posts.php:66
+msgid "Rozbal kategorii a přetažením nebo šipkami seřaď příspěvky uvnitř ní. Každá kategorie má vlastní pořadí, nezávislé na ostatních."
+msgstr ""
+
+#. translators: %s: post type or taxonomy label
+#: includes/Modules/Reorder/views/reorder-posts.php:75
+#: includes/Modules/Reorder/views/reorder-terms.php:30
+#, php-format
+msgid "Pořadí: %s"
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-posts.php:83
+msgid "Přetáhni položky myší za úchyt, nebo použij šipky. Pořadí se ukládá okamžitě."
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-posts.php:89
+#: includes/Modules/Reorder/views/reorder-terms.php:44
+msgid "Pro přesun položky mezi stránkami nejdřív přepni počet položek na stránku níže, ať jsou obě cílové pozice na stejné stránce."
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-posts.php:118
+msgid "Počet položek na stránku:"
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-posts.php:125
+#: includes/Modules/Reorder/views/reorder-terms.php:58
+msgid "Zobrazit"
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-posts.php:131
+msgid "V téhle taxonomii zatím nejsou žádné kategorie."
+msgstr ""
+
+#. translators: 1: number of root categories shown on this page, 2: total root categories
+#: includes/Modules/Reorder/views/reorder-posts.php:142
+#, php-format
+msgid "Vypisuji %1$d kategorií z celkových %2$d"
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-posts.php:156
+#: includes/Modules/Reorder/views/reorder-posts.php:211
+#: includes/Modules/Reorder/views/reorder-terms.php:88
+msgid "&laquo;"
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-posts.php:157
+#: includes/Modules/Reorder/views/reorder-posts.php:212
+#: includes/Modules/Reorder/views/reorder-terms.php:89
+msgid "&raquo;"
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-posts.php:163
+msgid "Stránkování platí jen pro kořenové kategorie — jejich podřazené kategorie se vždy zobrazí celé."
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-posts.php:169
+#: includes/Modules/Reorder/views/reorder-terms.php:62
+msgid "Žádné položky."
+msgstr ""
+
+#. translators: 1: number of posts shown on this page, 2: total posts
+#: includes/Modules/Reorder/views/reorder-posts.php:192
+#, php-format
+msgid "Vypisuji %1$d příspěvků z celkových %2$d"
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-terms.php:39
+msgid "Přetáhni položky myší za úchyt — přesunem do jiné úrovně změníš i nadřazený term. Šipky nahoru/dolů mění pořadí, šipka vedle úchytu sbalí/rozbalí podřazené termy. Ukládá se okamžitě."
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-terms.php:51
+msgid "Počet kořenových položek na stránku:"
+msgstr ""
+
+#. translators: 1: number of root terms shown on this page, 2: total root terms
+#: includes/Modules/Reorder/views/reorder-terms.php:74
+#, php-format
+msgid "Vypisuji %1$d kořenových položek z celkových %2$d"
+msgstr ""
+
+#: includes/Modules/Reorder/views/reorder-terms.php:95
+msgid "Stránkování platí jen pro kořenové položky — jejich podřazené termy se vždy zobrazí celé."
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:27
+msgid "Po zapnutí půjde u vybraných CPT a taxonomií měnit pořadí přetažením přímo v seznamu — bez nutnosti ručně zadávat číslo pořadí. Zapnuté položky navíc dostanou vlastní odkaz ve svém admin menu."
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:30
+msgid "Stránky (page) v tomto modulu záměrně nejsou — tam WP core řeší hierarchii (nadřazená stránka) jinak."
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:39
+msgid "Taxonomie"
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:40
+msgid "Ostatní"
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:44
+msgid "Pro které CPT řazení zapnout"
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:67
+msgid "Pořadí →"
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:72
+msgid "Tento CPT nepodporuje náhledový obrázek."
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:80
+msgid "Zobrazit náhledový obrázek v seznamu Pořadí"
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:83
+msgid "Meta pole k zobrazení (klíče oddělené čárkou):"
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:93
+msgid "Taxonomie k zobrazení (slugy oddělené čárkou):"
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:109
+msgid "Pro které taxonomie řazení zapnout"
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:112
+msgid "Termy nemají nativní pořadí jako posty — ukládá se do vlastního term meta a frontend query ho musí explicitně respektovat (viz Vývojářský mód níže)."
+msgstr ""
+
+#. translators: %s: connected post type label(s)
+#: includes/Modules/Reorder/views/submenu.php:141
+#, php-format
+msgid "(pro: %s)"
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:150
+msgid "Pořadí kategorií →"
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:160
+msgid "Pro vývojáře"
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:165
+msgid "Vývojářský mód — zobrazit vzorové query pro řazený výpis na frontendu"
+msgstr ""
+
+#: includes/Modules/Reorder/views/submenu.php:177
+msgid "Vzorové query pro konkrétní CPT nebo taxonomii najdeš přímo nad jejich seznamem — klikni na odkaz „Pořadí →“ výše."
+msgstr ""
+
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:160
+msgid "Před Search & Replace"
+msgstr ""
+
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:376
+msgid "Nastavení webu"
+msgstr ""
+
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:377
+msgid "Meta pole příspěvků (vč. ACF)"
+msgstr ""
+
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:378
+msgid "Meta pole uživatelů"
+msgstr ""
+
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:379
+msgid "Meta pole termů"
+msgstr ""
+
+#: includes/Modules/SearchReplace/SearchReplaceModule.php:381
+msgid "Komentáře"
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:25
+msgid "Výsledek se nepodařilo dohledat (transient vypršel) — pravděpodobně už proběhlo."
+msgstr ""
+
+#. translators: %d: počet nahrazení
+#: includes/Modules/SearchReplace/views/submenu.php:29
+#, php-format
+msgid "Hotovo — provedeno %d nahrazení."
+msgid_plural "Hotovo — provedeno %d nahrazení."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:39
+msgid "Vyplň hledaný výraz a vyber aspoň jednu tabulku."
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:41
+msgid "Náhled vypršel nebo je neplatný — spusť dry-run znovu."
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:49
+msgid "Hromadné nahrazení textu napříč databází — bezpečné i pro serializovaná data (ACF pole, widgety apod.). Než se cokoliv změní, musíš nejdřív spustit náhled (dry-run)."
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:52
+msgid "Doporučujeme zálohu databáze před spuštěním."
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:53
+msgid "Citlivé klíče v nastavení webu (siteurl, home, aktivní pluginy, bezpečnostní klíče apod.) jsou z náhledu i provedení natvrdo vyloučené."
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:59
+#: includes/Modules/SearchReplace/views/submenu.php:158
+msgid "Export databáze"
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:64
+msgid "Náhled"
+msgstr ""
+
+#. translators: 1: hledaný výraz, 2: nahrazovaný výraz
+#: includes/Modules/SearchReplace/views/submenu.php:70
+#, php-format
+msgid "Hledám „%1$s“ → nahradím za „%2$s“."
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:78
+msgid "Žádné shody nenalezeny."
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:83
+msgid "Tabulka"
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:84
+msgid "Záznam"
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:85
+msgid "Shod"
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:110
+msgid "Spustit nahrazení"
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:114
+msgid "Zpět na formulář"
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:124
+msgid "Hledat"
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:128
+msgid "Nahradit za"
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:132
+msgid "Kde hledat"
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:148
+msgid "Spustit náhled (dry-run)"
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:161
+msgid "Stáhne .sql soubor se všemi tabulkami tohoto webu (podle prefixu) — ideální rychlá záloha těsně před nahrazením."
+msgstr ""
+
+#: includes/Modules/SearchReplace/views/submenu.php:165
+msgid "Stáhnout export databáze (.sql)"
+msgstr ""
+
+#: includes/Modules/Seo/SeoModule.php:117
+msgid "Web je nastavený jako „Nedoporučovat vyhledávačům indexování tohoto webu“ (Nastavení → Čtení) — vyhledávače jsou tak žádány, aby web neindexovaly."
+msgstr ""
+
+#: includes/Modules/Seo/views/meta-box.php:20
+msgid "Meta title"
+msgstr ""
+
+#: includes/Modules/Seo/views/meta-box.php:34
+msgid "Můžeš použít proměnné: {{ title }} (výchozí název), {{ site.title }} (název webu), {{ site.description }} (popis webu), {{ sep }} (oddělovač)."
+msgstr ""
+
+#: includes/Modules/Seo/views/meta-box.php:37
+msgid "Meta popis"
+msgstr ""
+
+#: includes/Modules/Seo/views/meta-box.php:39
+msgid "Prázdné = automaticky se použije úryvek (excerpt) příspěvku, pokud existuje."
+msgstr ""
+
+#: includes/Modules/Seo/views/meta-box.php:42
+msgid "Celý tenhle CPT je nastaven jako skrytý pro vyhledávače (SMRK — SEO → Nastavení)."
+msgstr ""
+
+#: includes/Modules/Seo/views/meta-box.php:44
+#: includes/Modules/Seo/views/submenu.php:171
+msgid "Skrýt pro vyhledávače (noindex)"
+msgstr ""
+
+#: includes/Modules/Seo/views/meta-box.php:52
+msgid "Vlastní OG meta"
+msgstr ""
+
+#: includes/Modules/Seo/views/meta-box.php:57
+msgid "OG titulek"
+msgstr ""
+
+#: includes/Modules/Seo/views/meta-box.php:58
+msgid "Prázdné = meta title / název"
+msgstr ""
+
+#: includes/Modules/Seo/views/meta-box.php:61
+msgid "OG popis"
+msgstr ""
+
+#: includes/Modules/Seo/views/meta-box.php:62
+msgid "Prázdné = meta popis"
+msgstr ""
+
+#: includes/Modules/Seo/views/meta-box.php:65
+msgid "OG obrázek: náhledový obrázek příspěvku, jinak výchozí obrázek z globálního nastavení SEO modulu."
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:34
+msgid "Lehký SEO fallback — meta title, popis, OG titulek/popis, noindex přepínač a nastavení sitemapy. Určeno pro projekty BEZ plnohodnotného SEO pluginu (Rank Math, Yoast, Slim SEO)."
+msgstr ""
+
+#. translators: %s: název detekovaného SEO pluginu
+#: includes/Modules/Seo/views/submenu.php:45
+#, php-format
+msgid "Detekován %s — modul je proto neaktivní (nezobrazuje meta box, nic nevypisuje do <head> a nekonfiguruje ani sitemapu), aby nevznikaly duplicity."
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:58
+#: includes/Modules/Seo/views/submenu.php:193
+msgid "Sitemap"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:65
+msgid "Výchozí meta popis"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:68
+msgid "Použije se, když u konkrétního příspěvku není vyplněný vlastní meta popis."
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:72
+msgid "Oddělovač v <title>"
+msgstr ""
+
+#. translators: %s: ukázka výsledného titulku se zvoleným oddělovačem
+#: includes/Modules/Seo/views/submenu.php:85
+#, php-format
+msgid "Např. „Název stránky %s Název webu“."
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:93
+msgid "Výchozí formát <title>"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:104
+msgid "Použije se u stránek bez vlastního meta title (viz pole Meta title výše). Proměnné: {{ title }} (název stránky), {{ site.title }} (název webu), {{ site.description }} (popis webu), {{ sep }} (oddělovač). Prázdné pole = titulek necháme tak, jak ho sestaví WordPress. Na homepage se tenhle formát nepoužívá."
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:109
+msgid "Výchozí OG obrázek"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:124
+msgid "Vybrat výchozí OG obrázek"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:125
+msgid "Použít tento obrázek"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:126
+msgid "Vybrat obrázek"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:128
+msgid "Odebrat"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:131
+msgid "Použije se jako og:image, když příspěvek nemá náhledový obrázek. Doporučeno 1200×630 px, formát JPG nebo PNG."
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:146
+msgid "Pro které CPT SEO pole zobrazit"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:162
+msgid "Zobrazit nastavení v editaci příspěvku"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:180
+msgid "Vyloučit ze sitemap"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:195
+msgid "Tenhle tab vlastní sitemapu negeneruje — nastavuje nativní WP Core sitemapu, aby respektovala „Skrýt pro vyhledávače (noindex)“ a „Vyloučit ze sitemap“ z tabu CPT výše. Žádná cache ani ruční přegenerování není potřeba, obsah je vždy živý."
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:200
+#: includes/Modules/Seo/views/submenu.php:201
+msgid "Kopírovat"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:204
+msgid "Otevřít"
+msgstr ""
+
+#: includes/Modules/Seo/views/submenu.php:212
+msgid "Web je nastavený jako „Nedoporučovat vyhledávačům indexování tohoto webu“ (Nastavení → Čtení) — WordPress proto sitemapu vůbec negeneruje (vrátí 404)."
+msgstr ""
+
+#: includes/Modules/SvgUpload/SvgUploadModule.php:136
+msgid "Nemáš oprávnění nahrávat SVG soubory."
+msgstr ""
+
+#: includes/Modules/SvgUpload/SvgUploadModule.php:141
+msgid "SVG se nepodařilo bezpečně vyčistit, nahrání bylo zamítnuto."
+msgstr ""
+
+#: includes/Modules/SvgUpload/views/submenu.php:26
+msgid "Po zapnutí půjde do médiatéky nahrávat SVG soubory. Každý nahraný soubor projde sanitizací přes knihovnu enshrined/svg-sanitize (stejnou jako plugin Safe SVG) — z SVG se odstraní prvky script, on* event handlery a další prvky, které by šlo zneužít k XSS útoku."
+msgstr ""
+
+#: includes/Modules/SvgUpload/views/submenu.php:29
+msgid "SVG i po vyčištění zůstává rizikovější než rastrový obrázek"
+msgstr ""
+
+#: includes/Modules/SvgUpload/views/submenu.php:30
+msgid "— dovol nahrávání jen rolím, kterým opravdu důvěřuješ."
+msgstr ""
+
+#: includes/Modules/SvgUpload/views/submenu.php:37
+msgid "Co sanitizace odstraní"
+msgstr ""
+
+#: includes/Modules/SvgUpload/views/submenu.php:40
+msgid "Prvky script a foreignObject, on* handlery (onload, onclick...), odkazy na vzdálené zdroje a další nebezpečné prvky. Samotná kresba (cesty, tvary, barvy, viewBox) zůstane beze změny."
+msgstr ""
+
+#: includes/Modules/SvgUpload/views/submenu.php:47
+msgid "Kdo smí SVG nahrávat"
+msgstr ""
+
+#: includes/Modules/SvgUpload/views/submenu.php:49
+msgid "Dokud nezaškrtneš žádnou roli, platí výchozí chování WordPressu — nahrát smí kdokoliv s oprávněním nahrávat soubory (upload_files)."
+msgstr ""
+
+#: includes/Modules/SvgUpload/views/submenu.php:61
+msgid "Velké soubory"
+msgstr ""
+
+#: includes/Modules/SvgUpload/views/submenu.php:66
+msgid "Povolit sanitizaci i u neobvykle velkých SVG souborů"
+msgstr ""
+
+#: includes/Modules/SvgUpload/views/submenu.php:70
+msgid "Sanitizátor má výchozí bezpečnostní limit velikosti — u velkých souborů (tisíce elementů) zapni jen, pokud jim důvěřuješ, sanitizace pak trvá déle."
+msgstr ""
+
+#. translators: %s: seznam názvů kolidujících pluginů oddělených čárkou
+#: includes/Support/Conflicts.php:49
+#, php-format
+msgid "Detekován aktivní plugin %s, který může s tímto modulem kolidovat (duplicitní zpracování). Doporučujeme ho deaktivovat."
+msgid_plural "Detekovány aktivní pluginy %s, které mohou s tímto modulem kolidovat (duplicitní zpracování). Doporučujeme je deaktivovat."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Support/DatabaseImporter.php:34
+msgid "Soubor zálohy se nepodařilo otevřít."
+msgstr ""
+
+#. translators: %s: chybová hláška z databáze
+#: includes/Support/DatabaseImporter.php:90
+#, php-format
+msgid "Obnova se zastavila na chybě databáze: %s"
+msgstr ""

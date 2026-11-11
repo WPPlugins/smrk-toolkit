@@ -1,0 +1,13 @@
+{
+    "name": "smrk/smrk-toolkit",
+    "description": "SMRK Toolkit — modulární sada nástrojů pro WordPress.",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.0",
+        "enshrined/svg-sanitize": "^1.0"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "classmap-authoritative": true
+    }
+}

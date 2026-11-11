@@ -1,0 +1,217 @@
+.smrk-reorder-list,
+.smrk-term-children {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.smrk-term-children {
+  margin-left: 28px;
+  margin-top: 4px;
+
+  // Prázdný seznam (bez <li>) nechceme vidět jako mezeru — :empty tu nejde použít,
+  // PHP šablona nechává mezi <ul> a </ul> bílé znaky (text node).
+  &:not(:has(li)) {
+    margin: 0;
+  }
+}
+
+.smrk-reorder-item {
+  margin-bottom: 4px;
+  // FLIP animace (JS) hýbe transformem přímo na <li> — position:relative, ať se
+  // translate() neprojeví mimo běžný flow a nepřekrývá sousední řádky nesmyslně.
+  position: relative;
+}
+
+.smrk-reorder-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  padding: 8px 10px;
+  transition: background-color 0.4s ease;
+
+  &.is-flash {
+    background-color: #d7ecdd;
+    transition: background-color 0.1s ease;
+  }
+}
+
+.smrk-reorder-handle {
+  cursor: move;
+  color: #787c82;
+  flex: 0 0 auto;
+}
+
+.smrk-toggle,
+.smrk-toggle-spacer {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+}
+
+.smrk-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  color: #787c82;
+
+  .dashicons {
+    transition: transform 0.15s ease;
+  }
+
+  &.is-collapsed .dashicons {
+    transform: rotate(-90deg);
+  }
+}
+
+// Prázdné vnořené seznamy jsou v klidu neviditelné (0 výška) — při tažení jim
+// dáme viditelnou plochu, ať je kam přetáhnout položku a udělat z ní dítě.
+.smrk-term-children.smrk-empty-dropzone {
+  min-height: 32px;
+  outline: 1px dashed #b1b4b8;
+  outline-offset: -1px;
+  border-radius: 4px;
+}
+
+.smrk-reorder-title {
+  flex: 1 1 auto;
+  font-weight: 500;
+}
+
+.smrk-reorder-status {
+  font-weight: 400;
+  color: #787c82;
+}
+
+.smrk-reorder-count {
+  color: #787c82;
+  font-size: 12px;
+}
+
+.smrk-reorder-arrows {
+  display: flex;
+  gap: 4px;
+  flex: 0 0 auto;
+
+  .button {
+    min-width: 30px;
+    padding: 0 6px;
+    line-height: 26px;
+  }
+}
+
+.ui-sortable-helper {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.smrk-term-placeholder {
+  border: 1px dashed #b1b4b8;
+  border-radius: 4px;
+  height: 42px;
+  margin-bottom: 4px;
+  background: #f6f7f7;
+}
+
+.smrk-perpage-form {
+  margin: 16px 0;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+
+.smrk-accordion-term {
+  margin-bottom: 6px;
+}
+
+.smrk-accordion-term__toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: #f6f7f7;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  padding: 10px 12px;
+  cursor: pointer;
+  text-align: left;
+  font-weight: 600;
+
+  .dashicons {
+    transition: transform 0.15s ease;
+    color: #787c82;
+  }
+
+  &.is-collapsed .dashicons {
+    transform: rotate(-90deg);
+  }
+}
+
+.smrk-accordion-term__title {
+  flex: 1 1 auto;
+}
+
+.smrk-accordion-term__body {
+  padding: 10px 0 4px 12px;
+}
+
+.smrk-reorder-thumb {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f0f0f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.smrk-reorder-meta {
+  display: block;
+  font-size: 12px;
+  color: #787c82;
+  font-weight: 400;
+}
+
+.smrk-reorder-empty {
+  color: #787c82;
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.smrk-dev-query-box {
+  margin: 24px 0 0;
+  max-width: 800px;
+  background: #f6f7f7;
+  border: 1px solid #dcdcde;
+  border-radius: 4px;
+  padding: 16px;
+
+  pre {
+    background: #f0f0f1;
+    border: 1px solid #dcdcde;
+    border-radius: 4px;
+    padding: 12px 14px;
+    font-size: 12px;
+    overflow-x: auto;
+    white-space: pre;
+    margin: 8px 0 0;
+  }
+}

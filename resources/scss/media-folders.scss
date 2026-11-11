@@ -1,0 +1,200 @@
+.smrk-mf-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+
+  #wp-media-grid {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+.smrk-mf-wrap {
+  flex: 0 0 240px;
+  margin-top: 20px;
+}
+
+// Hlavní stránka Médií na desktopu — panel zůstává při scrollu gridu vidět
+// (783px = breakpoint, od kterého má WP pevnou 32px admin lištu)
+@media (min-width: 783px) {
+  .smrk-mf-layout > .smrk-mf-wrap {
+    position: sticky;
+    top: 52px;
+    max-height: calc(100vh - 72px);
+    overflow-y: auto;
+  }
+}
+
+// Panel uvnitř wp.media MODALU (ACF pole, náhledový obrázek, "Přidat
+// médium"...) — na rozdíl od hlavní stránky Médií (viz .smrk-mf-layout výše,
+// tam je to jednoduchý flex) je .attachments-browser uvnitř modalu layoutovaný
+// jádrem přes position:absolute (.media-toolbar/.attachments/.attachments-wrapper
+// mají left:0/right:300px, aby udělaly místo panelu Detail souboru napravo),
+// takže panel nalevo musí použít STEJNOU techniku, jinak by se s obsahem
+// překrýval — viz wp-includes/css/media-views.css pro přesné vzory, ze kterých
+// tahle pravidla vychází (jen zrcadlená doleva, žádné !important).
+.attachments-browser.smrk-mf-has-sidebar {
+  position: relative;
+
+  > .smrk-mf-wrap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 220px;
+    margin-top: 0;
+    padding: 16px 12px;
+    box-sizing: border-box;
+    background: #f6f7f7;
+    border-right: 1px solid #dcdcde;
+    overflow: auto;
+    z-index: 76;
+
+    .smrk-mf-title {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .smrk-mf-sidebar {
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+  }
+
+  .media-toolbar {
+    left: 220px;
+  }
+
+  &:not(.has-load-more) .attachments,
+  &.has-load-more .attachments-wrapper,
+  .uploader-inline {
+    left: 220px;
+  }
+}
+
+.smrk-mf-title {
+  margin: 0 0 17px;
+  font-size: 23px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.smrk-mf-sidebar {
+  background: #fff;
+  border: 1px solid #c3c4c7;
+  padding: 12px;
+}
+
+.smrk-mf-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.smrk-mf-row {
+  position: relative;
+
+  &.is-drop-target > .smrk-mf-row__link {
+    background: color-mix(in srgb, var(--wp-admin-theme-color, #2271b1) 15%, white);
+    outline: 1px dashed var(--wp-admin-theme-color, #2271b1);
+  }
+}
+
+.smrk-mf-row__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 6px;
+  border-radius: 3px;
+  text-decoration: none;
+  color: #1d2327;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+
+  &:hover {
+    background: #f0f0f1;
+  }
+
+  &.is-active {
+    background: var(--wp-admin-theme-color, #2271b1);
+    color: #fff;
+
+    .smrk-mf-row__icon {
+      color: #fff;
+    }
+  }
+}
+
+.smrk-mf-row__icon {
+  flex: 0 0 auto;
+  color: #8c8f94;
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.smrk-mf-row__label {
+  flex: 1 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smrk-mf-row__count {
+  flex: 0 0 auto;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.smrk-mf-row__actions {
+  position: absolute;
+  right: 4px;
+  top: 6px;
+  display: none;
+  gap: 2px;
+  background: #fff;
+  padding-left: 4px;
+}
+
+.smrk-mf-row:hover > .smrk-mf-row__actions {
+  display: flex;
+}
+
+.smrk-mf-row__action {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #646970;
+  font-size: 13px;
+  line-height: 1;
+  padding: 2px 4px;
+
+  &:hover {
+    color: #d63638;
+  }
+}
+
+.smrk-mf-new {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.attachment[draggable='true'] {
+  cursor: grab;
+}
+
+.smrk-mf-detail-field {
+  .smrk-mf-detail-select {
+    width: 100%;
+    margin-top: 4px;
+  }
+}
+
+// Kritická oprava: nativní WP upload dropzone (plupload, viz media-folders.js
+// preventUploaderHijack) reaguje na JAKÝKOLIV drag přes stránku včetně tažení
+// existující přílohy na složku — po dobu vlastního tažení ji proto schováme.
+body.smrk-mf-dragging .uploader-window {
+  display: none !important;
+}

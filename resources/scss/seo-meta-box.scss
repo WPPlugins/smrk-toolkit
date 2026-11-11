@@ -1,0 +1,48 @@
+.smrk-seo-meta-box {
+  hr {
+    margin: 16px 0;
+    border: none;
+    border-top: 1px solid #dcdcde;
+  }
+
+  // !important: WP core (edit.css) cílí "span.description" přímo na element+třídu,
+  // což v praxi u některých admin skinů/pořadí načtení stylů vyhrává nad naší třídou.
+  .description {
+    font-size: 11px !important;
+  }
+
+  .smrk-seo-preview {
+    margin: 4px 0;
+    padding: 6px 8px;
+    background: #f6f7f7;
+    border-radius: 3px;
+    font-size: 12px;
+    color: #646970;
+
+    strong {
+      color: #1d2327;
+      font-weight: 600;
+    }
+  }
+
+  label.is-disabled {
+    color: #a7aaad;
+    cursor: not-allowed;
+  }
+}
+
+.smrk-seo-counter {
+  font-size: 11px;
+  color: #646970;
+  text-align: right;
+  margin-top: 2px;
+
+  &.is-near {
+    color: #a35a00;
+  }
+
+  &.is-over {
+    color: #a52121;
+    font-weight: 600;
+  }
+}

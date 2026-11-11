@@ -1,0 +1,709 @@
+.smrk-settings {
+  .notice .dashicons-warning {
+    color: #a35a00;
+    vertical-align: text-bottom;
+  }
+
+  .smrk-credit {
+    margin-top: 32px;
+    color: #787c82;
+    font-size: 12px;
+
+    a {
+      color: inherit;
+      text-decoration: underline;
+    }
+  }
+
+  .smrk-modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .smrk-module-tile {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 10px;
+    padding: 24px;
+    position: relative;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+    &.is-enabled {
+      border-color: var(--wp-admin-theme-color-darker-10, #1a7a34);
+      box-shadow: 0 0 0 1px var(--wp-admin-theme-color-darker-10, #1a7a34);
+    }
+
+    &.is-disabled {
+      opacity: 0.55;
+    }
+  }
+
+  .smrk-module-tile__icon {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 10px;
+    background: #f0f0f1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .dashicons {
+      width: 28px;
+      height: 28px;
+      font-size: 28px;
+      color: #50575e;
+    }
+  }
+
+  .smrk-module-tile.is-enabled .smrk-module-tile__icon {
+    background: color-mix(in srgb, var(--wp-admin-theme-color-darker-10, #1a7a34) 18%, white);
+
+    .dashicons {
+      color: var(--wp-admin-theme-color-darker-10, #1a7a34);
+    }
+  }
+
+  .smrk-module-tile__body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .smrk-module-tile__title {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  .smrk-module-tile__description {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: #646970;
+    line-height: 1.5;
+  }
+
+  .smrk-module-tile__meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .smrk-module-tile__configure {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 10px;
+    border: 1px solid var(--wp-admin-theme-color, #2271b1);
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: var(--wp-admin-theme-color, #2271b1);
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+
+    &:hover,
+    &:focus {
+      background: color-mix(in srgb, var(--wp-admin-theme-color, #2271b1) 10%, white);
+      color: var(--wp-admin-theme-color, #2271b1);
+    }
+  }
+
+  // Tabulkový layout Moduly/Oprávnění na Rozcestníku — jeden modul = jeden
+  // řádek (na rozdíl od .smrk-modules-grid, což zůstává jen pro zjednodušený
+  // seznam Editora, viz settings-page-editor.php).
+  .smrk-modules-table {
+    margin-top: 16px;
+    border-collapse: collapse;
+
+    td,
+    th {
+      vertical-align: middle;
+    }
+
+    tr.is-disabled {
+      opacity: 0.55;
+    }
+  }
+
+  .smrk-modules-table__module {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    .dashicons {
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      font-size: 32px;
+      color: #50575e;
+    }
+
+    strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: #646970;
+    }
+  }
+
+  .smrk-modules-table tr.is-enabled .smrk-modules-table__module .dashicons {
+    color: var(--wp-admin-theme-color-darker-10, #1a7a34);
+  }
+
+  .smrk-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+
+    .dashicons {
+      width: 12px;
+      height: 12px;
+      font-size: 12px;
+    }
+
+    &--conflict {
+      background: #fbe1e1;
+      color: #a52121;
+    }
+
+    &--warning {
+      background: #fdf0d5;
+      color: #a35a00;
+    }
+  }
+
+  // Přístupný toggle switch — skrytý checkbox + stylovaná pilulka.
+  .smrk-switch {
+    flex: 0 0 auto;
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 26px;
+
+    input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer;
+      z-index: 1;
+
+      &:disabled {
+        cursor: not-allowed;
+      }
+
+      &:focus-visible + .smrk-switch__track {
+        outline: var(--wp-admin-border-width-focus, 2px) solid var(--wp-admin-theme-color, #2271b1);
+        outline-offset: 2px;
+      }
+
+      &:checked + .smrk-switch__track {
+        background: var(--wp-admin-theme-color-darker-10, #1a7a34);
+
+        .smrk-switch__thumb {
+          transform: translateX(18px);
+        }
+      }
+
+      &:disabled + .smrk-switch__track {
+        background: #dcdcde;
+      }
+    }
+  }
+
+  // Malá ikonka oka na dlaždici — schová položku modulu ze submenu SMRK
+  // (modul zůstává aktivní), na rozdíl od .smrk-switch to NENÍ zapnutí/vypnutí.
+  .smrk-menu-visibility-toggle {
+    flex: 0 0 auto;
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+
+    input {
+      position: absolute;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .dashicons {
+      position: absolute;
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      color: #8c8f94;
+    }
+
+    .smrk-menu-visibility-toggle__icon--hidden {
+      display: none;
+    }
+
+    input:not(:checked) ~ .smrk-menu-visibility-toggle__icon--visible {
+      display: none;
+    }
+
+    input:not(:checked) ~ .smrk-menu-visibility-toggle__icon--hidden {
+      display: inline-block;
+    }
+
+    input:focus-visible ~ .dashicons {
+      outline: var(--wp-admin-border-width-focus, 2px) solid var(--wp-admin-theme-color, #2271b1);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+  }
+
+  .smrk-switch__track {
+    position: absolute;
+    inset: 0;
+    background: #a7aaad;
+    border-radius: 999px;
+    transition: background-color 0.15s ease;
+  }
+
+  .smrk-switch__thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s ease;
+  }
+
+  // Sdílené pro submenu stránky modulů (např. Duplikace).
+  .smrk-module-page {
+    max-width: 720px;
+
+    // Pro stránky se širokou tabulkou (Monitor 404 apod.) — 720px na sloupec
+    // akcí v posledním sloupci nestačí a odkazy se divně zalamují.
+    &--wide {
+      max-width: none;
+    }
+
+    .smrk-module-page__intro {
+      background: #fff;
+      border: 1px solid #dcdcde;
+      border-left: 4px solid #1a7a34;
+      border-radius: 4px;
+      padding: 14px 18px;
+      margin: 16px 0 24px;
+
+      p:first-child {
+        margin-top: 0;
+      }
+
+      p:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .smrk-post-types {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 8px 20px;
+      background: #fff;
+      border: 1px solid #dcdcde;
+      border-radius: 4px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .smrk-post-types label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+
+      // Nativní checkbox má opticky jiný střed než text vedle něj i uvnitř
+      // align-items:center — posunout o pár px níž pro vizuální srovnání s labelem.
+      input[type="checkbox"] {
+        position: relative;
+        top: 1px;
+      }
+    }
+
+    .smrk-post-type-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    // Jeden CPT/taxonomie = jeden celoškálový řádek/blok — na rozdíl od
+    // .smrk-post-types (mřížka jen s checkboxem) tu je místo i pro další
+    // volby (thumbnail, meta pole), aniž by se to na jednom řádku mačkalo.
+    .smrk-reorder-config-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .smrk-reorder-config-row {
+      background: #fff;
+      border: 1px solid #dcdcde;
+      border-radius: 4px;
+      padding: 14px 18px;
+    }
+
+    .smrk-reorder-config-row__main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+
+        input[type="checkbox"] {
+          position: relative;
+          top: 1px;
+        }
+      }
+    }
+
+    .smrk-reorder-config-row__hint {
+      font-weight: 400;
+      font-size: 12px;
+      color: #646970;
+    }
+
+    .smrk-reorder-config-row__options {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 24px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #f0f0f1;
+      font-size: 13px;
+
+      &[hidden] {
+        display: none;
+      }
+
+      label {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 400;
+
+        input[type="checkbox"] {
+          position: relative;
+          top: 1px;
+        }
+
+        &.is-disabled {
+          color: #a7aaad;
+          cursor: not-allowed;
+        }
+      }
+    }
+
+    .smrk-reorder-config-row__text-field {
+      flex: 1 1 320px;
+
+      input {
+        flex: 1 1 auto;
+      }
+    }
+
+    // Breadcrumbs — CPT tab, kompaktní checkbox vedle selectu hlavní taxonomie
+    // (na rozdíl od __text-field se nemá roztahovat na celou šířku řádku).
+    .smrk-bc-taxonomy-no-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .smrk-code {
+      display: block;
+      background: #f0f0f1;
+      border: 1px solid #dcdcde;
+      border-radius: 4px;
+      padding: 12px 14px;
+      font-size: 12px;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .smrk-example-box {
+      margin-top: 12px;
+      background: #f6fbf8;
+      border: 1px solid #cfe8d9;
+      border-left: 3px solid #4e9a66;
+      border-radius: 6px;
+      padding: 14px 16px;
+      max-width: 520px;
+    }
+
+    .smrk-example-box--warning {
+      background: #fdf6e3;
+      border-color: #f5dba0;
+      border-left-color: #dba617;
+
+      .smrk-example-box__label {
+        color: #a35a00;
+      }
+    }
+
+    .smrk-example-box__label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #4e9a66;
+      margin-bottom: 8px;
+    }
+
+    .smrk-example-box__row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      padding-block: 3px;
+    }
+
+    .smrk-example-box__row + .smrk-example-box__row {
+      margin-top: 2px;
+    }
+
+    .smrk-example-box__key {
+      flex: 0 0 auto;
+      width: 42px;
+      color: #646970;
+    }
+
+    .smrk-example-box__row code {
+      background: #fff;
+      border: 1px solid #dcdcde;
+      border-radius: 4px;
+      padding: 3px 8px;
+      font-size: 12px;
+    }
+
+    .smrk-example-box__arrow {
+      color: #4e9a66;
+      flex: 0 0 auto;
+    }
+
+    .smrk-example-box__note {
+      margin: 10px 0 0;
+      font-size: 12px;
+      color: #646970;
+    }
+
+    // Na rozdíl od .smrk-post-types (mřížka pro víc položek) tohle je pro jednotlivé
+    // přepínače na celou šířku — bez grid sloupců, ať se label nezalamuje zbytečně.
+    .smrk-checkbox-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fff;
+      border: 1px solid #dcdcde;
+      border-radius: 4px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+
+    .smrk-checkbox-list label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      white-space: nowrap;
+
+      input[type="checkbox"] {
+        position: relative;
+        top: 1px;
+      }
+    }
+
+    .smrk-count-badge {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 10px;
+      background: #f0f0f1;
+      color: #50575e;
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+  }
+
+  // Stejný tvar jako .button.button-small, jen v červené — pro destruktivní
+  // akce (Smazat), kde chceme vizuálně odlišit od Stáhnout/Obnovit, ale ne
+  // ustoupit zpátky k obyčejnému textovému odkazu (.button-link-delete).
+  .smrk-button-danger {
+    color: #fff;
+    background: #d63638;
+    border-color: #d63638;
+
+    &:hover,
+    &:focus {
+      background: #b32d2e;
+      border-color: #b32d2e;
+      color: #fff;
+    }
+  }
+
+  // Výrazný stavový box (Cache Lite — "Stav: Cache aktivní/vypnutá") —
+  // generický název, ať jde případně použít i jinde.
+  .smrk-status-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 15px;
+    margin: 12px 0 20px;
+    max-width: 520px;
+
+    .dashicons {
+      font-size: 22px;
+      width: 22px;
+      height: 22px;
+    }
+
+    &--active {
+      background: #edfaef;
+      border: 1px solid #b8e6c1;
+      color: #1a7a34;
+    }
+
+    &--inactive {
+      background: #fbe1e1;
+      border: 1px solid #f3b8b8;
+      color: #a52121;
+    }
+  }
+
+  // Sdílené záložky nahoře na stránce (Řazení — výběr taxonomie; Cookie lišta —
+  // výběr jazyka) — generický název bez "reorder" prefixu, proto tu a ne v reorder.scss.
+  .smrk-tab-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin: 16px 0;
+    border-bottom: 1px solid #dcdcde;
+  }
+
+  .smrk-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-bottom: none;
+    border-radius: 4px 4px 0 0;
+    background: none;
+    text-decoration: none;
+    color: #2271b1;
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+
+    &.is-active {
+      background: #fff;
+      border-color: #dcdcde;
+      color: #1d2327;
+      font-weight: 600;
+      margin-bottom: -1px;
+      padding-bottom: 11px;
+    }
+  }
+
+  .smrk-tab__warning {
+    color: #a52121;
+    font-size: 15px;
+    width: 15px;
+    height: 15px;
+  }
+
+  .smrk-tab-panel[hidden] {
+    display: none;
+  }
+
+  // Stránkování na strankách Pořadí (posty i termy) — WP core .page-numbers
+  // je defaultně drobný text, tady chceme jasně klikatelné, výrazné bloky.
+  .tablenav-pages {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 20px 0;
+
+    .displaying-num {
+      margin-right: 10px;
+      font-size: 13px;
+      color: #646970;
+    }
+
+    .page-numbers {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 38px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid #dcdcde;
+      border-radius: 6px;
+      background: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      color: #2c3338;
+      text-decoration: none;
+
+      &:hover {
+        border-color: #1a7a34;
+        color: #1a7a34;
+      }
+
+      &.current {
+        background: #1a7a34;
+        border-color: #1a7a34;
+        color: #fff;
+      }
+
+      &.dots {
+        border-color: transparent;
+        background: transparent;
+      }
+    }
+  }
+}
