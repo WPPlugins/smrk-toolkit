@@ -655,6 +655,43 @@
     height: 15px;
   }
 
+  // Štítek v záložce (Cache Lite — „Konfigurace: Nedokončeno“).
+  .smrk-tab__badge {
+    display: inline-block;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+    white-space: nowrap;
+
+    &--warning {
+      background: #fcf0d4;
+      border: 1px solid #f0c33c;
+      color: #8a5a00;
+    }
+  }
+
+  // Hotový krok ručního postupu (Cache Lite — Konfigurace).
+  .smrk-step-done {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 8px;
+    color: #1a7a34;
+    font-weight: 600;
+
+    .dashicons {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  details.smrk-example-box > summary {
+    cursor: pointer;
+  }
+
   .smrk-tab-panel[hidden] {
     display: none;
   }

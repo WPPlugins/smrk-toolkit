@@ -63,6 +63,12 @@ class Plugin {
 		}
 
 		\SMRK_Cache::purge_all();
+
+		// Drop-in advanced-cache.php nese verzi pluginu — přepsat ho a znovu exportovat jeho konfiguraci.
+		if ( $this->settings->is_enabled( 'cache' ) ) {
+			( new \Smrk\Modules\Cache\CacheModule() )->sync_dropin();
+		}
+
 		update_option( self::VERSION_OPTION, SMRK_VERSION, false );
 	}
 
@@ -81,9 +87,19 @@ class Plugin {
 		return $this->booted_modules;
 	}
 
+	/**
+	 * Znovuzapnutí pluginu se zapnutým modulem Cache Lite vrátí drop-in advanced-cache.php.
+	 */
 	public static function activate(): void {
+		if ( self::instance()->settings()->is_enabled( 'cache' ) ) {
+			( new \Smrk\Modules\Cache\CacheModule() )->sync_dropin();
+		}
 	}
 
+	/**
+	 * Deaktivace uklidí jen vlastní drop-in (se značkou SMRK) a jeho konfiguraci.
+	 */
 	public static function deactivate(): void {
+		( new \Smrk\Modules\Cache\CacheDropIn( new \Smrk\Modules\Cache\CacheStorage() ) )->uninstall();
 	}
 }

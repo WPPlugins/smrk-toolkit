@@ -5,6 +5,9 @@
  * @var array{count:int, size:int, oldest:?int, newest:?int} $stats
  * @var array<int, array{key:string, url:string, path:string, size:int, created_at:int}> $entries
  * @var int $preload_remaining
+ * @var array<string,mixed> $early Stav drop-inu (CacheDropIn::status()).
+ * @var array{result:string, header:string, checked_at:int}|null $early_probe
+ * @var string $early_contents
  */
 
 use Smrk\Support\Conflicts;
@@ -30,6 +33,31 @@ if ( ! defined( 'ABSPATH' ) ) {
 				?>
 			</p>
 		</div>
+	<?php elseif ( isset( $_GET['smrk_cache_dropin'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+		<?php
+		$smrk_dropin_result   = sanitize_key( wp_unslash( $_GET['smrk_cache_dropin'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$smrk_dropin_messages = array(
+			'ok'            => array( 'success', __( 'Soubor advanced-cache.php je zapsaný.', 'smrk-toolkit' ) ),
+			'removed'       => array( 'success', __( 'Soubor advanced-cache.php je odebraný.', 'smrk-toolkit' ) ),
+			'foreign'       => array( 'warning', __( 'advanced-cache.php patří jinému pluginu — nepřepsán.', 'smrk-toolkit' ) ),
+			'not-writable'  => array( 'error', __( 'Soubor advanced-cache.php nejde zapsat (práva souborů). Nainstaluj ho ručně podle návodu v záložce Konfigurace.', 'smrk-toolkit' ) ),
+			'remove-failed' => array( 'error', __( 'Soubor advanced-cache.php nejde smazat (práva souborů). Smaž soubor ručně.', 'smrk-toolkit' ) ),
+			'unsupported'   => array( 'warning', __( 'Včasná cache není v multisite podporovaná.', 'smrk-toolkit' ) ),
+		);
+		$smrk_dropin_message  = $smrk_dropin_messages[ $smrk_dropin_result ] ?? null;
+		$smrk_wpc_result      = isset( $_GET['smrk_cache_wp_cache'] ) ? sanitize_key( wp_unslash( $_GET['smrk_cache_wp_cache'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		if ( 'ok' === $smrk_dropin_result && 'ok' === $smrk_wpc_result ) {
+			$smrk_dropin_message = array( 'success', __( 'Soubor advanced-cache.php je zapsaný a WP_CACHE zapnuté.', 'smrk-toolkit' ) );
+		} elseif ( 'ok' === $smrk_dropin_result && '' !== $smrk_wpc_result ) {
+			$smrk_dropin_message = array( 'warning', __( 'Soubor advanced-cache.php je zapsaný, ale WP_CACHE se zapnout nepovedlo. Dokonči ho ručně podle návodu v záložce Konfigurace.', 'smrk-toolkit' ) );
+		}
+		?>
+		<?php if ( null !== $smrk_dropin_message ) : ?>
+			<div class="notice notice-<?php echo esc_attr( $smrk_dropin_message[0] ); ?> is-dismissible"><p><?php echo esc_html( $smrk_dropin_message[1] ); ?></p></div>
+		<?php endif; ?>
+	<?php elseif ( isset( $_GET['smrk_cache_probed'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
+		<div class="notice notice-info is-dismissible"><p><?php esc_html_e( 'Ověření včasné cache proběhlo, výsledek je v záložce Konfigurace.', 'smrk-toolkit' ); ?></p></div>
 	<?php elseif ( isset( $_GET['smrk_saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended ?>
 		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Nastavení uloženo.', 'smrk-toolkit' ); ?></p></div>
 	<?php endif; ?>
@@ -45,6 +73,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 		<div class="smrk-tab-bar" data-tab-group="cache-main">
 			<button type="button" class="smrk-tab is-active" data-tab="stav"><?php esc_html_e( 'Stav', 'smrk-toolkit' ); ?></button>
+			<button type="button" class="smrk-tab" data-tab="vcasna">
+				<?php esc_html_e( 'Konfigurace', 'smrk-toolkit' ); ?>
+				<?php if ( $early['supported'] && ( 'installed' !== $early['dropin'] || ! $early['wp_cache'] ) ) : ?>
+					<span class="smrk-tab__badge smrk-tab__badge--warning"><?php esc_html_e( 'Nedokončeno', 'smrk-toolkit' ); ?></span>
+				<?php endif; ?>
+			</button>
 			<button type="button" class="smrk-tab" data-tab="obecne"><?php esc_html_e( 'Obecné', 'smrk-toolkit' ); ?></button>
 			<button type="button" class="smrk-tab" data-tab="vyjimky"><?php esc_html_e( 'Výjimky', 'smrk-toolkit' ); ?></button>
 			<?php if ( $module->woocommerce_active() ) : ?>
@@ -114,6 +148,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<p class="description">
 				<?php esc_html_e( 'Preload zkusí najít URL v sitemapě (nativní WP, Yoast, RankMath/AIOSEO) a postupně je (po malých dávkách přes WP-Cron) navštíví, ať jsou v cachi hned připravené. Bez jakékoliv sitemapy použije jako zálohu přímý výpis publikovaného obsahu.', 'smrk-toolkit' ); ?>
 			</p>
+		</div>
+
+		<div class="smrk-tab-panel" data-tab-group="cache-main" data-tab="vcasna" hidden>
+			<?php include SMRK_PLUGIN_DIR . 'includes/Modules/Cache/views/early-cache.php'; ?>
 		</div>
 
 		<form method="post">

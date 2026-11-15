@@ -10,3 +10,19 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 
 delete_option( 'smrk_settings' );
 delete_option( 'smrk_version' );
+delete_option( 'smrk_cache_probe_token' );
+
+// Drop-in včasné cache a jeho konfigurace (deaktivace je už měla smazat) — advanced-cache.php
+// jen se značkou SMRK, cizí soubor jiného cache pluginu zůstává.
+$smrk_dropin = WP_CONTENT_DIR . '/advanced-cache.php';
+
+if ( is_file( $smrk_dropin ) && false !== strpos( (string) file_get_contents( $smrk_dropin, false, null, 0, 16384 ), 'SMRK-TOOLKIT-ADVANCED-CACHE' ) ) {
+	wp_delete_file( $smrk_dropin );
+}
+
+// Vlastní řádek WP_CACHE (wp-config.php / .env v Bedrocku) se značkou SMRK; cizí definice zůstává.
+require_once __DIR__ . '/includes/Modules/Cache/WpCacheSwitch.php';
+( new \Smrk\Modules\Cache\WpCacheSwitch() )->disable();
+
+$smrk_upload_dir = wp_upload_dir( null, false );
+wp_delete_file( trailingslashit( $smrk_upload_dir['basedir'] ) . 'smrk-cache/config.php' );

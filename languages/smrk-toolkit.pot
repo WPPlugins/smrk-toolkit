@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SMRK Toolkit 1.0.4\n"
+"Project-Id-Version: SMRK Toolkit 1.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smrk-toolkit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-07T07:22:25+00:00\n"
+"POT-Creation-Date: 2026-11-15T04:01:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: smrk-toolkit\n"
@@ -53,13 +53,13 @@ msgstr ""
 
 #: includes/Admin/SettingsPage.php:34
 #: includes/Modules/Breadcrumbs/BreadcrumbsModule.php:240
-#: includes/Modules/Cache/CacheModule.php:499
-#: includes/Modules/Cache/CacheModule.php:511
+#: includes/Modules/Cache/CacheModule.php:585
+#: includes/Modules/Cache/CacheModule.php:597
 #: includes/Modules/CleanFilenames/CleanFilenamesModule.php:140
 #: includes/Modules/CookieConsent/CookieConsentModule.php:780
 #: includes/Modules/CzechTypography/CzechTypographyModule.php:154
 #: includes/Modules/Duplicate/DuplicateModule.php:209
-#: includes/Modules/LoginPage/LoginPageModule.php:142
+#: includes/Modules/LoginPage/LoginPageModule.php:208
 #: includes/Modules/Reorder/ReorderModule.php:1154
 #: includes/Modules/SearchReplace/SearchReplaceModule.php:96
 #: includes/Modules/SearchReplace/SearchReplaceModule.php:142
@@ -70,16 +70,16 @@ msgid "Nemáte oprávnění provést tuhle akci."
 msgstr ""
 
 #: includes/Admin/SettingsPage.php:45
-#: includes/Modules/AdminNotices/AdminNoticesModule.php:177
+#: includes/Modules/AdminNotices/AdminNoticesModule.php:245
 #: includes/Modules/Backup/BackupModule.php:333
 #: includes/Modules/Breadcrumbs/BreadcrumbsModule.php:293
-#: includes/Modules/Cache/CacheModule.php:578
+#: includes/Modules/Cache/CacheModule.php:674
 #: includes/Modules/CleanFilenames/CleanFilenamesModule.php:108
-#: includes/Modules/Cleanup/CleanupModule.php:353
+#: includes/Modules/Cleanup/CleanupModule.php:349
 #: includes/Modules/CookieConsent/CookieConsentModule.php:746
 #: includes/Modules/CzechTypography/CzechTypographyModule.php:175
 #: includes/Modules/Duplicate/DuplicateModule.php:220
-#: includes/Modules/LoginPage/LoginPageModule.php:216
+#: includes/Modules/LoginPage/LoginPageModule.php:298
 #: includes/Modules/MediaFolders/MediaFoldersModule.php:413
 #: includes/Modules/Monitor404/Monitor404Module.php:195
 #: includes/Modules/Redirects/RedirectsModule.php:248
@@ -105,7 +105,7 @@ msgstr ""
 #: includes/Admin/views/settings-page.php:22
 #: includes/Modules/Backup/views/submenu.php:27
 #: includes/Modules/Breadcrumbs/views/submenu.php:18
-#: includes/Modules/Cache/views/submenu.php:34
+#: includes/Modules/Cache/views/submenu.php:62
 #: includes/Modules/CleanFilenames/views/submenu.php:19
 #: includes/Modules/Cleanup/views/submenu.php:41
 #: includes/Modules/CookieConsent/views/submenu.php:70
@@ -127,7 +127,7 @@ msgstr ""
 
 #: includes/Admin/views/settings-page.php:33
 #: includes/Modules/Breadcrumbs/views/submenu.php:36
-#: includes/Modules/Cache/views/submenu.php:54
+#: includes/Modules/Cache/views/submenu.php:88
 #: includes/Modules/CookieConsent/views/submenu.php:95
 msgid "Dokumentace"
 msgstr ""
@@ -202,10 +202,10 @@ msgstr ""
 #: includes/Modules/Breadcrumbs/views/submenu.php:108
 #: includes/Modules/Breadcrumbs/views/submenu.php:189
 #: includes/Modules/Breadcrumbs/views/submenu.php:211
-#: includes/Modules/Cache/views/submenu.php:155
-#: includes/Modules/Cache/views/submenu.php:189
-#: includes/Modules/Cache/views/submenu.php:221
-#: includes/Modules/Cache/views/submenu.php:252
+#: includes/Modules/Cache/views/submenu.php:193
+#: includes/Modules/Cache/views/submenu.php:227
+#: includes/Modules/Cache/views/submenu.php:259
+#: includes/Modules/Cache/views/submenu.php:290
 #: includes/Modules/CleanFilenames/views/submenu.php:53
 #: includes/Modules/Cleanup/views/submenu.php:135
 #: includes/Modules/CookieConsent/views/submenu.php:573
@@ -418,14 +418,14 @@ msgid "Bezpečné pročištění databáze — staré revize, koš, prošlé tra
 msgstr ""
 
 #: includes/ModuleRegistry.php:138
-#: includes/Modules/Cache/CacheModule.php:42
-#: includes/Modules/Cache/CacheModule.php:54
-#: includes/Modules/Cache/views/submenu.php:17
+#: includes/Modules/Cache/CacheModule.php:46
+#: includes/Modules/Cache/CacheModule.php:58
+#: includes/Modules/Cache/views/submenu.php:20
 msgid "Cache Lite"
 msgstr ""
 
 #: includes/ModuleRegistry.php:139
-#: includes/Modules/Cache/CacheModule.php:46
+#: includes/Modules/Cache/CacheModule.php:50
 msgid "Lehká full-page HTML cache — bezpečné cachování, automatická invalidace, žádné CSS/JS/image optimalizace."
 msgstr ""
 
@@ -465,9 +465,10 @@ msgid "Poprvé zachyceno"
 msgstr ""
 
 #: includes/Modules/AdminNotices/views/submenu.php:61
-#: includes/Modules/Cache/views/submenu.php:82
-#: includes/Modules/Cache/views/submenu.php:86
-#: includes/Modules/Cache/views/submenu.php:275
+#: includes/Modules/Cache/views/early-cache.php:161
+#: includes/Modules/Cache/views/submenu.php:116
+#: includes/Modules/Cache/views/submenu.php:120
+#: includes/Modules/Cache/views/submenu.php:313
 #: includes/Modules/Monitor404/views/submenu.php:60
 msgid "zpět"
 msgstr ""
@@ -543,7 +544,7 @@ msgid "Zatím žádné zálohy."
 msgstr ""
 
 #: includes/Modules/Backup/views/submenu.php:57
-#: includes/Modules/Cache/views/submenu.php:266
+#: includes/Modules/Cache/views/submenu.php:304
 msgid "Vytvořeno"
 msgstr ""
 
@@ -558,12 +559,12 @@ msgid "Poznámka"
 msgstr ""
 
 #: includes/Modules/Backup/views/submenu.php:60
-#: includes/Modules/Cache/views/submenu.php:265
+#: includes/Modules/Cache/views/submenu.php:303
 msgid "Velikost"
 msgstr ""
 
 #: includes/Modules/Backup/views/submenu.php:61
-#: includes/Modules/Cache/views/submenu.php:267
+#: includes/Modules/Cache/views/submenu.php:305
 msgid "Akce"
 msgstr ""
 
@@ -593,7 +594,7 @@ msgid "Opravdu smazat tuhle zálohu?"
 msgstr ""
 
 #: includes/Modules/Backup/views/submenu.php:93
-#: includes/Modules/Cache/views/submenu.php:282
+#: includes/Modules/Cache/views/submenu.php:320
 #: includes/Modules/MediaFolders/MediaFoldersModule.php:155
 #: includes/Modules/Monitor404/views/submenu.php:72
 #: includes/Modules/Redirects/views/submenu.php:131
@@ -779,220 +780,495 @@ msgstr ""
 msgid "Vykreslí kompletní <nav><ol> včetně schema.org BreadcrumbList mikrodat, s texty Domů/Oddělovač z nastavení výše."
 msgstr ""
 
-#: includes/Modules/Cache/CacheModule.php:377
+#: includes/Modules/Cache/CacheDropIn.php:170
+msgid "neznámý plugin"
+msgstr ""
+
+#. translators: %s: název pluginu, kterému patří advanced-cache.php
+#: includes/Modules/Cache/CacheModule.php:129
+#, php-format
+msgid "advanced-cache.php (%s)"
+msgstr ""
+
+#: includes/Modules/Cache/CacheModule.php:429
 msgid "Promazat cache"
 msgstr ""
 
-#: includes/Modules/Cache/CacheModule.php:386
+#: includes/Modules/Cache/CacheModule.php:438
 msgid "Nastavení Cache Lite"
 msgstr ""
 
-#: includes/Modules/Cache/CacheModule.php:398
+#: includes/Modules/Cache/CacheModule.php:450
 msgid "Promazat cache této stránky"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:20
+#: includes/Modules/Cache/views/early-cache.php:29
+msgid "WP_CACHE je už definované jinde (nebo v souboru cizím řádkem) — plugin ho nepřepisuje."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:30
+msgid "config/application.php konstantu WP_CACHE z .env nečte — je to kód v gitu, řádek je potřeba přidat a nasadit."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:31
+msgid "Soubor nejde zapsat (práva souborů)."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:34
+msgid "Nainstalován"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:35
+msgid "Zastaralá verze (bude přepsán)"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:36
+msgid "Chybí"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:37
+msgid "Cizí soubor"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:43
+msgid "Včasná cache není v multisite podporovaná — stránky z cache vrací WordPress jako dosud."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:51
+msgid "Včasná cache běží — stránky z cache jdou ven bez startu WordPressu."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:56
+msgid "Soubor advanced-cache.php i WP_CACHE jsou nastavené, ale zatím neověřené — klikni na „Ověřit“."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:61
+msgid "Včasná cache zatím neběží — stránky z cache vrací WordPress až po svém startu (pomalejší)."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:66
+msgid "Soubor advanced-cache.php načte WordPress hned po wp-config.php, ještě před databází a pluginy. Když je stránka v cache, pošle ji rovnou — na pomalém hostingu to zkrátí odezvu z vteřin na desetiny. Ukládání, invalidace a všechny výjimky zůstávají stejné. Administraci to nezrychlí."
+msgstr ""
+
+#. translators: 1: cesta k souboru, 2: název pluginu
+#: includes/Modules/Cache/views/early-cache.php:75
+#, php-format
+msgid "Soubor %1$s patří jinému cache pluginu (%2$s). SMRK Toolkit ho nepřepíše. Pro včasnou cache Cache Lite nejdřív vypni ten plugin a jeho advanced-cache.php odeber."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:87
+msgid "advanced-cache.php"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:100
+msgid "Zapnuto"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:102
+msgid "Zapsáno, ale zatím se neprojevilo (jiná hodnota v prostředí serveru?)"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:104
+msgid "Vypnuto"
+msgstr ""
+
+#. translators: %s: cesta k wp-config.php nebo .env
+#: includes/Modules/Cache/views/early-cache.php:111
+#, php-format
+msgid "Řádek zapsal SMRK Toolkit do %s, při vypnutí modulu ho zase odebere."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:120
+msgid "advanced-cache.php načtený WordPressem"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:121
+#: includes/Modules/Cache/views/early-cache.php:132
+msgid "Ano"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:121
+msgid "Ne"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:124
+msgid "Konfigurace pro advanced-cache.php"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:126
+msgid "Exportována"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:126
+msgid "Chybí (vytvoří se uložením nastavení)"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:131
+msgid "Složka cache zapisovatelná"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:132
+msgid "Ne — cache se nemůže ukládat"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:135
+msgid "Ověření"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:138
+msgid "Zatím neověřeno."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:140
+msgid "Testovací požadavek na úvodní stránku vrátil stránku z cache (X-SMRK-Cache-Early: HIT)."
+msgstr ""
+
+#. translators: %s: hodnota hlavičky X-SMRK-Cache-Early
+#: includes/Modules/Cache/views/early-cache.php:145
+#, php-format
+msgid "advanced-cache.php běží, ale úvodní stránku z cache nevrátil: %s"
+msgstr ""
+
+#. translators: %s: chybová hláška HTTP požadavku
+#: includes/Modules/Cache/views/early-cache.php:153
+#, php-format
+msgid "Testovací požadavek selhal: %s"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:158
+msgid "advanced-cache.php na testovací požadavek neodpověděl (chybí soubor nebo WP_CACHE)."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:172
+msgid "Nainstalovat automaticky"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:178
+msgid "Ověřit"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:182
+msgid "Odebrat advanced-cache.php? Cache dál poběží ve WordPressu (pomaleji)."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:184
+msgid "Odebrat advanced-cache.php"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:190
+msgid "Ruční instalace"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:192
+msgid "Plugin všechno zapsat sám nemohl (práva souborů, read-only deploy, Bedrock z gitu). Hotové kroky jsou označené, zbytek dokonči ručně:"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:197
+msgid "Nahrát soubor advanced-cache.php"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:199
+#: includes/Modules/Cache/views/early-cache.php:224
+#: includes/Modules/Cache/views/early-cache.php:265
+msgid "Hotovo"
+msgstr ""
+
+#. translators: %s: cesta k souboru advanced-cache.php
+#: includes/Modules/Cache/views/early-cache.php:207
+#, php-format
+msgid "Ulož ho na tomhle webu jako %s (složka wp-content, v Bedrocku web/app). Obsah platí jen pro tenhle web (cesty) — nahraj ho beze změny, konfiguraci si plugin vytvoří sám."
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:214
+msgid "Stáhnout advanced-cache.php"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:215
+msgid "Zkopírováno"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:215
+msgid "Zkopírovat"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:222
+msgid "Zapnout WP_CACHE"
+msgstr ""
+
+#. translators: %s: cesta k wp-config.php
+#: includes/Modules/Cache/views/early-cache.php:236
+#, php-format
+msgid "Do %s nad řádek „That’s all, stop editing!“ přidej (případnou jinou definici WP_CACHE odeber):"
+msgstr ""
+
+#. translators: 1: cesta ke config/application.php, 2: soubor .env
+#: includes/Modules/Cache/views/early-cache.php:247
+#, php-format
+msgid "Tenhle web běží na Bedrocku: do %1$s (k ostatním Config::define) a do %2$s na serveru:"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:263
+msgid "Ověřit, že běží"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:270
+msgid "Klikni výše na „Ověřit“ — stav musí ukázat „Včasná cache běží“. Nebo zapni v záložce Debug debug hlavičky a v anonymním okně / přes curl zkontroluj druhé načtení stránky:"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:279
+msgid "Jak to vrátit zpět"
+msgstr ""
+
+#: includes/Modules/Cache/views/early-cache.php:281
+msgid "Vypni modul Cache Lite (nebo klikni na „Odebrat advanced-cache.php“) — plugin smaže svůj advanced-cache.php i řádek WP_CACHE, který sám zapsal. Ručně nahraný soubor smaž a ručně přidaný řádek s WP_CACHE vrať na false nebo odeber. Samotné WP_CACHE bez souboru nic nedělá."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:23
 msgid "Cache promazána."
 msgstr ""
 
 #. translators: %d: počet URL zařazených do preloadu
-#: includes/Modules/Cache/views/submenu.php:27
+#: includes/Modules/Cache/views/submenu.php:30
 #, php-format
 msgid "Preload spuštěn — do fronty zařazeno %d URL, postupně se zpracují na pozadí."
 msgstr ""
 
+#: includes/Modules/Cache/views/submenu.php:40
+msgid "Soubor advanced-cache.php je zapsaný."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:41
+msgid "Soubor advanced-cache.php je odebraný."
+msgstr ""
+
 #: includes/Modules/Cache/views/submenu.php:42
+msgid "advanced-cache.php patří jinému pluginu — nepřepsán."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:43
+msgid "Soubor advanced-cache.php nejde zapsat (práva souborů). Nainstaluj ho ručně podle návodu v záložce Konfigurace."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:44
+msgid "Soubor advanced-cache.php nejde smazat (práva souborů). Smaž soubor ručně."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:45
+msgid "Včasná cache není v multisite podporovaná."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:51
+msgid "Soubor advanced-cache.php je zapsaný a WP_CACHE zapnuté."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:53
+msgid "Soubor advanced-cache.php je zapsaný, ale WP_CACHE se zapnout nepovedlo. Dokonči ho ručně podle návodu v záložce Konfigurace."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:60
+msgid "Ověření včasné cache proběhlo, výsledek je v záložce Konfigurace."
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:70
 msgid "Lehká full-page HTML cache — žádné CSS/JS/image optimalizace, jen bezpečné ukládání vyrenderovaných stránek na disk a automatická invalidace při změnách obsahu."
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:47
+#: includes/Modules/Cache/views/submenu.php:75
 msgid "Stav"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:48
+#: includes/Modules/Cache/views/submenu.php:77
+msgid "Konfigurace"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:79
+msgid "Nedokončeno"
+msgstr ""
+
+#: includes/Modules/Cache/views/submenu.php:82
 #: includes/Modules/SearchReplace/views/submenu.php:58
 msgid "Obecné"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:49
+#: includes/Modules/Cache/views/submenu.php:83
 msgid "Výjimky"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:53
+#: includes/Modules/Cache/views/submenu.php:87
 msgid "Debug"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:61
+#: includes/Modules/Cache/views/submenu.php:95
 msgid "Stav: Cache aktivní"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:66
+#: includes/Modules/Cache/views/submenu.php:100
 msgid "Stav: Cache vypnutá"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:73
+#: includes/Modules/Cache/views/submenu.php:107
 msgid "Cachovaných stránek"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:77
+#: includes/Modules/Cache/views/submenu.php:111
 msgid "Celková velikost"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:81
+#: includes/Modules/Cache/views/submenu.php:115
 msgid "Nejstarší záznam"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:82
-#: includes/Modules/Cache/views/submenu.php:86
+#: includes/Modules/Cache/views/submenu.php:116
+#: includes/Modules/Cache/views/submenu.php:120
 msgid "—"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:85
+#: includes/Modules/Cache/views/submenu.php:119
 msgid "Nejnovější záznam"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:94
+#: includes/Modules/Cache/views/submenu.php:128
 msgid "Promazat vše"
 msgstr ""
 
 #. translators: %d: počet URL zbývajících v preload frontě
-#: includes/Modules/Cache/views/submenu.php:102
+#: includes/Modules/Cache/views/submenu.php:136
 #, php-format
 msgid "Preload běží — zbývá %d URL"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:110
+#: includes/Modules/Cache/views/submenu.php:144
 msgid "Spustit preload"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:115
+#: includes/Modules/Cache/views/submenu.php:149
 msgid "Preload zkusí najít URL v sitemapě (nativní WP, Yoast, RankMath/AIOSEO) a postupně je (po malých dávkách přes WP-Cron) navštíví, ať jsou v cachi hned připravené. Bez jakékoliv sitemapy použije jako zálohu přímý výpis publikovaného obsahu."
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:126
+#: includes/Modules/Cache/views/submenu.php:164
 msgid "Cache aktivní"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:130
+#: includes/Modules/Cache/views/submenu.php:168
 msgid "Zapnout full-page cache"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:132
+#: includes/Modules/Cache/views/submenu.php:170
 msgid "Vypni při vývoji/ladění — cache se pak globálně obchází bez ohledu na ostatní nastavení."
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:136
+#: includes/Modules/Cache/views/submenu.php:174
 msgid "TTL (hodiny)"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:139
+#: includes/Modules/Cache/views/submenu.php:177
 msgid "Jak dlouho je záznam platný, než se považuje za expirovaný (výchozí 24). 0 = cache automaticky neexpiruje."
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:143
+#: includes/Modules/Cache/views/submenu.php:181
 msgid "Preload po promazání"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:147
+#: includes/Modules/Cache/views/submenu.php:185
 msgid "Po kompletním promazání (tlačítko \"Promazat vše\" i admin bar) automaticky spustit preload"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:163
+#: includes/Modules/Cache/views/submenu.php:201
 msgid "Vlastní cookies"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:166
+#: includes/Modules/Cache/views/submenu.php:204
 msgid "Jeden název cookie na řádek. Pokud ji návštěvník má, cache se pro něj obchází."
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:170
+#: includes/Modules/Cache/views/submenu.php:208
 msgid "Vyloučené URL"
 msgstr ""
 
 #. translators: 1: příklad vzoru, 2: příklad vzoru
-#: includes/Modules/Cache/views/submenu.php:177
+#: includes/Modules/Cache/views/submenu.php:215
 #, php-format
 msgid "Jedna cesta/vzor na řádek, podporuje wildcard *. Např. %1$s nebo %2$s."
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:198
+#: includes/Modules/Cache/views/submenu.php:236
 msgid "Automaticky vyloučeno"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:201
+#: includes/Modules/Cache/views/submenu.php:239
 msgid "Košík, pokladna, Můj účet a requesty add-to-cart/wc-ajax se necachují nikdy, bez ohledu na nastavení níže."
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:208
+#: includes/Modules/Cache/views/submenu.php:246
 msgid "Neprázdný košík"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:212
+#: includes/Modules/Cache/views/submenu.php:250
 msgid "Obcházet cache, když má návštěvník produkt v košíku"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:214
+#: includes/Modules/Cache/views/submenu.php:252
 msgid "Detekuje se přes WooCommerce cookie, ne přes bootování session — běžní návštěvníci bez produktů v košíku tak dál plně využijí cache."
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:230
+#: includes/Modules/Cache/views/submenu.php:268
 msgid "Debug hlavičky"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:234
+#: includes/Modules/Cache/views/submenu.php:272
 msgid "Posílat X-SMRK-Cache: HIT/MISS/BYPASS (+ X-SMRK-Cache-Reason)"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:239
-#: includes/Modules/Cache/views/submenu.php:256
+#: includes/Modules/Cache/views/submenu.php:277
+#: includes/Modules/Cache/views/submenu.php:294
 msgid "Prohlížeč cache"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:243
+#: includes/Modules/Cache/views/submenu.php:281
 msgid "Zobrazovat seznam jednotlivých cachovaných URL níže"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:245
+#: includes/Modules/Cache/views/submenu.php:283
 msgid "Vypni na velkých webech, kde by výpis zbytečně zatěžoval admin stránku."
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:259
+#: includes/Modules/Cache/views/submenu.php:297
 msgid "Cache je zatím prázdná."
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:264
+#: includes/Modules/Cache/views/submenu.php:302
 msgid "URL"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:280
+#: includes/Modules/Cache/views/submenu.php:318
 msgid "Smazat tenhle záznam z cache?"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:289
+#: includes/Modules/Cache/views/submenu.php:327
 msgid "Zobrazeno nejnovějších 200 záznamů."
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:299
+#: includes/Modules/Cache/views/submenu.php:337
 msgid "Ruční invalidace z jiného kódu/pluginu"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:302
+#: includes/Modules/Cache/views/submenu.php:340
 msgid "SMRK_Cache je globální PHP třída — funguje bez ohledu na to, jestli je modul Cache Lite zapnutý (purge na prázdné/neexistující cachi je jen no-op), takže ji jde bezpečně volat i z jiných pluginů bez tvrdé závislosti."
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:314
+#: includes/Modules/Cache/views/submenu.php:352
 msgid "Hook pro pluginy bez znalosti SMRK_Cache třídy"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:317
+#: includes/Modules/Cache/views/submenu.php:355
 msgid "Alternativa úplně bez závislosti na SMRK_Cache — stačí zavolat standardní WP akci, Cache Lite si ji sama poslouchá a provede kompletní purge:"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:325
+#: includes/Modules/Cache/views/submenu.php:363
 msgid "Co už se automaticky purguje samo"
 msgstr ""
 
-#: includes/Modules/Cache/views/submenu.php:328
+#: includes/Modules/Cache/views/submenu.php:366
 msgid "Publikace/úprava/smazání příspěvku, stránky nebo libovolného CPT (+ jeho archiv, blog index a homepage), komentáře, taxonomie, menu, ACF pole (vč. Options Page) a řazení (Reorder modul) — ruční volání výše je potřeba jen pro vlastní/cizí kód, který cache modul sám o sobě nevidí."
 msgstr ""
 
@@ -1017,14 +1293,14 @@ msgid "Všechny typy souborů"
 msgstr ""
 
 #. translators: %d: počet záznamů
-#: includes/Modules/Cleanup/CleanupModule.php:96
+#: includes/Modules/Cleanup/CleanupModule.php:94
 #, php-format
 msgid "%d záznam"
 msgid_plural "%d záznamů"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/Modules/Cleanup/CleanupModule.php:141
+#: includes/Modules/Cleanup/CleanupModule.php:137
 msgid "Před Cleanup"
 msgstr ""
 
@@ -1600,47 +1876,51 @@ msgstr ""
 msgid "Zobrazit button pro duplikaci v detailu"
 msgstr ""
 
-#: includes/Modules/LoginPage/LoginPageModule.php:119
+#: includes/Modules/LoginPage/LoginPageModule.php:185
 msgid "Stránka nenalezena."
 msgstr ""
 
-#: includes/Modules/LoginPage/LoginPageModule.php:120
+#: includes/Modules/LoginPage/LoginPageModule.php:186
 msgid "Stránka nenalezena"
 msgstr ""
 
-#: includes/Modules/LoginPage/LoginPageModule.php:178
+#: includes/Modules/LoginPage/LoginPageModule.php:244
 msgid "Zadaná adresa po očištění nedává platnou cestu."
 msgstr ""
 
-#: includes/Modules/LoginPage/LoginPageModule.php:182
+#: includes/Modules/LoginPage/LoginPageModule.php:248
 msgid "Tuhle adresu použít nelze — koliduje se systémovou cestou WordPressu."
 msgstr ""
 
-#: includes/Modules/LoginPage/LoginPageModule.php:196
+#: includes/Modules/LoginPage/LoginPageModule.php:262
 msgid "Tuhle adresu použít nelze — koliduje s existující stránkou/příspěvkem."
 msgstr ""
 
-#: includes/Modules/LoginPage/views/submenu.php:32
+#: includes/Modules/LoginPage/views/submenu.php:28
+msgid "Modul je vypnutý konstantou SMRK_LOGIN_PAGE_DISABLE ve wp-config.php — přihlašovací adresa je výchozí (wp-login.php)."
+msgstr ""
+
+#: includes/Modules/LoginPage/views/submenu.php:36
 msgid "Než uložíš, poznamenej si novou adresu — jinak se můžeš zamknout mimo administraci."
 msgstr ""
 
-#: includes/Modules/LoginPage/views/submenu.php:35
+#: includes/Modules/LoginPage/views/submenu.php:39
 msgid "Skryje výchozí wp-login.php (vrátí na něm 404) a nahradí ho adresou dle tvého výběru. Dokud pole níže neuložíš vyplněné, modul nic neblokuje."
 msgstr ""
 
-#: includes/Modules/LoginPage/views/submenu.php:42
+#: includes/Modules/LoginPage/views/submenu.php:46
 msgid "Aktuální přihlašovací adresa:"
 msgstr ""
 
-#: includes/Modules/LoginPage/views/submenu.php:54
+#: includes/Modules/LoginPage/views/submenu.php:58
 msgid "Vlastní adresa"
 msgstr ""
 
-#: includes/Modules/LoginPage/views/submenu.php:58
+#: includes/Modules/LoginPage/views/submenu.php:62
 msgid "Prázdné pole = modul nic neblokuje (bezpečný výchozí stav)."
 msgstr ""
 
-#: includes/Modules/LoginPage/views/submenu.php:65
+#: includes/Modules/LoginPage/views/submenu.php:69
 msgid "Uložit"
 msgstr ""
 

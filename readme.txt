@@ -4,7 +4,7 @@ Tags: duplicate, admin, productivity, seo, redirects
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.6
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -60,6 +60,10 @@ The module always requires a dry run before anything is written, and it correctl
 
 Yes. On the Oprávnění (Permissions) tab of the SMRK dashboard you can grant the Editor role access to individual modules. This does not permanently modify the Editor role — it can be revoked at any time and does not require any uninstall cleanup.
 
+= How does Cache Lite serve pages before WordPress loads? =
+
+When the Cache Lite module is switched on, the plugin writes `advanced-cache.php` into `wp-content` (in Bedrock `web/app`). With `WP_CACHE` enabled, WordPress loads it right after `wp-config.php`, before the database and plugins, and cached pages are sent straight from disk. The plugin also enables `WP_CACHE` with one marked line in `wp-config.php` (in Bedrock `WP_CACHE=true` in `.env`, if `config/application.php` reads it from env). It never overwrites an existing `WP_CACHE` definition or an `advanced-cache.php` that belongs to another cache plugin. If something cannot be written (file permissions, read-only deploy), the Cache Lite → Configuration tab shows the remaining manual steps, including how to enable `WP_CACHE` and how to revert. Switching the module off or deactivating the plugin removes only its own advanced-cache.php and its own `WP_CACHE` line.
+
 = What happens to a module's data when I switch it off? =
 
 Its data (redirects, backups, suppressed notices, logged 404s, etc.) is kept — the module simply stops running. Data is only removed when the plugin itself is uninstalled.
@@ -92,6 +96,14 @@ Bundled third-party libraries:
 3. The Cookie Consent module's frontend banner.
 
 == Changelog ==
+
+= 1.1.0 =
+* Cache Lite: early cache serving via `advanced-cache.php` — with `WP_CACHE` enabled, cached pages are sent before WordPress, the database and plugins load (much lower TTFB on slow hosting). Same cache key, TTL and bypass rules as before; logged-in users, password-protected posts, commenters, excluded URLs, other query parameters and a non-empty WooCommerce cart (if enabled) always go to WordPress. `utm_*`, `fbclid`, `gclid` and `msclkid` are ignored when looking up the cache.
+* Cache Lite: `advanced-cache.php` and `WP_CACHE` are set up automatically — a marked, conditional `WP_CACHE` line is added to `wp-config.php` (in Bedrock `WP_CACHE=true` to `.env` when `config/application.php` reads it from env). An existing `WP_CACHE` definition is never overwritten; the plugin removes only its own line when the module is switched off.
+* Cache Lite: new Configuration tab with `advanced-cache.php`, `WP_CACHE` and cache folder status, an "Incomplete" label until set up, a self-test request and manual installation steps (download/copy of the file) shown only when automatic setup is not possible; finished steps are marked as done.
+* Cache Lite: an `advanced-cache.php` of another cache plugin is never overwritten and is reported as a conflict. Switching the module off, deactivating or uninstalling the plugin removes only its own advanced-cache.php, its own `WP_CACHE` line and exported settings.
+* Cache Lite: visitors with a post password or comment author cookie are no longer served or stored as the shared cached copy.
+* Cache Lite: percent-encoded URLs (e.g. non-ASCII slugs) keep their own cache entry instead of being collapsed.
 
 = 1.0.6 =
 * Login Page: fixed a lockout — the custom login address returned 404 while WordPress login links already pointed to it. The address now works in all setups (subdirectory install, Bedrock, plain permalinks, upper-case slug, trailing slash). The module stays dormant when WPS Hide Login is active. New emergency switch: constant SMRK_LOGIN_PAGE_DISABLE (see FAQ).

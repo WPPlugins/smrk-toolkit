@@ -71,3 +71,51 @@ document.querySelectorAll( 'select[data-smrk-autosubmit]' ).forEach( function ( 
 		}
 	} );
 } );
+
+// Zkopírování / stažení obsahu <textarea> (např. drop-in advanced-cache.php v Cache Lite):
+// <button data-smrk-copy="id-textarey"> a <button data-smrk-download="id-textarey" data-smrk-filename="soubor.php">.
+document.querySelectorAll( '[data-smrk-copy]' ).forEach( function ( button ) {
+	button.addEventListener( 'click', async function () {
+		var source = document.getElementById( button.getAttribute( 'data-smrk-copy' ) );
+
+		if ( ! source ) {
+			return;
+		}
+
+		try {
+			await navigator.clipboard.writeText( source.value );
+		} catch ( err ) {
+			source.select();
+			document.execCommand( 'copy' );
+		}
+
+		if ( button.hasAttribute( 'data-smrk-copied-label' ) ) {
+			var original = button.textContent;
+			button.textContent = button.getAttribute( 'data-smrk-copied-label' );
+
+			setTimeout( function () {
+				button.textContent = original;
+			}, 2000 );
+		}
+	} );
+} );
+
+document.querySelectorAll( '[data-smrk-download]' ).forEach( function ( button ) {
+	button.addEventListener( 'click', function () {
+		var source = document.getElementById( button.getAttribute( 'data-smrk-download' ) );
+
+		if ( ! source ) {
+			return;
+		}
+
+		var url  = URL.createObjectURL( new Blob( [ source.value ], { type: 'text/plain' } ) );
+		var link = document.createElement( 'a' );
+
+		link.href     = url;
+		link.download = button.getAttribute( 'data-smrk-filename' ) || 'download.txt';
+		document.body.appendChild( link );
+		link.click();
+		link.remove();
+		URL.revokeObjectURL( url );
+	} );
+} );

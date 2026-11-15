@@ -1,11 +1,11 @@
 {
   "resources/js/admin.js": {
-    "file": "assets/admin-CzSk8tTJ.js",
+    "file": "assets/admin-D1ENclp_.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true,
     "css": [
-      "assets/admin-CXJCP3cK.css"
+      "assets/admin-BPiuXfYz.css"
     ]
   },
   "resources/js/breadcrumbs-admin.js": {

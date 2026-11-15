@@ -46,8 +46,11 @@ class CacheStorage {
 		}
 	}
 
-	private function key_for_url( string $url ): string {
-		return hash( 'sha256', $url );
+	/**
+	 * Stejný výpočet používá drop-in advanced-cache.php (EarlyCache) — neměnit jen tady.
+	 */
+	public function key_for_url( string $url ): string {
+		return EarlyCache::key_for_url( $url );
 	}
 
 	private function file_path( string $key ): string {

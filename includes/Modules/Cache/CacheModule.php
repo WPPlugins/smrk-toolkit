@@ -26,12 +26,16 @@ class CacheModule extends AbstractModule {
 
 	private const SWEEP_CRON_HOOK = 'smrk_cache_sweep_expired';
 
+	private const PROBE_TRANSIENT = 'smrk_cache_early_probe';
+
 	private CacheStorage $storage;
 	private CachePreloader $preloader;
+	private CacheDropIn $dropin;
 
 	public function __construct() {
 		$this->storage   = new CacheStorage();
 		$this->preloader = new CachePreloader();
+		$this->dropin    = new CacheDropIn( $this->storage );
 	}
 
 	public function slug(): string {
@@ -60,19 +64,71 @@ class CacheModule extends AbstractModule {
 		if ( ! wp_next_scheduled( self::SWEEP_CRON_HOOK ) ) {
 			wp_schedule_event( time(), 'daily', self::SWEEP_CRON_HOOK );
 		}
+
+		$this->sync_dropin();
 	}
 
 	public function deactivate(): void {
 		wp_clear_scheduled_hook( self::SWEEP_CRON_HOOK );
+
+		$this->dropin->uninstall();
+		delete_transient( self::PROBE_TRANSIENT );
+	}
+
+	/**
+	 * Zapíše/aktualizuje drop-in advanced-cache.php (cizí nepřepíše), exportuje
+	 * jeho konfiguraci a zapne WP_CACHE (WpCacheSwitch). Volá se při zapnutí
+	 * modulu, uložení nastavení a aktualizaci pluginu.
+	 *
+	 * @return array{dropin:string, wp_cache:string} Výsledky CacheDropIn::install() a WpCacheSwitch::enable().
+	 */
+	public function sync_dropin(): array {
+		$this->dropin->export_config( $this->config() );
+		delete_transient( self::PROBE_TRANSIENT );
+
+		$dropin = $this->dropin->install();
+
+		return array(
+			'dropin'   => $dropin,
+			// S cizím nebo chybějícím drop-inem WP_CACHE nezapínat — nic by to nepřineslo.
+			'wp_cache' => 'ok' === $dropin ? $this->dropin->wp_cache_switch()->enable() : 'skipped',
+		);
+	}
+
+	/**
+	 * Jen re-export konfigurace (změna adresy webu, zapnutí WooCommerce/Polylangu...).
+	 */
+	public function export_dropin_config(): void {
+		$this->dropin->export_config( $this->config() );
+	}
+
+	public function maybe_export_after_plugin_change( string $plugin ): void {
+		// Deaktivace samotného SMRK Toolkit: soubory už uklidil deactivation hook.
+		if ( plugin_basename( SMRK_PLUGIN_FILE ) === $plugin ) {
+			return;
+		}
+
+		$this->export_dropin_config();
+	}
+
+	public function dropin(): CacheDropIn {
+		return $this->dropin;
 	}
 
 	public function conflicts(): array {
+		$foreign = $this->dropin->dropin_state();
+
 		return array(
 			array( 'label' => 'WP Super Cache', 'active' => Conflicts::plugin_active( 'wp-super-cache/wp-cache.php' ) ),
 			array( 'label' => 'W3 Total Cache', 'active' => Conflicts::plugin_active( 'w3-total-cache/w3-total-cache.php' ) ),
 			array( 'label' => 'WP Rocket', 'active' => Conflicts::plugin_active( 'wp-rocket/wp-rocket.php' ) ),
 			array( 'label' => 'LiteSpeed Cache', 'active' => Conflicts::plugin_active( 'litespeed-cache/litespeed-cache.php' ) ),
 			array( 'label' => 'WP Fastest Cache', 'active' => Conflicts::plugin_active( 'wp-fastest-cache/wpFastestCache.php' ) ),
+			array(
+				/* translators: %s: název pluginu, kterému patří advanced-cache.php */
+				'label'  => sprintf( __( 'advanced-cache.php (%s)', 'smrk-toolkit' ), (string) $foreign['foreign_label'] ),
+				'active' => 'foreign' === $foreign['state'],
+			),
 		);
 	}
 
@@ -81,6 +137,10 @@ class CacheModule extends AbstractModule {
 		add_action( 'admin_bar_menu', array( $this, 'add_admin_bar_menu' ), 90 );
 		add_action( 'admin_init', array( $this, 'maybe_handle_actions' ) );
 		add_action( self::SWEEP_CRON_HOOK, array( $this->storage, 'sweep_expired' ) );
+		add_action( 'update_option_home', array( $this, 'export_dropin_config' ) );
+		add_action( 'activated_plugin', array( $this, 'maybe_export_after_plugin_change' ) );
+		add_action( 'deactivated_plugin', array( $this, 'maybe_export_after_plugin_change' ) );
+		add_action( 'update_option_polylang', array( $this, 'export_dropin_config' ) );
 
 		$this->preloader->register();
 		( new CacheInvalidator( $this ) )->register();
@@ -164,7 +224,9 @@ class CacheModule extends AbstractModule {
 	 * poisoning). host_mismatch() navíc takové requesty rovnou bypassuje.
 	 */
 	public function current_url(): string {
-		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/';
+		// Stejné čištění jako v drop-inu (EarlyCache) — klíč cache musí sedět. Na rozdíl
+		// od sanitize_text_field() nemaže procentové kódování (/str%C3%A1nka/ ≠ /strnka/).
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? EarlyCache::clean_request_uri( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '/'; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- čistí EarlyCache::clean_request_uri() (znaky jako esc_url_raw()).
 
 		return home_url( $request_uri );
 	}
@@ -214,6 +276,18 @@ class CacheModule extends AbstractModule {
 
 		if ( null !== $wc_reason ) {
 			return $wc_reason;
+		}
+
+		// Stejně jako drop-in: návštěvník s heslem k příspěvku nebo komentující (předvyplněný
+		// formulář s jeho jménem a e-mailem) nesmí dostat ani uložit sdílenou kopii.
+		foreach ( array_keys( $_COOKIE ) as $cookie_name ) {
+			if ( 0 === strpos( (string) $cookie_name, 'wp-postpass_' ) ) {
+				return 'password';
+			}
+
+			if ( 0 === strpos( (string) $cookie_name, 'comment_author_' ) ) {
+				return 'commenter';
+			}
 		}
 
 		if ( $this->has_bypass_cookie() ) {
@@ -269,35 +343,11 @@ class CacheModule extends AbstractModule {
 	}
 
 	private function has_bypass_cookie(): bool {
-		foreach ( $this->config()['bypass_cookies'] as $cookie_name ) {
-			$cookie_name = trim( (string) $cookie_name );
-
-			if ( '' !== $cookie_name && isset( $_COOKIE[ $cookie_name ] ) ) {
-				return true;
-			}
-		}
-
-		return false;
+		return EarlyCache::has_bypass_cookie( $_COOKIE, $this->config()['bypass_cookies'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- jen se zjišťuje existence klíčů.
 	}
 
 	private function url_excluded(): bool {
-		$path = $this->request_path();
-
-		foreach ( $this->config()['url_exclusions'] as $pattern ) {
-			$pattern = trim( (string) $pattern );
-
-			if ( '' === $pattern ) {
-				continue;
-			}
-
-			$regex = '#^' . str_replace( '\*', '.*', preg_quote( $pattern, '#' ) ) . '$#';
-
-			if ( preg_match( $regex, $path ) ) {
-				return true;
-			}
-		}
-
-		return false;
+		return EarlyCache::path_excluded( $this->request_path(), $this->config()['url_exclusions'] );
 	}
 
 	private function maybe_send_debug_headers( string $status, ?string $reason = null ): void {
@@ -488,6 +538,40 @@ class CacheModule extends AbstractModule {
 			$this->redirect_back( array( 'smrk_cache_preload_started' => (string) $queued ) );
 		}
 
+		if ( isset( $_POST['smrk_cache_dropin_install_nonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['smrk_cache_dropin_install_nonce'] ) ), 'smrk_cache_dropin_install' )
+		) {
+			$result = $this->sync_dropin();
+
+			// Rovnou ověřit (testovací request už načte zapsaný wp-config i drop-in).
+			if ( 'ok' === $result['dropin'] && 'ok' === $result['wp_cache'] ) {
+				set_transient( self::PROBE_TRANSIENT, $this->dropin->probe(), DAY_IN_SECONDS );
+			}
+
+			$this->redirect_back(
+				array(
+					'smrk_cache_dropin'   => $result['dropin'],
+					'smrk_cache_wp_cache' => $result['wp_cache'],
+				)
+			);
+		}
+
+		if ( isset( $_POST['smrk_cache_dropin_remove_nonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['smrk_cache_dropin_remove_nonce'] ) ), 'smrk_cache_dropin_remove' )
+		) {
+			$result = $this->dropin->remove() ? 'removed' : 'remove-failed';
+			delete_transient( self::PROBE_TRANSIENT );
+			$this->redirect_back( array( 'smrk_cache_dropin' => $result ) );
+		}
+
+		if ( isset( $_POST['smrk_cache_dropin_probe_nonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['smrk_cache_dropin_probe_nonce'] ) ), 'smrk_cache_dropin_probe' )
+		) {
+			$this->export_dropin_config();
+			set_transient( self::PROBE_TRANSIENT, $this->dropin->probe(), DAY_IN_SECONDS );
+			$this->redirect_back( array( 'smrk_cache_probed' => '1' ) );
+		}
+
 		if ( isset( $_GET['smrk_cache_delete_entry'], $_GET['_wpnonce'] )
 			&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'smrk_cache_delete_entry' )
 		) {
@@ -524,6 +608,15 @@ class CacheModule extends AbstractModule {
 	}
 
 	/**
+	 * @return array{result:string, header:string, checked_at:int}|null
+	 */
+	public function last_probe(): ?array {
+		$probe = get_transient( self::PROBE_TRANSIENT );
+
+		return is_array( $probe ) ? $probe : null;
+	}
+
+	/**
 	 * Volá se jen z handle_admin_bar_purge_*() po ověření nonce a oprávnění.
 	 */
 	private function admin_post_redirect_back(): void {
@@ -548,6 +641,7 @@ class CacheModule extends AbstractModule {
 		);
 
 		$this->settings()->set_module_config( $this->slug(), $config );
+		$this->sync_dropin();
 
 		$this->redirect_back( array( 'smrk_saved' => '1' ) );
 	}
@@ -585,6 +679,15 @@ class CacheModule extends AbstractModule {
 		$stats    = $this->stats();
 		$entries  = ! empty( $config['browser_enabled'] ) ? $this->browse( 200 ) : array();
 		$preload_remaining = $this->preload_remaining();
+		$early             = $this->dropin->status();
+		$early_probe       = $this->last_probe();
+
+		// Drop-in i WP_CACHE nastavil plugin sám (zapnutí modulu, aktualizace) — ověřit hned, ať admin nemusí klikat.
+		if ( null === $early_probe && 'installed' === $early['dropin'] && $early['wp_cache'] ) {
+			$early_probe = $this->dropin->probe();
+			set_transient( self::PROBE_TRANSIENT, $early_probe, DAY_IN_SECONDS );
+		}
+		$early_contents    = $this->dropin->contents();
 
 		include SMRK_PLUGIN_DIR . 'includes/Modules/Cache/views/submenu.php';
 	}
