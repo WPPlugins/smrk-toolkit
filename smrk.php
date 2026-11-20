@@ -3,7 +3,7 @@
  * Plugin Name:       SMRK Toolkit
  * Plugin URI:        https://toolkit.smrkstudio.cz
  * Description:       A free modular WordPress toolkit — content duplication, manual ordering, search & replace, SEO, admin notice cleanup, redirects, Czech typography and more, each module switched on individually.
- * Version:           1.1.0
+ * Version:           1.1.1
  * Requires at least: 6.9
  * Requires PHP:      8.0
  * Author:            SMRK studio
@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'SMRK_VERSION', '1.1.0' );
+define( 'SMRK_VERSION', '1.1.1' );
 define( 'SMRK_PLUGIN_FILE', __FILE__ );
 define( 'SMRK_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SMRK_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

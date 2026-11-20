@@ -73,6 +73,15 @@ class RedirectsModule extends AbstractModule {
 		return array_values( array_unique( $hosts ) );
 	}
 
+	/**
+	 * Doplní sloupec case_sensitive do tabulky vytvořené starší verzí (dbDelta je idempotentní).
+	 */
+	public function upgrade_schema(): void {
+		if ( $this->table_exists() ) {
+			$this->activate();
+		}
+	}
+
 	public function activate(): void {
 		global $wpdb;
 
@@ -85,6 +94,7 @@ class RedirectsModule extends AbstractModule {
 			target TEXT NOT NULL,
 			status_code SMALLINT UNSIGNED NOT NULL DEFAULT 301,
 			is_regex TINYINT(1) UNSIGNED NOT NULL DEFAULT 0,
+			case_sensitive TINYINT(1) UNSIGNED NOT NULL DEFAULT 0,
 			hits BIGINT UNSIGNED NOT NULL DEFAULT 0,
 			created_at DATETIME NOT NULL,
 			PRIMARY KEY  (id),
@@ -126,7 +136,17 @@ class RedirectsModule extends AbstractModule {
 		global $wpdb;
 		$table = $this->table_name();
 
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT * FROM {$table} WHERE source = %s AND is_regex = 0 LIMIT 1", $path ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		// Porovnání v DB je podle kolace (typicky bez rozlišení velikosti písmen), proto se
+		// kandidáti dofiltrují: pravidlo s case_sensitive musí sedět na znak přesně.
+		$row        = null;
+		$exact_rows = $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE source = %s AND is_regex = 0 ORDER BY id ASC", $path ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+
+		foreach ( $exact_rows as $candidate ) {
+			if ( empty( $candidate->case_sensitive ) || $candidate->source === $path ) {
+				$row = $candidate;
+				break;
+			}
+		}
 
 		if ( ! $row ) {
 			$regex_rows = $wpdb->get_results( "SELECT * FROM {$table} WHERE is_regex = 1" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
@@ -186,6 +206,7 @@ class RedirectsModule extends AbstractModule {
 		$status_code = isset( $_POST['smrk_redirects_status'] ) ? absint( $_POST['smrk_redirects_status'] ) : 301;
 		$status_code = in_array( $status_code, self::STATUS_CODES, true ) ? $status_code : 301;
 		$is_regex    = isset( $_POST['smrk_redirects_is_regex'] ) ? 1 : 0;
+		$case_sens   = isset( $_POST['smrk_redirects_case_sensitive'] ) ? 1 : 0;
 
 		global $wpdb;
 		$wpdb->insert(
@@ -195,10 +216,11 @@ class RedirectsModule extends AbstractModule {
 				'target'      => $target,
 				'status_code' => $status_code,
 				'is_regex'    => $is_regex,
+				'case_sensitive' => $case_sens,
 				'hits'        => 0,
 				'created_at'  => current_time( 'mysql' ),
 			),
-			array( '%s', '%s', '%d', '%d', '%d', '%s' )
+			array( '%s', '%s', '%d', '%d', '%d', '%d', '%s' )
 		);
 
 		wp_safe_redirect( add_query_arg( 'smrk_saved', '1', admin_url( 'admin.php?page=smrk-redirects' ) ) );

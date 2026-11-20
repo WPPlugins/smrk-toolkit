@@ -4,7 +4,7 @@ Tags: duplicate, admin, productivity, seo, redirects
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -96,6 +96,9 @@ Bundled third-party libraries:
 3. The Cookie Consent module's frontend banner.
 
 == Changelog ==
+
+= 1.1.1 =
+* Redirects: new per-rule option "Rozlišovat velikost písmen" (case sensitive source match). Default is off, so existing rules behave as before. The table gets a new `case_sensitive` column automatically on update.
 
 = 1.1.0 =
 * Cache Lite: early cache serving via `advanced-cache.php` — with `WP_CACHE` enabled, cached pages are sent before WordPress, the database and plugins load (much lower TTFB on slow hosting). Same cache key, TTL and bypass rules as before; logged-in users, password-protected posts, commenters, excluded URLs, other query parameters and a non-empty WooCommerce cart (if enabled) always go to WordPress. `utm_*`, `fbclid`, `gclid` and `msclkid` are ignored when looking up the cache.

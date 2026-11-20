@@ -64,6 +64,16 @@ $prefill_source = isset( $_GET['smrk_prefill_source'] ) ? sanitize_text_field( w
 							</td>
 						</tr>
 						<tr>
+							<th scope="row"><?php esc_html_e( 'Velikost písmen', 'smrk-toolkit' ); ?></th>
+							<td>
+								<label>
+									<input type="checkbox" name="smrk_redirects_case_sensitive" value="1">
+									<?php esc_html_e( 'Rozlišovat velikost písmen', 'smrk-toolkit' ); ?>
+								</label>
+								<p class="description"><?php esc_html_e( 'Zapnuto: pravidlo /En zachytí jen /En, ne /en. Vypnuto: zdroj se porovnává bez ohledu na velikost písmen. Regulární výrazy jsou vždy case sensitive.', 'smrk-toolkit' ); ?></p>
+							</td>
+						</tr>
+						<tr>
 							<th scope="row"><?php esc_html_e( 'Regulární výraz', 'smrk-toolkit' ); ?></th>
 							<td>
 								<label>
@@ -116,7 +126,7 @@ $prefill_source = isset( $_GET['smrk_prefill_source'] ) ? sanitize_text_field( w
 					<tbody>
 						<?php foreach ( $rules as $rule ) : ?>
 							<tr>
-								<td><code><?php echo esc_html( $rule->source ); ?></code><?php echo $rule->is_regex ? ' <em>(regex)</em>' : ''; ?></td>
+								<td><code><?php echo esc_html( $rule->source ); ?></code><?php echo $rule->is_regex ? ' <em>(regex)</em>' : ''; ?><?php echo ! empty( $rule->case_sensitive ) && ! $rule->is_regex ? ' <em>(' . esc_html__( 'rozlišuje velikost písmen', 'smrk-toolkit' ) . ')</em>' : ''; ?></td>
 								<td><code><?php echo esc_html( $rule->target ); ?></code></td>
 								<td><?php echo esc_html( $rule->status_code ); ?></td>
 								<td><?php echo esc_html( $rule->hits ); ?></td>

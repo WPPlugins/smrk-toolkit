@@ -64,6 +64,10 @@ class Plugin {
 
 		\SMRK_Cache::purge_all();
 
+		if ( $this->settings->is_enabled( 'redirects' ) ) {
+			( new \Smrk\Modules\Redirects\RedirectsModule() )->upgrade_schema();
+		}
+
 		// Drop-in advanced-cache.php nese verzi pluginu — přepsat ho a znovu exportovat jeho konfiguraci.
 		if ( $this->settings->is_enabled( 'cache' ) ) {
 			( new \Smrk\Modules\Cache\CacheModule() )->sync_dropin();
