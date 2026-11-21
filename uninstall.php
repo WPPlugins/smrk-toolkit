@@ -11,6 +11,7 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 delete_option( 'smrk_settings' );
 delete_option( 'smrk_version' );
 delete_option( 'smrk_cache_probe_token' );
+delete_option( 'smrk_import_results' );
 
 // Drop-in včasné cache a jeho konfigurace (deaktivace je už měla smazat) — advanced-cache.php
 // jen se značkou SMRK, cizí soubor jiného cache pluginu zůstává.

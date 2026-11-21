@@ -12,6 +12,7 @@ use Smrk\Modules\Cleanup\CleanupModule;
 use Smrk\Modules\CookieConsent\CookieConsentModule;
 use Smrk\Modules\CzechTypography\CzechTypographyModule;
 use Smrk\Modules\Duplicate\DuplicateModule;
+use Smrk\Modules\Import\ImportModule;
 use Smrk\Modules\LoginPage\LoginPageModule;
 use Smrk\Modules\MediaFolders\MediaFoldersModule;
 use Smrk\Modules\Monitor404\Monitor404Module;
@@ -30,6 +31,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * Pro moduly bez třídy (zatím nepostavené) drží jen metadata pro zobrazení
  * na Settings stránce (label/description) — takový modul nejde zapnout.
+ * Volitelný klíč 'unavailable' je callable vracející důvod, proč modul teď
+ * nejde zapnout ('' = jde) — vyhodnocuje se jen na Rozcestníku.
  */
 class ModuleRegistry {
 
@@ -140,12 +143,28 @@ class ModuleRegistry {
 				'icon'        => 'dashicons-performance',
 				'class'       => CacheModule::class,
 			),
+			'import'            => array(
+				'label'       => __( 'Import', 'smrk-toolkit' ),
+				'description' => __( 'Převzetí dat z jiných pluginů — SEO z Yoast a Rank Math, složky médií z FileBird, přesměrování.', 'smrk-toolkit' ),
+				'icon'        => 'dashicons-download',
+				'class'       => ImportModule::class,
+				'unavailable' => array( ImportModule::class, 'unavailable_reason' ),
+			),
 		);
 
 		/**
 		 * Umožňuje doplnit další moduly zvenčí (např. budoucí pro-rozšíření).
 		 */
 		return apply_filters( 'smrk/modules', $definitions );
+	}
+
+	/**
+	 * Důvod, proč modul teď nejde zapnout (klíč 'unavailable'), '' = jde.
+	 */
+	public static function unavailable_reason( string $slug ): string {
+		$callback = self::definitions()[ $slug ]['unavailable'] ?? null;
+
+		return is_callable( $callback ) ? (string) call_user_func( $callback ) : '';
 	}
 
 	public static function instantiate( string $slug ): ?ModuleInterface {

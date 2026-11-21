@@ -140,6 +140,10 @@ class SettingsPage {
 			}
 
 			$new_enabled[ $slug ] = in_array( $slug, $submitted, true );
+
+			if ( $new_enabled[ $slug ] && empty( $previously_enabled[ $slug ] ) && '' !== ModuleRegistry::unavailable_reason( $slug ) ) {
+				$new_enabled[ $slug ] = false; // nedostupný modul (např. Import bez zdrojového pluginu) nejde zapnout
+			}
 		}
 
 		$diff = $this->plugin->settings()->set_enabled_modules( $new_enabled );

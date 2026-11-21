@@ -15,7 +15,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class RedirectsModule extends AbstractModule {
 
-	private const STATUS_CODES = array( 301, 302 );
+	public const STATUS_CODES = array( 301, 302, 303, 307, 308, 410, 451 );
+
+	/**
+	 * Kódy bez cíle — adresa se nepřesměruje, jen vrátí stránku 404 s tímhle kódem.
+	 */
+	public const GONE_CODES = array( 410, 451 );
 
 	public function slug(): string {
 		return 'redirects';
@@ -26,7 +31,7 @@ class RedirectsModule extends AbstractModule {
 	}
 
 	public function description(): string {
-		return __( 'Vlastní přesměrování adres (301/302).', 'smrk-toolkit' );
+		return __( 'Vlastní přesměrování adres (301/302/307, 410 a další).', 'smrk-toolkit' );
 	}
 
 	public function has_submenu(): bool {
@@ -170,6 +175,15 @@ class RedirectsModule extends AbstractModule {
 
 		$wpdb->query( $wpdb->prepare( "UPDATE {$table} SET hits = hits + 1 WHERE id = %d", $row->id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
+		if ( in_array( (int) $row->status_code, self::GONE_CODES, true ) ) {
+			// 410/451: žádný cíl — šablona 404 s příslušným kódem.
+			global $wp_query;
+			$wp_query->set_404();
+			status_header( (int) $row->status_code );
+			nocache_headers();
+			return;
+		}
+
 		wp_safe_redirect( $row->target, (int) $row->status_code );
 		exit;
 	}
@@ -198,30 +212,17 @@ class RedirectsModule extends AbstractModule {
 		$source = isset( $_POST['smrk_redirects_source'] ) ? $this->normalize_source( sanitize_text_field( wp_unslash( $_POST['smrk_redirects_source'] ) ) ) : '';
 		$target = isset( $_POST['smrk_redirects_target'] ) ? esc_url_raw( wp_unslash( $_POST['smrk_redirects_target'] ) ) : '';
 
-		if ( '' === $source || '' === $target ) {
-			wp_safe_redirect( admin_url( 'admin.php?page=smrk-redirects&smrk_error=1' ) );
-			exit;
-		}
-
 		$status_code = isset( $_POST['smrk_redirects_status'] ) ? absint( $_POST['smrk_redirects_status'] ) : 301;
 		$status_code = in_array( $status_code, self::STATUS_CODES, true ) ? $status_code : 301;
 		$is_regex    = isset( $_POST['smrk_redirects_is_regex'] ) ? 1 : 0;
 		$case_sens   = isset( $_POST['smrk_redirects_case_sensitive'] ) ? 1 : 0;
 
-		global $wpdb;
-		$wpdb->insert(
-			$this->table_name(),
-			array(
-				'source'      => $source,
-				'target'      => $target,
-				'status_code' => $status_code,
-				'is_regex'    => $is_regex,
-				'case_sensitive' => $case_sens,
-				'hits'        => 0,
-				'created_at'  => current_time( 'mysql' ),
-			),
-			array( '%s', '%s', '%d', '%d', '%d', '%d', '%s' )
-		);
+		if ( '' === $source || ( '' === $target && ! in_array( $status_code, self::GONE_CODES, true ) ) ) {
+			wp_safe_redirect( admin_url( 'admin.php?page=smrk-redirects&smrk_error=1' ) );
+			exit;
+		}
+
+		$this->insert_rule( $source, $target, $status_code, (bool) $is_regex, (bool) $case_sens );
 
 		wp_safe_redirect( add_query_arg( 'smrk_saved', '1', admin_url( 'admin.php?page=smrk-redirects' ) ) );
 		exit;
@@ -235,7 +236,38 @@ class RedirectsModule extends AbstractModule {
 		exit;
 	}
 
-	private function normalize_source( string $source ): string {
+	/**
+	 * Uloží pravidlo (vstupy už musí být sanitizované, zdroj normalizovaný) — používá
+	 * formulář i modul Import.
+	 */
+	public function insert_rule( string $source, string $target, int $status_code, bool $is_regex, bool $case_sensitive ): bool {
+		global $wpdb;
+
+		return false !== $wpdb->insert(
+			$this->table_name(),
+			array(
+				'source'         => $source,
+				'target'         => in_array( $status_code, self::GONE_CODES, true ) ? '' : $target,
+				'status_code'    => $status_code,
+				'is_regex'       => $is_regex ? 1 : 0,
+				'case_sensitive' => $case_sensitive ? 1 : 0,
+				'hits'           => 0,
+				'created_at'     => current_time( 'mysql' ),
+			),
+			array( '%s', '%s', '%d', '%d', '%d', '%d', '%s' )
+		);
+	}
+
+	/**
+	 * Existuje už pravidlo se stejným zdrojem (porovnání podle kolace DB)?
+	 */
+	public function rule_exists( string $source, bool $is_regex ): bool {
+		global $wpdb;
+
+		return (bool) $wpdb->get_var( $wpdb->prepare( 'SELECT id FROM ' . $this->table_name() . ' WHERE source = %s AND is_regex = %d LIMIT 1', $source, $is_regex ? 1 : 0 ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- table_name() je pevný interní název.
+	}
+
+	public function normalize_source( string $source ): string {
 		$source = trim( $source );
 		$path   = wp_parse_url( $source, PHP_URL_PATH );
 

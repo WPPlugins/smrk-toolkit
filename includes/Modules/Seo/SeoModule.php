@@ -18,16 +18,16 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class SeoModule extends AbstractModule {
 
-	private const META_TITLE          = '_smrk_seo_title';
-	private const META_DESCRIPTION    = '_smrk_seo_description';
-	private const META_NOINDEX        = '_smrk_seo_noindex';
-	private const META_OG_TITLE       = '_smrk_seo_og_title';
-	private const META_OG_DESCRIPTION = '_smrk_seo_og_description';
+	public const META_TITLE          = '_smrk_seo_title';
+	public const META_DESCRIPTION    = '_smrk_seo_description';
+	public const META_NOINDEX        = '_smrk_seo_noindex';
+	public const META_OG_TITLE       = '_smrk_seo_og_title';
+	public const META_OG_DESCRIPTION = '_smrk_seo_og_description';
 
 	private const TITLE_LIMIT       = 60;
 	private const DESCRIPTION_LIMIT = 160;
 
-	private const SEPARATORS = array( '-', '|', '•', '»', '·', ':' );
+	public const SEPARATORS = array( '-', '|', '•', '»', '·', ':' );
 
 	private const DEFAULT_TITLE_TEMPLATE = '{{title}} {{sep}} {{site.title}}';
 

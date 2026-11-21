@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: SMRK Toolkit 1.1.0\n"
+"Project-Id-Version: SMRK Toolkit 1.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smrk-toolkit\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-15T04:01:13+00:00\n"
+"POT-Creation-Date: 2026-11-20T10:55:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: smrk-toolkit\n"
@@ -28,7 +28,7 @@ msgstr ""
 
 #. Description of the plugin
 #: smrk.php
-msgid "A free modular WordPress toolkit — content duplication, manual ordering, search & replace, SEO, admin notice cleanup, redirects, Czech typography and more, each module switched on individually."
+msgid "A free modular WordPress toolkit — content duplication, manual ordering, search & replace, SEO, admin notice cleanup, redirects, import from other plugins, Czech typography and more, each module switched on individually."
 msgstr ""
 
 #. Author of the plugin
@@ -59,6 +59,7 @@ msgstr ""
 #: includes/Modules/CookieConsent/CookieConsentModule.php:780
 #: includes/Modules/CzechTypography/CzechTypographyModule.php:154
 #: includes/Modules/Duplicate/DuplicateModule.php:209
+#: includes/Modules/Import/ImportModule.php:148
 #: includes/Modules/LoginPage/LoginPageModule.php:208
 #: includes/Modules/Reorder/ReorderModule.php:1154
 #: includes/Modules/SearchReplace/SearchReplaceModule.php:96
@@ -79,10 +80,11 @@ msgstr ""
 #: includes/Modules/CookieConsent/CookieConsentModule.php:746
 #: includes/Modules/CzechTypography/CzechTypographyModule.php:175
 #: includes/Modules/Duplicate/DuplicateModule.php:220
+#: includes/Modules/Import/ImportModule.php:178
 #: includes/Modules/LoginPage/LoginPageModule.php:298
 #: includes/Modules/MediaFolders/MediaFoldersModule.php:413
 #: includes/Modules/Monitor404/Monitor404Module.php:195
-#: includes/Modules/Redirects/RedirectsModule.php:248
+#: includes/Modules/Redirects/RedirectsModule.php:302
 #: includes/Modules/Reorder/ReorderModule.php:1273
 #: includes/Modules/SearchReplace/SearchReplaceModule.php:345
 #: includes/Modules/Seo/SeoModule.php:412
@@ -224,43 +226,44 @@ msgstr ""
 msgid "Vyvinulo %s ▲"
 msgstr ""
 
-#: includes/ModuleRegistry.php:42
+#: includes/ModuleRegistry.php:43
 #: includes/Modules/Duplicate/DuplicateModule.php:36
 #: includes/Modules/Duplicate/DuplicateModule.php:48
 #: includes/Modules/Duplicate/views/submenu.php:15
 msgid "Duplikace"
 msgstr ""
 
-#: includes/ModuleRegistry.php:43
+#: includes/ModuleRegistry.php:44
 #: includes/Modules/Duplicate/DuplicateModule.php:40
 msgid "Rychlé duplikování příspěvků a vlastních CPT vč. taxonomií a meta polí."
 msgstr ""
 
-#: includes/ModuleRegistry.php:48
+#: includes/ModuleRegistry.php:49
 #: includes/Modules/Reorder/ReorderModule.php:77
 #: includes/Modules/Reorder/ReorderModule.php:89
 #: includes/Modules/Reorder/views/submenu.php:16
 msgid "Řazení"
 msgstr ""
 
-#: includes/ModuleRegistry.php:49
+#: includes/ModuleRegistry.php:50
 #: includes/Modules/Reorder/ReorderModule.php:81
 msgid "Ruční řazení příspěvků a vlastních CPT přetažením."
 msgstr ""
 
-#: includes/ModuleRegistry.php:54
+#: includes/ModuleRegistry.php:55
 #: includes/Modules/SearchReplace/SearchReplaceModule.php:60
 #: includes/Modules/SearchReplace/SearchReplaceModule.php:72
 #: includes/Modules/SearchReplace/views/submenu.php:18
 msgid "Search & Replace"
 msgstr ""
 
-#: includes/ModuleRegistry.php:55
+#: includes/ModuleRegistry.php:56
 #: includes/Modules/SearchReplace/SearchReplaceModule.php:64
 msgid "Hromadné vyhledání a nahrazení textu napříč databází, bezpečné pro serializovaná data."
 msgstr ""
 
-#: includes/ModuleRegistry.php:60
+#: includes/ModuleRegistry.php:61
+#: includes/Modules/Import/Importers/AbstractSeoImporter.php:74
 #: includes/Modules/Seo/SeoModule.php:39
 #: includes/Modules/Seo/SeoModule.php:51
 #: includes/Modules/Seo/SeoModule.php:131
@@ -268,165 +271,178 @@ msgstr ""
 msgid "SEO"
 msgstr ""
 
-#: includes/ModuleRegistry.php:61
+#: includes/ModuleRegistry.php:62
 #: includes/Modules/Seo/SeoModule.php:43
 msgid "Základní SEO pole (title, popis, OG) a sitemapa pro projekty bez Rank Math/Yoast."
 msgstr ""
 
-#: includes/ModuleRegistry.php:66
+#: includes/ModuleRegistry.php:67
 #: includes/Modules/AdminNotices/AdminNoticesModule.php:42
 #: includes/Modules/AdminNotices/AdminNoticesModule.php:54
 #: includes/Modules/AdminNotices/views/submenu.php:15
 msgid "Admin notices"
 msgstr ""
 
-#: includes/ModuleRegistry.php:67
+#: includes/ModuleRegistry.php:68
 #: includes/Modules/AdminNotices/AdminNoticesModule.php:46
 msgid "Trvalé potlačení vybraných hlášek v administraci."
 msgstr ""
 
-#: includes/ModuleRegistry.php:72
-#: includes/Modules/Redirects/RedirectsModule.php:25
-#: includes/Modules/Redirects/RedirectsModule.php:37
+#: includes/ModuleRegistry.php:73
+#: includes/Modules/Import/Importers/AbstractRedirectImporter.php:26
+#: includes/Modules/Redirects/RedirectsModule.php:30
+#: includes/Modules/Redirects/RedirectsModule.php:42
 #: includes/Modules/Redirects/views/submenu.php:19
 msgid "Přesměrování"
 msgstr ""
 
-#: includes/ModuleRegistry.php:73
-#: includes/Modules/Redirects/RedirectsModule.php:29
+#: includes/ModuleRegistry.php:74
 msgid "Vlastní přesměrování adres (301/302)."
 msgstr ""
 
-#: includes/ModuleRegistry.php:78
+#: includes/ModuleRegistry.php:79
 #: includes/Modules/CleanFilenames/CleanFilenamesModule.php:33
 #: includes/Modules/CleanFilenames/CleanFilenamesModule.php:45
 #: includes/Modules/CleanFilenames/views/submenu.php:16
 msgid "Bezpečné názvy souborů"
 msgstr ""
 
-#: includes/ModuleRegistry.php:79
+#: includes/ModuleRegistry.php:80
 #: includes/Modules/CleanFilenames/CleanFilenamesModule.php:37
 msgid "Automatický převod diakritiky a mezer v názvech nahrávaných souborů."
 msgstr ""
 
-#: includes/ModuleRegistry.php:84
+#: includes/ModuleRegistry.php:85
 #: includes/Modules/CzechTypography/CzechTypographyModule.php:37
 #: includes/Modules/CzechTypography/CzechTypographyModule.php:49
 #: includes/Modules/CzechTypography/views/submenu.php:14
 msgid "Čeština: zalomení"
 msgstr ""
 
-#: includes/ModuleRegistry.php:85
+#: includes/ModuleRegistry.php:86
 #: includes/Modules/CzechTypography/CzechTypographyModule.php:41
 msgid "Nedělitelné mezery za jednopísmennými předložkami a spojkami."
 msgstr ""
 
-#: includes/ModuleRegistry.php:90
+#: includes/ModuleRegistry.php:91
 #: includes/Modules/LoginPage/LoginPageModule.php:36
 #: includes/Modules/LoginPage/LoginPageModule.php:48
 #: includes/Modules/LoginPage/views/submenu.php:17
 msgid "Login page"
 msgstr ""
 
-#: includes/ModuleRegistry.php:91
+#: includes/ModuleRegistry.php:92
 #: includes/Modules/LoginPage/LoginPageModule.php:40
 msgid "Změna adresy přihlašovací stránky."
 msgstr ""
 
-#: includes/ModuleRegistry.php:96
+#: includes/ModuleRegistry.php:97
 #: includes/Modules/MediaFolders/MediaFoldersModule.php:40
 #: includes/Modules/MediaFolders/MediaFoldersModule.php:52
 #: includes/Modules/MediaFolders/views/submenu.php:17
 msgid "Média adresáře"
 msgstr ""
 
-#: includes/ModuleRegistry.php:97
+#: includes/ModuleRegistry.php:98
 #: includes/Modules/MediaFolders/MediaFoldersModule.php:44
 msgid "Organizace Media Library do složek s drag & drop."
 msgstr ""
 
-#: includes/ModuleRegistry.php:102
+#: includes/ModuleRegistry.php:103
 #: includes/Modules/Monitor404/Monitor404Module.php:44
 #: includes/Modules/Monitor404/Monitor404Module.php:56
 #: includes/Modules/Monitor404/views/submenu.php:15
 msgid "Monitor 404"
 msgstr ""
 
-#: includes/ModuleRegistry.php:103
+#: includes/ModuleRegistry.php:104
 #: includes/Modules/Monitor404/Monitor404Module.php:48
 msgid "Přehled a sledování chyb 404 na webu."
 msgstr ""
 
-#: includes/ModuleRegistry.php:108
+#: includes/ModuleRegistry.php:109
 #: includes/Modules/SvgUpload/SvgUploadModule.php:33
 #: includes/Modules/SvgUpload/SvgUploadModule.php:45
 #: includes/Modules/SvgUpload/views/submenu.php:15
 msgid "SVG upload"
 msgstr ""
 
-#: includes/ModuleRegistry.php:109
+#: includes/ModuleRegistry.php:110
 #: includes/Modules/SvgUpload/SvgUploadModule.php:37
 msgid "Bezpečné nahrávání SVG souborů do médiatéky se sanitizací proti XSS."
 msgstr ""
 
-#: includes/ModuleRegistry.php:114
+#: includes/ModuleRegistry.php:115
 #: includes/Modules/CookieConsent/CookieConsentModule.php:66
 #: includes/Modules/CookieConsent/CookieConsentModule.php:78
 #: includes/Modules/CookieConsent/views/submenu.php:67
 msgid "Cookies lišta"
 msgstr ""
 
-#: includes/ModuleRegistry.php:115
+#: includes/ModuleRegistry.php:116
 #: includes/Modules/CookieConsent/CookieConsentModule.php:70
 msgid "GDPR lišta pro souhlas s cookies (vanilla-cookieconsent) — kategorie, barvy, texty po jazycích."
 msgstr ""
 
-#: includes/ModuleRegistry.php:120
+#: includes/ModuleRegistry.php:121
 #: includes/Modules/Breadcrumbs/BreadcrumbsModule.php:32
 #: includes/Modules/Breadcrumbs/BreadcrumbsModule.php:44
 #: includes/Modules/Breadcrumbs/views/submenu.php:15
 msgid "Breadcrumbs"
 msgstr ""
 
-#: includes/ModuleRegistry.php:121
+#: includes/ModuleRegistry.php:122
 #: includes/Modules/Breadcrumbs/BreadcrumbsModule.php:36
 msgid "Drobečková navigace — PHP funkce/shortcode s vlastními odkazy na taxonomie a archivní stránky per CPT."
 msgstr ""
 
-#: includes/ModuleRegistry.php:126
+#: includes/ModuleRegistry.php:127
 #: includes/Modules/Backup/BackupModule.php:43
 #: includes/Modules/Backup/BackupModule.php:55
 #: includes/Modules/Backup/views/submenu.php:16
 msgid "Zálohování"
 msgstr ""
 
-#: includes/ModuleRegistry.php:127
+#: includes/ModuleRegistry.php:128
 #: includes/Modules/Backup/BackupModule.php:47
 msgid "Zálohy databáze na klik i automaticky, s jednoduchou obnovou."
 msgstr ""
 
-#: includes/ModuleRegistry.php:132
+#: includes/ModuleRegistry.php:133
 #: includes/Modules/Cleanup/CleanupModule.php:31
 #: includes/Modules/Cleanup/CleanupModule.php:43
 #: includes/Modules/Cleanup/views/submenu.php:13
 msgid "Cleanup"
 msgstr ""
 
-#: includes/ModuleRegistry.php:133
+#: includes/ModuleRegistry.php:134
 #: includes/Modules/Cleanup/CleanupModule.php:35
 msgid "Bezpečné pročištění databáze — staré revize, koš, prošlé transients."
 msgstr ""
 
-#: includes/ModuleRegistry.php:138
+#: includes/ModuleRegistry.php:139
 #: includes/Modules/Cache/CacheModule.php:46
 #: includes/Modules/Cache/CacheModule.php:58
 #: includes/Modules/Cache/views/submenu.php:20
 msgid "Cache Lite"
 msgstr ""
 
-#: includes/ModuleRegistry.php:139
+#: includes/ModuleRegistry.php:140
 #: includes/Modules/Cache/CacheModule.php:50
 msgid "Lehká full-page HTML cache — bezpečné cachování, automatická invalidace, žádné CSS/JS/image optimalizace."
+msgstr ""
+
+#: includes/ModuleRegistry.php:145
+#: includes/Modules/Import/ImportModule.php:31
+#: includes/Modules/Import/ImportModule.php:43
+#: includes/Modules/Import/views/submenu.php:14
+#: includes/Modules/Import/views/submenu.php:112
+msgid "Import"
+msgstr ""
+
+#: includes/ModuleRegistry.php:146
+#: includes/Modules/Import/ImportModule.php:35
+msgid "Převzetí dat z jiných pluginů — SEO z Yoast a Rank Math, složky médií z FileBird, přesměrování."
 msgstr ""
 
 #: includes/Modules/AdminNotices/views/submenu.php:18
@@ -549,8 +565,8 @@ msgid "Vytvořeno"
 msgstr ""
 
 #: includes/Modules/Backup/views/submenu.php:58
-#: includes/Modules/Redirects/views/submenu.php:58
-#: includes/Modules/Redirects/views/submenu.php:111
+#: includes/Modules/Redirects/views/submenu.php:60
+#: includes/Modules/Redirects/views/submenu.php:128
 msgid "Typ"
 msgstr ""
 
@@ -565,6 +581,7 @@ msgstr ""
 
 #: includes/Modules/Backup/views/submenu.php:61
 #: includes/Modules/Cache/views/submenu.php:305
+#: includes/Modules/Import/views/submenu.php:72
 msgid "Akce"
 msgstr ""
 
@@ -597,7 +614,7 @@ msgstr ""
 #: includes/Modules/Cache/views/submenu.php:320
 #: includes/Modules/MediaFolders/MediaFoldersModule.php:155
 #: includes/Modules/Monitor404/views/submenu.php:72
-#: includes/Modules/Redirects/views/submenu.php:131
+#: includes/Modules/Redirects/views/submenu.php:148
 msgid "Smazat"
 msgstr ""
 
@@ -1876,6 +1893,333 @@ msgstr ""
 msgid "Zobrazit button pro duplikaci v detailu"
 msgstr ""
 
+#. translators: %d: HTTP kód
+#: includes/Modules/Import/Importers/AbstractRedirectImporter.php:55
+#, php-format
+msgid "HTTP kód %d"
+msgstr ""
+
+#: includes/Modules/Import/Importers/AbstractRedirectImporter.php:56
+msgid "Nepodporovaný HTTP kód"
+msgstr ""
+
+#: includes/Modules/Import/Importers/AbstractRedirectImporter.php:64
+msgid "Chybí cílová adresa"
+msgstr ""
+
+#: includes/Modules/Import/Importers/AbstractRedirectImporter.php:72
+msgid "Neplatný regulární výraz"
+msgstr ""
+
+#: includes/Modules/Import/Importers/AbstractRedirectImporter.php:77
+msgid "Zdroj s parametry (?…)"
+msgstr ""
+
+#: includes/Modules/Import/Importers/AbstractRedirectImporter.php:78
+msgid "Zdroj s parametry v URL Toolkit neumí"
+msgstr ""
+
+#: includes/Modules/Import/Importers/AbstractRedirectImporter.php:86
+msgid "Prázdný zdroj"
+msgstr ""
+
+#: includes/Modules/Import/Importers/AbstractRedirectImporter.php:91
+msgid "Pravidlo se stejným zdrojem už existuje"
+msgstr ""
+
+#. translators: %s: pravidlo
+#: includes/Modules/Import/Importers/AbstractRedirectImporter.php:97
+#, php-format
+msgid "Pravidlo se nepodařilo uložit: %s"
+msgstr ""
+
+#: includes/Modules/Import/Importers/AbstractSeoImporter.php:149
+#: includes/Modules/Import/Importers/YoastSeoImporter.php:75
+msgid "Nofollow"
+msgstr ""
+
+#: includes/Modules/Import/Importers/AbstractSeoImporter.php:173
+msgid "SEO pole už vyplněná v Toolkitu"
+msgstr ""
+
+#: includes/Modules/Import/Importers/AbstractSeoImporter.php:175
+msgid "Nic k převzetí (jen výchozí hodnoty)"
+msgstr ""
+
+#. translators: %s: název proměnné zdrojového pluginu
+#: includes/Modules/Import/Importers/AbstractSeoImporter.php:238
+#, php-format
+msgid "Proměnná %s (odstraněna)"
+msgstr ""
+
+#. translators: 1: ID příspěvku, 2: proměnná
+#: includes/Modules/Import/Importers/AbstractSeoImporter.php:243
+#, php-format
+msgid "Příspěvek #%1$d: proměnná %2$s nemá v Toolkitu obdobu, byla odstraněna"
+msgstr ""
+
+#. translators: %s: oddělovač titulku
+#: includes/Modules/Import/Importers/AbstractSeoImporter.php:281
+#, php-format
+msgid "Oddělovač titulku „%s“"
+msgstr ""
+
+#. translators: %s: oddělovač titulku
+#: includes/Modules/Import/Importers/AbstractSeoImporter.php:291
+#, php-format
+msgid "Oddělovač titulku převzat: %s"
+msgstr ""
+
+#: includes/Modules/Import/Importers/FileBirdImporter.php:60
+msgid "Složky médií"
+msgstr ""
+
+#: includes/Modules/Import/Importers/FileBirdImporter.php:64
+msgid "Složky a přiřazení souborů. Vnořené složky se převedou na názvy s cestou (Rodič / Dítě), soubory už zařazené v Toolkitu se nepřesouvají."
+msgstr ""
+
+#: includes/Modules/Import/Importers/FileBirdImporter.php:105
+msgid "Složka už byla naimportovaná"
+msgstr ""
+
+#: includes/Modules/Import/Importers/FileBirdImporter.php:113
+msgid "Složka se stejným názvem už v Toolkitu je (použita)"
+msgstr ""
+
+#. translators: %s: název složky
+#: includes/Modules/Import/Importers/FileBirdImporter.php:133
+#, php-format
+msgid "Složku „%s“ se nepodařilo založit"
+msgstr ""
+
+#: includes/Modules/Import/Importers/FileBirdImporter.php:146
+msgid "Přiřazení do neexistující složky FileBird"
+msgstr ""
+
+#: includes/Modules/Import/Importers/FileBirdImporter.php:151
+msgid "Soubor už v knihovně médií není"
+msgstr ""
+
+#: includes/Modules/Import/Importers/FileBirdImporter.php:158
+msgid "Soubor už ve složce je"
+msgstr ""
+
+#: includes/Modules/Import/Importers/FileBirdImporter.php:163
+msgid "Soubor je v Toolkitu už v jiné složce (nepřesunut)"
+msgstr ""
+
+#: includes/Modules/Import/Importers/RankMathRedirectsImporter.php:27
+msgid "Aktivní přesměrování všech typů porovnání (přesně, obsahuje, začíná, končí, regex) včetně 410 a 451."
+msgstr ""
+
+#: includes/Modules/Import/Importers/RankMathRedirectsImporter.php:57
+msgid "Neaktivní pravidlo nebo v koši"
+msgstr ""
+
+#. translators: %s: typ porovnání v Rank Math
+#: includes/Modules/Import/Importers/RankMathRedirectsImporter.php:98
+#, php-format
+msgid "Porovnání „%s“"
+msgstr ""
+
+#: includes/Modules/Import/Importers/RankMathRedirectsImporter.php:99
+msgid "Nepodporovaný typ porovnání"
+msgstr ""
+
+#: includes/Modules/Import/Importers/RankMathSeoImporter.php:25
+msgid "Meta title, popis, noindex a OG (Facebook) title/popis příspěvků a stránek, oddělovač titulku. Vyplněná pole Toolkitu se nepřepisují."
+msgstr ""
+
+#: includes/Modules/Import/Importers/RankMathSeoImporter.php:55
+#: includes/Modules/Import/Importers/YoastSeoImporter.php:70
+msgid "Canonical URL"
+msgstr ""
+
+#: includes/Modules/Import/Importers/RankMathSeoImporter.php:56
+#: includes/Modules/Import/Importers/YoastSeoImporter.php:71
+msgid "Focus keyword"
+msgstr ""
+
+#: includes/Modules/Import/Importers/RankMathSeoImporter.php:57
+#: includes/Modules/Import/Importers/YoastSeoImporter.php:72
+msgid "OG obrázek"
+msgstr ""
+
+#: includes/Modules/Import/Importers/RankMathSeoImporter.php:58
+#: includes/Modules/Import/Importers/YoastSeoImporter.php:73
+msgid "Twitter title"
+msgstr ""
+
+#: includes/Modules/Import/Importers/RankMathSeoImporter.php:59
+#: includes/Modules/Import/Importers/YoastSeoImporter.php:74
+msgid "Twitter popis"
+msgstr ""
+
+#: includes/Modules/Import/Importers/RankMathSeoImporter.php:97
+#: includes/Modules/Import/Importers/YoastSeoImporter.php:120
+msgid "SEO u termínů (rubriky, štítky)"
+msgstr ""
+
+#: includes/Modules/Import/Importers/RedirectionImporter.php:26
+msgid "Zapnutá pravidla typu „URL“ (přesměrování i 410). Podmínky (přihlášení, referrer, cookie…) a pass-through Toolkit neumí — vypíšou se v souhrnu."
+msgstr ""
+
+#: includes/Modules/Import/Importers/RedirectionImporter.php:67
+msgid "Vypnuté pravidlo nebo skupina"
+msgstr ""
+
+#. translators: %s: typ podmínky v pluginu Redirection
+#: includes/Modules/Import/Importers/RedirectionImporter.php:73
+#, php-format
+msgid "Podmínka „%s“"
+msgstr ""
+
+#: includes/Modules/Import/Importers/RedirectionImporter.php:74
+msgid "Pravidlo s podmínkou"
+msgstr ""
+
+#. translators: %s: typ akce v pluginu Redirection
+#: includes/Modules/Import/Importers/RedirectionImporter.php:88
+#, php-format
+msgid "Akce „%s“"
+msgstr ""
+
+#: includes/Modules/Import/Importers/RedirectionImporter.php:89
+msgid "Nepodporovaná akce"
+msgstr ""
+
+#: includes/Modules/Import/Importers/SafeRedirectManagerImporter.php:27
+msgid "Publikovaná pravidla včetně regexu a zástupného znaku *. Kódy 403 a 404 Toolkit neumí."
+msgstr ""
+
+#: includes/Modules/Import/Importers/SafeRedirectManagerImporter.php:43
+msgid "Nepublikované pravidlo"
+msgstr ""
+
+#: includes/Modules/Import/Importers/Simple301Importer.php:27
+msgid "Přesměrování 301 včetně zástupného znaku *."
+msgstr ""
+
+#: includes/Modules/Import/Importers/YoastRedirectsImporter.php:32
+msgid "Přesměrování (prostá i regex) včetně 410 a 451."
+msgstr ""
+
+#: includes/Modules/Import/Importers/YoastSeoImporter.php:42
+msgid "Meta title, popis, noindex a OG title/popis příspěvků a stránek, oddělovač titulku. Vyplněná pole Toolkitu se nepřepisují."
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:17
+msgid "Import nešel spustit — neznámý zdroj nebo je cílový modul vypnutý."
+msgstr ""
+
+#. translators: 1: název zdroje, 2: naimportováno, 3: přeskočeno, 4: chyby
+#: includes/Modules/Import/views/submenu.php:30
+#, php-format
+msgid "Náhled %1$s: naimportovalo by se %2$d, přeskočilo %3$d, chyby %4$d. Nic se nezapsalo."
+msgstr ""
+
+#. translators: 1: název zdroje, 2: naimportováno, 3: přeskočeno, 4: chyby
+#: includes/Modules/Import/views/submenu.php:32
+#, php-format
+msgid "Import %1$s: naimportováno %2$d, přeskočeno %3$d, chyby %4$d."
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:41
+msgid "Ještě není hotovo — pokračuj tlačítkem Pokračovat."
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:51
+msgid "Jednorázové převzetí dat z jiných pluginů. Nabízí se jen pluginy, které jsou právě aktivní. Zdrojová data se nemění ani nemažou."
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:54
+msgid "Import jde pustit opakovaně — co už v Toolkitu je, se přeskočí a nic se nezdvojí. Nejdřív si pusť Náhled, ten nic nezapíše."
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:59
+msgid "Není aktivní žádný plugin, ze kterého jde importovat. Zapni zdrojový plugin (např. Yoast SEO nebo Redirection) a stránku obnov."
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:68
+#: includes/Modules/Redirects/views/submenu.php:50
+#: includes/Modules/Redirects/views/submenu.php:97
+#: includes/Modules/Redirects/views/submenu.php:126
+msgid "Zdroj"
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:69
+msgid "Data v DB"
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:70
+#: includes/Modules/Redirects/views/submenu.php:54
+#: includes/Modules/Redirects/views/submenu.php:101
+#: includes/Modules/Redirects/views/submenu.php:127
+msgid "Cíl"
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:71
+msgid "Poslední běh"
+msgstr ""
+
+#. translators: %d: počet položek
+#: includes/Modules/Import/views/submenu.php:91
+#, php-format
+msgid "%d položka"
+msgid_plural "%d položek"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/Modules/Import/views/submenu.php:94
+msgid "Nenalezena"
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:100
+msgid "Modul vypnutý"
+msgstr ""
+
+#. translators: 1: náhled/import, 2: naimportováno, 3: přeskočeno, 4: chyby
+#: includes/Modules/Import/views/submenu.php:111
+#, php-format
+msgid "%1$s: naimportováno %2$d, přeskočeno %3$d, chyby %4$d"
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:112
+#: includes/Modules/Import/views/submenu.php:171
+#: includes/Modules/SearchReplace/views/submenu.php:64
+msgid "Náhled"
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:120
+msgid "Rozpracováno"
+msgstr ""
+
+#. translators: 1: datum a čas, 2: zpracováno, 3: celkem
+#: includes/Modules/Import/views/submenu.php:128
+#, php-format
+msgid "%1$s — zpracováno %2$d z %3$d položek."
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:144
+msgid "Toolkit nepodporuje (nepřevedeno):"
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:169
+msgid "Pokračovat"
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:172
+msgid "Spustit import"
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:175
+msgid "Zapnout cílový modul"
+msgstr ""
+
+#: includes/Modules/Import/views/submenu.php:187
+msgid "Z příkazové řádky: wp smrk-import list a wp smrk-import run <id> [--dry-run]."
+msgstr ""
+
 #: includes/Modules/LoginPage/LoginPageModule.php:185
 msgid "Stránka nenalezena."
 msgstr ""
@@ -2069,8 +2413,12 @@ msgstr ""
 msgid "Vymazat log"
 msgstr ""
 
+#: includes/Modules/Redirects/RedirectsModule.php:34
+msgid "Vlastní přesměrování adres (301/302/307, 410 a další)."
+msgstr ""
+
 #: includes/Modules/Redirects/views/submenu.php:26
-msgid "Vyplň prosím zdrojovou i cílovou adresu."
+msgid "Vyplň prosím zdrojovou i cílovou adresu (cíl není potřeba jen u 410 a 451)."
 msgstr ""
 
 #: includes/Modules/Redirects/views/submenu.php:34
@@ -2085,59 +2433,87 @@ msgstr ""
 msgid "Existující pravidla"
 msgstr ""
 
-#: includes/Modules/Redirects/views/submenu.php:50
-#: includes/Modules/Redirects/views/submenu.php:80
-#: includes/Modules/Redirects/views/submenu.php:109
-msgid "Zdroj"
+#: includes/Modules/Redirects/views/submenu.php:56
+msgid "U typu 410 a 451 nech prázdné — adresa vrátí stránku 404 s tímto kódem."
 msgstr ""
 
-#: includes/Modules/Redirects/views/submenu.php:54
-#: includes/Modules/Redirects/views/submenu.php:84
-#: includes/Modules/Redirects/views/submenu.php:110
-msgid "Cíl"
-msgstr ""
-
-#: includes/Modules/Redirects/views/submenu.php:61
+#: includes/Modules/Redirects/views/submenu.php:63
 msgid "301 — trvalé"
 msgstr ""
 
-#: includes/Modules/Redirects/views/submenu.php:62
+#: includes/Modules/Redirects/views/submenu.php:64
 msgid "302 — dočasné"
 msgstr ""
 
+#: includes/Modules/Redirects/views/submenu.php:65
+msgid "303 — jiná adresa (See Other)"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:66
+msgid "307 — dočasné, zachová metodu"
+msgstr ""
+
 #: includes/Modules/Redirects/views/submenu.php:67
+msgid "308 — trvalé, zachová metodu"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:68
+msgid "410 — obsah trvale odstraněn (bez cíle)"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:69
+msgid "451 — nedostupné z právních důvodů (bez cíle)"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:74
+msgid "Velikost písmen"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:78
+msgid "Rozlišovat velikost písmen"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:80
+msgid "Zapnuto: pravidlo /En zachytí jen /En, ne /en. Vypnuto: zdroj se porovnává bez ohledu na velikost písmen. Regulární výrazy jsou case sensitive, pokud nezačínají (?i)."
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:84
 msgid "Regulární výraz"
 msgstr ""
 
-#: includes/Modules/Redirects/views/submenu.php:71
+#: includes/Modules/Redirects/views/submenu.php:88
 msgid "Zdroj chápat jako regulární výraz (PCRE, bez oddělovačů)"
 msgstr ""
 
-#: includes/Modules/Redirects/views/submenu.php:77
+#: includes/Modules/Redirects/views/submenu.php:94
 msgid "Příklad — přesměrování celé přejmenované sekce"
 msgstr ""
 
-#: includes/Modules/Redirects/views/submenu.php:88
+#: includes/Modules/Redirects/views/submenu.php:105
 msgid "Přesměruje např. /novinky/nazev-clanku na /aktuality/nazev-clanku. V cíli lze použít zpětné reference na zachycené skupiny ze zdroje ($1, $2...)."
 msgstr ""
 
-#: includes/Modules/Redirects/views/submenu.php:97
+#: includes/Modules/Redirects/views/submenu.php:114
 msgid "Přidat pravidlo"
 msgstr ""
 
-#: includes/Modules/Redirects/views/submenu.php:104
+#: includes/Modules/Redirects/views/submenu.php:121
 msgid "Zatím žádná pravidla."
 msgstr ""
 
-#: includes/Modules/Redirects/views/submenu.php:112
+#: includes/Modules/Redirects/views/submenu.php:129
 msgid "Zásahy"
 msgstr ""
 
-#: includes/Modules/Redirects/views/submenu.php:126
+#: includes/Modules/Redirects/views/submenu.php:136
+msgid "rozlišuje velikost písmen"
+msgstr ""
+
+#: includes/Modules/Redirects/views/submenu.php:143
 msgid "Vyzkoušet"
 msgstr ""
 
-#: includes/Modules/Redirects/views/submenu.php:130
+#: includes/Modules/Redirects/views/submenu.php:147
 msgid "Opravdu smazat toto pravidlo?"
 msgstr ""
 
@@ -2452,10 +2828,6 @@ msgstr ""
 msgid "Export databáze"
 msgstr ""
 
-#: includes/Modules/SearchReplace/views/submenu.php:64
-msgid "Náhled"
-msgstr ""
-
 #. translators: 1: hledaný výraz, 2: nahrazovaný výraz
 #: includes/Modules/SearchReplace/views/submenu.php:70
 #, php-format
@@ -2721,4 +3093,8 @@ msgstr ""
 #: includes/Support/DatabaseImporter.php:90
 #, php-format
 msgid "Obnova se zastavila na chybě databáze: %s"
+msgstr ""
+
+#: includes/Modules/Import/ImportModule.php:120
+msgid "Není aktivní žádný plugin, ze kterého jde importovat (Yoast SEO, Rank Math, FileBird, Redirection, Simple 301 Redirects, Safe Redirect Manager)."
 msgstr ""

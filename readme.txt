@@ -4,7 +4,7 @@ Tags: duplicate, admin, productivity, seo, redirects
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.1.1
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,7 +19,7 @@ SMRK Toolkit replaces a handful of small plugins with a single one. Each module 
 * **Search & Replace** — bulk find & replace across the whole database, with a mandatory dry run before anything is written.
 * **SEO** — meta title/description, Open Graph tags and an XML sitemap; automatically stays dormant if Yoast or Rank Math is active.
 * **Admin Notices** — collects and lets you permanently dismiss nagging admin notices from other plugins.
-* **Redirects** — a simple 301/302 redirect manager.
+* **Redirects** — a simple redirect manager (301/302/303/307/308, plus 410 and 451 responses).
 * **Clean Filenames** — sanitizes uploaded file names (accents, spaces, uppercase) before they hit the Media Library.
 * **Czech Typography** — non-breaking spaces after single-letter Czech prepositions/conjunctions.
 * **Login Page** — moves the login form to a custom URL.
@@ -31,6 +31,7 @@ SMRK Toolkit replaces a handful of small plugins with a single one. Each module 
 * **Backup** — one-click database export/import.
 * **Cleanup** — clears out old post revisions, expired drafts/trash and stale transients.
 * **Cache Lite** — full-page HTML cache with automatic invalidation on content changes.
+* **Import** — one-off import from other plugins: SEO fields from Yoast SEO and Rank Math, media folders from FileBird, redirects from Redirection, Rank Math, Yoast SEO Premium, Simple 301 Redirects and Safe Redirect Manager.
 
 Every module page can be hidden from the WordPress admin menu independently (it stays reachable by direct link) and access to it can optionally be delegated to the Editor role — no permanent change to the Editor role itself, reversible at any time. The plugin is entirely free and developed by [SMRK studio](https://smrkstudio.cz).
 
@@ -64,6 +65,10 @@ Yes. On the Oprávnění (Permissions) tab of the SMRK dashboard you can grant t
 
 When the Cache Lite module is switched on, the plugin writes `advanced-cache.php` into `wp-content` (in Bedrock `web/app`). With `WP_CACHE` enabled, WordPress loads it right after `wp-config.php`, before the database and plugins, and cached pages are sent straight from disk. The plugin also enables `WP_CACHE` with one marked line in `wp-config.php` (in Bedrock `WP_CACHE=true` in `.env`, if `config/application.php` reads it from env). It never overwrites an existing `WP_CACHE` definition or an `advanced-cache.php` that belongs to another cache plugin. If something cannot be written (file permissions, read-only deploy), the Cache Lite → Configuration tab shows the remaining manual steps, including how to enable `WP_CACHE` and how to revert. Switching the module off or deactivating the plugin removes only its own advanced-cache.php and its own `WP_CACHE` line.
 
+= Can I switch from Yoast, Rank Math, FileBird or Redirection without retyping everything? =
+
+Yes. Enable the Import module and the target module (SEO, Media Folders or Redirects). SMRK → Import lists every source whose plugin is currently active, with its item count. Run a preview first (nothing is written), then the import. The source data is only read, never changed or deleted. Without an active source plugin the Import module cannot be switched on. Running an import again skips what is already there, and SEO fields already filled in SMRK are never overwritten. The same importers are available in WP-CLI: `wp smrk-import list` and `wp smrk-import run <id> [--dry-run]`.
+
 = What happens to a module's data when I switch it off? =
 
 Its data (redirects, backups, suppressed notices, logged 404s, etc.) is kept — the module simply stops running. Data is only removed when the plugin itself is uninstalled.
@@ -96,6 +101,15 @@ Bundled third-party libraries:
 3. The Cookie Consent module's frontend banner.
 
 == Changelog ==
+
+= 1.2.0 =
+* New Import module: one-off import from other plugins, read directly from the database. Only sources whose plugin is currently active are offered, and the module cannot be switched on without one. Each source shows whether its data was found and how many items it has, offers a preview (dry run) and an import, and keeps a summary of the last run (imported / skipped / errors, unsupported data). Imports run in batches and can be continued; running them again never duplicates anything. WP-CLI: `wp smrk-import list`, `wp smrk-import run <id> [--dry-run]`.
+* Import SEO from Yoast SEO and Rank Math: meta title (template variables converted to SMRK variables), meta description, noindex, Open Graph title and description, and the title separator. SEO fields already filled in SMRK are never overwritten.
+* Import media folders from FileBird (4.x tables and the older taxonomy). Nested folders become folder names with their path ("Parent / Child"); files already in an SMRK folder are not moved.
+* Import redirects from Redirection, Rank Math, Yoast SEO Premium, Simple 301 Redirects and Safe Redirect Manager, including regex, wildcards and case sensitivity. Duplicates and unsupported rules (conditions, query strings, 403/404) are skipped and listed in the summary.
+* Redirects: new response codes 303, 307, 308 and 410/451 (no target, the 404 template is returned with that status).
+* Importers verified against Rank Math 1.0.282, Yoast SEO 28.9, FileBird 6.5.9, Redirection 5.10.1, Simple 301 Redirects 2.1.2 and Safe Redirect Manager 2.3.0 (case sensitivity of Redirection and Simple 301 rules, Rank Math regex escaping, excerpt and category variables in descriptions).
+
 
 = 1.1.1 =
 * Redirects: new per-rule option "Rozlišovat velikost písmen" (case sensitive source match). Default is off, so existing rules behave as before. The table gets a new `case_sensitive` column automatically on update.

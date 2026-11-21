@@ -23,7 +23,7 @@ $prefill_source = isset( $_GET['smrk_prefill_source'] ) ? sanitize_text_field( w
 	<?php endif; ?>
 
 	<?php if ( $error ) : ?>
-		<div class="notice notice-error is-dismissible"><p><?php esc_html_e( 'Vyplň prosím zdrojovou i cílovou adresu.', 'smrk-toolkit' ); ?></p></div>
+		<div class="notice notice-error is-dismissible"><p><?php esc_html_e( 'Vyplň prosím zdrojovou i cílovou adresu (cíl není potřeba jen u 410 a 451).', 'smrk-toolkit' ); ?></p></div>
 	<?php endif; ?>
 
 	<?php Conflicts::render_notice( $module->conflicts() ); ?>
@@ -52,7 +52,9 @@ $prefill_source = isset( $_GET['smrk_prefill_source'] ) ? sanitize_text_field( w
 						</tr>
 						<tr>
 							<th scope="row"><label for="smrk_redirects_target"><?php esc_html_e( 'Cíl', 'smrk-toolkit' ); ?></label></th>
-							<td><input type="text" id="smrk_redirects_target" name="smrk_redirects_target" class="regular-text" placeholder="/nova-stranka" required></td>
+							<td><input type="text" id="smrk_redirects_target" name="smrk_redirects_target" class="regular-text" placeholder="/nova-stranka">
+								<p class="description"><?php esc_html_e( 'U typu 410 a 451 nech prázdné — adresa vrátí stránku 404 s tímto kódem.', 'smrk-toolkit' ); ?></p>
+							</td>
 						</tr>
 						<tr>
 							<th scope="row"><label for="smrk_redirects_status"><?php esc_html_e( 'Typ', 'smrk-toolkit' ); ?></label></th>
@@ -60,6 +62,11 @@ $prefill_source = isset( $_GET['smrk_prefill_source'] ) ? sanitize_text_field( w
 								<select id="smrk_redirects_status" name="smrk_redirects_status">
 									<option value="301"><?php esc_html_e( '301 — trvalé', 'smrk-toolkit' ); ?></option>
 									<option value="302"><?php esc_html_e( '302 — dočasné', 'smrk-toolkit' ); ?></option>
+									<option value="303"><?php esc_html_e( '303 — jiná adresa (See Other)', 'smrk-toolkit' ); ?></option>
+									<option value="307"><?php esc_html_e( '307 — dočasné, zachová metodu', 'smrk-toolkit' ); ?></option>
+									<option value="308"><?php esc_html_e( '308 — trvalé, zachová metodu', 'smrk-toolkit' ); ?></option>
+									<option value="410"><?php esc_html_e( '410 — obsah trvale odstraněn (bez cíle)', 'smrk-toolkit' ); ?></option>
+									<option value="451"><?php esc_html_e( '451 — nedostupné z právních důvodů (bez cíle)', 'smrk-toolkit' ); ?></option>
 								</select>
 							</td>
 						</tr>
@@ -70,7 +77,7 @@ $prefill_source = isset( $_GET['smrk_prefill_source'] ) ? sanitize_text_field( w
 									<input type="checkbox" name="smrk_redirects_case_sensitive" value="1">
 									<?php esc_html_e( 'Rozlišovat velikost písmen', 'smrk-toolkit' ); ?>
 								</label>
-								<p class="description"><?php esc_html_e( 'Zapnuto: pravidlo /En zachytí jen /En, ne /en. Vypnuto: zdroj se porovnává bez ohledu na velikost písmen. Regulární výrazy jsou vždy case sensitive.', 'smrk-toolkit' ); ?></p>
+								<p class="description"><?php esc_html_e( 'Zapnuto: pravidlo /En zachytí jen /En, ne /en. Vypnuto: zdroj se porovnává bez ohledu na velikost písmen. Regulární výrazy jsou case sensitive, pokud nezačínají (?i).', 'smrk-toolkit' ); ?></p>
 							</td>
 						</tr>
 						<tr>
@@ -127,7 +134,7 @@ $prefill_source = isset( $_GET['smrk_prefill_source'] ) ? sanitize_text_field( w
 						<?php foreach ( $rules as $rule ) : ?>
 							<tr>
 								<td><code><?php echo esc_html( $rule->source ); ?></code><?php echo $rule->is_regex ? ' <em>(regex)</em>' : ''; ?><?php echo ! empty( $rule->case_sensitive ) && ! $rule->is_regex ? ' <em>(' . esc_html__( 'rozlišuje velikost písmen', 'smrk-toolkit' ) . ')</em>' : ''; ?></td>
-								<td><code><?php echo esc_html( $rule->target ); ?></code></td>
+								<td><?php if ( '' !== $rule->target ) : ?><code><?php echo esc_html( $rule->target ); ?></code><?php else : ?>—<?php endif; ?></td>
 								<td><?php echo esc_html( $rule->status_code ); ?></td>
 								<td><?php echo esc_html( $rule->hits ); ?></td>
 								<td>

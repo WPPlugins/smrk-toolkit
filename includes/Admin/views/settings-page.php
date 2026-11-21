@@ -45,8 +45,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 					$module    = $has_class ? ModuleRegistry::instantiate( $slug ) : null;
 					$conflicts = $module ? Conflicts::has_active( $module->conflicts() ) : false;
 					$warnings  = $module ? Warnings::has_active( $module->warnings() ) : false;
+					// Zapnutý modul jde vypnout vždy, zapnout jen dostupný.
+					$blocked   = $has_class && ! $checked ? ModuleRegistry::unavailable_reason( $slug ) : '';
+					$can_turn  = $has_class && '' === $blocked;
 					?>
-					<article class="smrk-module-tile<?php echo $checked ? ' is-enabled' : ''; ?><?php echo ! $has_class ? ' is-disabled' : ''; ?>">
+					<article class="smrk-module-tile<?php echo $checked ? ' is-enabled' : ''; ?><?php echo $checked || $can_turn ? '' : ' is-disabled'; ?>">
 						<div class="smrk-module-tile__icon">
 							<span class="dashicons <?php echo esc_attr( $icon ); ?>"></span>
 						</div>
@@ -54,6 +57,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 						<div class="smrk-module-tile__body">
 							<h2 class="smrk-module-tile__title"><?php echo esc_html( $definition['label'] ); ?></h2>
 							<p class="smrk-module-tile__description"><?php echo esc_html( $definition['description'] ); ?></p>
+							<?php if ( '' !== $blocked ) : ?>
+								<p class="smrk-module-tile__unavailable"><?php echo esc_html( $blocked ); ?></p>
+							<?php endif; ?>
 
 							<div class="smrk-module-tile__meta">
 								<?php if ( $conflicts ) : ?>
@@ -97,7 +103,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 								name="smrk_modules[]"
 								value="<?php echo esc_attr( $slug ); ?>"
 								<?php checked( $checked ); ?>
-								<?php disabled( ! $has_class ); ?>
+								<?php disabled( ! $checked && ! $can_turn ); ?>
 							>
 							<span class="smrk-switch__track"><span class="smrk-switch__thumb"></span></span>
 						</label>
