@@ -561,6 +561,16 @@
       }
     }
 
+    // Odklad 2FA: label s polem pro datum se na úzkém displeji musí zalomit.
+    .smrk-2fa-grace label {
+      flex-wrap: wrap;
+      white-space: normal;
+    }
+
+    .smrk-2fa-grace .description {
+      margin: 0;
+    }
+
     .smrk-count-badge {
       display: inline-block;
       padding: 1px 8px;

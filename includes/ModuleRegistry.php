@@ -21,6 +21,7 @@ use Smrk\Modules\Reorder\ReorderModule;
 use Smrk\Modules\SearchReplace\SearchReplaceModule;
 use Smrk\Modules\Seo\SeoModule;
 use Smrk\Modules\SvgUpload\SvgUploadModule;
+use Smrk\Modules\TwoFactor\TwoFactorModule;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -94,6 +95,12 @@ class ModuleRegistry {
 				'description' => __( 'Změna adresy přihlašovací stránky.', 'smrk-toolkit' ),
 				'icon'        => 'dashicons-lock',
 				'class'       => LoginPageModule::class,
+			),
+			'two-factor'        => array(
+				'label'       => __( '2FA přihlášení', 'smrk-toolkit' ),
+				'description' => __( 'Dvoufázové přihlášení kódem z aplikace (Google Authenticator, Authy…) se záložními kódy.', 'smrk-toolkit' ),
+				'icon'        => 'dashicons-smartphone',
+				'class'       => TwoFactorModule::class,
 			),
 			'media-folders'     => array(
 				'label'       => __( 'Média adresáře', 'smrk-toolkit' ),

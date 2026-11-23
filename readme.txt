@@ -4,7 +4,7 @@ Tags: duplicate, admin, productivity, seo, redirects
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,7 @@ SMRK Toolkit replaces a handful of small plugins with a single one. Each module 
 * **Clean Filenames** — sanitizes uploaded file names (accents, spaces, uppercase) before they hit the Media Library.
 * **Czech Typography** — non-breaking spaces after single-letter Czech prepositions/conjunctions.
 * **Login Page** — moves the login form to a custom URL.
+* **Two-Factor Login (2FA)** — a one-time code from Google Authenticator, Microsoft Authenticator, Authy, 1Password or any other TOTP app after the password, with one-time recovery codes and optional enforcement per role.
 * **Media Folders** — organizes the Media Library into folders.
 * **Monitor 404** — logs 404 hits so you can turn the frequent ones into redirects.
 * **SVG Upload** — allows SVG uploads, sanitized against XSS on the way in.
@@ -52,6 +53,14 @@ No. If either plugin is detected active, SMRK's own SEO module automatically sta
 = I forgot my custom login address / I am locked out. What now? =
 
 Without deleting the plugin: add `define( 'SMRK_LOGIN_PAGE_DISABLE', true );` to wp-config.php (above the "That's all" line) — the Login Page module is switched off and wp-login.php works again. Or with WP-CLI: `wp option patch update smrk_settings modules login-page slug ''`. Remove the constant after you set a new address.
+
+= I lost my phone with the 2FA app. How do I log in? =
+
+Use one of your recovery codes in the code field instead of the app code (each works once). If you have none left, another Administrator can switch 2FA off for you in Users → your profile → Two-factor login ("Nouzově vypnout"). As a last resort add `define( 'SMRK_2FA_DISABLE', true );` to wp-config.php — the Two-Factor Login module is switched off and the password alone is enough. Remove the constant once you are back in.
+
+= How are the 2FA secrets stored? =
+
+The TOTP secret is encrypted in the database (libsodium secretbox) with a key derived from the salts in wp-config.php, or from the constant `SMRK_2FA_KEY` if you define it. Recovery codes are stored only as password hashes. The QR code is drawn in your browser — the secret is never sent to any outside service. If the salts change, log in with a recovery code and pair the app again. Application passwords (REST API, XML-RPC) are not subject to 2FA; the regular account password of a user with 2FA is refused there.
 
 = Is it safe to run Search & Replace across the whole database? =
 
@@ -91,6 +100,7 @@ The JavaScript/CSS bundles in `assets/dist/` are built with [Vite](https://vitej
 
 Bundled third-party libraries:
 
+* [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) 2.0.4 by Kazuhiko Arase (MIT license), bundled from npm into the Two-Factor Login profile script to draw the pairing QR code locally.
 * [vanilla-cookieconsent](https://github.com/orestbida/cookieconsent) 3.1.0 by Orest Bida (MIT license), bundled into the Cookie Consent frontend script from npm.
 * [enshrined/svg-sanitize](https://github.com/darylldoyle/svg-sanitizer) 1.0.0 (GPL-2.0-or-later), in `vendor/`, used by the SVG Upload module.
 
@@ -101,6 +111,15 @@ Bundled third-party libraries:
 3. The Cookie Consent module's frontend banner.
 
 == Changelog ==
+
+= 1.3.0 =
+* New Two-Factor Login (2FA) module: after the password, users with 2FA enter a 6-digit code from Google Authenticator, Microsoft Authenticator, Authy, 1Password or any other TOTP app (RFC 6238). Works with every login that goes through wp_signon() (wp-login.php, WooCommerce) and with the Login Page module.
+* Pairing in the user profile: QR code drawn locally in the browser plus the key for manual entry, confirmed by a code from the app. Users can pair a new key, generate new recovery codes or switch 2FA off.
+* Ten one-time recovery codes (stored hashed), shown only once after they are generated.
+* Module settings: enforce 2FA for selected roles (users without it can only open their profile until they pair an app) and the allowed clock drift (0, ±30 s or ±60 s).
+* Optional grace period for the enforcement: until a chosen date users can skip the 2FA setup after each login, and users who already have 2FA can skip the code at login. After that date 2FA is required.
+* Secrets encrypted in the database (libsodium, key from the wp-config.php salts or the SMRK_2FA_KEY constant). A code cannot be used twice; after 3 wrong codes the password must be entered again, after 5 the code entry is locked for 15 minutes.
+* Administrators can switch 2FA off for another user and lift the lock in that user's profile; emergency constant SMRK_2FA_DISABLE. New 2FA column in the Users list. Application passwords (REST API, XML-RPC) are not subject to 2FA.
 
 = 1.2.0 =
 * New Import module: one-off import from other plugins, read directly from the database. Only sources whose plugin is currently active are offered, and the module cannot be switched on without one. Each source shows whether its data was found and how many items it has, offers a preview (dry run) and an import, and keeps a summary of the last run (imported / skipped / errors, unsupported data). Imports run in batches and can be continued; running them again never duplicates anything. WP-CLI: `wp smrk-import list`, `wp smrk-import run <id> [--dry-run]`.

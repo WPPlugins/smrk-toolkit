@@ -16,6 +16,7 @@ export default defineConfig({
         'cookie-consent-admin': 'resources/js/cookie-consent-admin.js',
         'breadcrumbs-admin': 'resources/js/breadcrumbs-admin.js',
         'media-folders': 'resources/js/media-folders.js',
+        'two-factor-profile': 'resources/js/two-factor-profile.js',
       },
     },
   },

@@ -1,11 +1,11 @@
 {
   "resources/js/admin.js": {
-    "file": "assets/admin-AfgHz35w.js",
+    "file": "assets/admin-BHLELFXR.js",
     "name": "admin",
     "src": "resources/js/admin.js",
     "isEntry": true,
     "css": [
-      "assets/admin-E3x7J1H_.css"
+      "assets/admin-Dkc2lr2J.css"
     ]
   },
   "resources/js/breadcrumbs-admin.js": {
@@ -78,6 +78,15 @@
     "isEntry": true,
     "css": [
       "assets/seo-settings-DeS_ZBTk.css"
+    ]
+  },
+  "resources/js/two-factor-profile.js": {
+    "file": "assets/two-factor-profile-7ewv9xdy.js",
+    "name": "two-factor-profile",
+    "src": "resources/js/two-factor-profile.js",
+    "isEntry": true,
+    "css": [
+      "assets/two-factor-profile-Bf49vraL.css"
     ]
   }
 }
