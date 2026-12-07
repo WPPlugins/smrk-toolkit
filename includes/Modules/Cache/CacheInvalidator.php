@@ -24,6 +24,17 @@ class CacheInvalidator {
 
 	private CacheModule $cache;
 
+	/**
+	 * URL čekající na purge — sloučí se a smažou jednou na konci requestu
+	 * (duplikace/hromadné akce jinak spouštěly sken celého cache adresáře
+	 * opakovaně, viz #329).
+	 *
+	 * @var array<string,string>
+	 */
+	private array $pending_urls = array();
+
+	private bool $shutdown_registered = false;
+
 	public function __construct( CacheModule $cache ) {
 		$this->cache = $cache;
 	}
@@ -135,8 +146,35 @@ class CacheInvalidator {
 	 * @param string|false $url
 	 */
 	private function purge_url_if_set( $url ): void {
-		if ( is_string( $url ) && '' !== $url ) {
-			$this->cache->purge_url( $url );
+		if ( ! is_string( $url ) || '' === $url ) {
+			return;
 		}
+
+		$this->pending_urls[ $url ] = $url;
+
+		if ( ! $this->shutdown_registered ) {
+			$this->shutdown_registered = true;
+			add_action( 'shutdown', array( $this, 'flush_pending' ), 0 );
+		}
+	}
+
+	public function flush_pending(): void {
+		if ( ! $this->pending_urls ) {
+			return;
+		}
+
+		$urls               = array_values( $this->pending_urls );
+		$this->pending_urls = array();
+
+		// Odpověď už mohla odejít; neprodlužuj ji čekáním na úklid a nenech ho spadnout na limitu.
+		if ( function_exists( 'fastcgi_finish_request' ) && ! wp_doing_cron() ) {
+			fastcgi_finish_request();
+		}
+
+		if ( function_exists( 'set_time_limit' ) ) {
+			@set_time_limit( 300 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged,Squiz.PHP.DiscouragedFunctions.Discouraged
+		}
+
+		$this->cache->purge_urls( $urls );
 	}
 }

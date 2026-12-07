@@ -142,18 +142,46 @@ class CacheStorage {
 	}
 
 	public function purge_url( string $url ): void {
-		$this->delete_by_key( $this->key_for_url( $url ) );
+		$this->purge_urls( array( $url ) );
+	}
 
-		// Query-string varianty stejné cesty (např. ?utm_source=...) mají
-		// jiný hash, ale stejnou uloženou "path" v metadatech — dohledej
-		// a smaž i je, ať purge jedné URL neopomene odvozené kopie.
-		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+	/**
+	 * Smaže cache pro víc URL najednou. Přesné klíče se mažou přímo, query-string
+	 * varianty (např. ?utm_source=...) mají jiný hash, ale stejnou uloženou "path"
+	 * v metadatech — ty se dohledají JEDNÍM průchodem adresáře pro všechny URL
+	 * (dřív se procházel celý adresář zvlášť pro každou URL, na velkém webu
+	 * to přes timeout, viz #329). Soubor se dekóduje jen tehdy, když jeho
+	 * surový obsah path obsahuje.
+	 *
+	 * @param array<int,string> $urls
+	 */
+	public function purge_urls( array $urls ): void {
+		$needles = array();
 
-		foreach ( $this->meta_files() as $meta_file ) {
-			$meta = json_decode( (string) file_get_contents( $meta_file ), true );
+		foreach ( array_unique( $urls ) as $url ) {
+			$this->delete_by_key( $this->key_for_url( $url ) );
 
-			if ( is_array( $meta ) && ( $meta['path'] ?? null ) === $path ) {
-				$this->delete_by_key( basename( $meta_file, '.json' ) );
+			$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+
+			$needles[ $path ] = '"path":' . wp_json_encode( $path ); // stejný zápis jako v set().
+		}
+
+		if ( $needles ) {
+			foreach ( $this->meta_files() as $meta_file ) {
+				$raw = (string) file_get_contents( $meta_file ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+
+				foreach ( $needles as $path => $needle ) {
+					if ( false === strpos( $raw, $needle ) ) {
+						continue;
+					}
+
+					$meta = json_decode( $raw, true );
+
+					if ( is_array( $meta ) && ( $meta['path'] ?? null ) === (string) $path ) {
+						$this->delete_by_key( basename( $meta_file, '.json' ) );
+						break;
+					}
+				}
 			}
 		}
 

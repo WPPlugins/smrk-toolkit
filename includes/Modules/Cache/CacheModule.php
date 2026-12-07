@@ -389,6 +389,13 @@ class CacheModule extends AbstractModule {
 		$this->storage->purge_url( $url );
 	}
 
+	/**
+	 * @param array<int,string> $urls
+	 */
+	public function purge_urls( array $urls ): void {
+		$this->storage->purge_urls( $urls );
+	}
+
 	public function start_preload(): int {
 		return $this->preloader->start();
 	}

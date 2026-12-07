@@ -4,7 +4,7 @@ Tags: duplicate, admin, productivity, seo, redirects
 Requires at least: 6.9
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,9 @@ Bundled third-party libraries:
 3. The Cookie Consent module's frontend banner.
 
 == Changelog ==
+
+= 1.3.1 =
+* Fix: Cache Lite no longer hits the PHP time limit when saving or duplicating a post on sites with a large page cache. URLs to purge are merged and the cache directory is scanned once, after the response is sent.
 
 = 1.3.0 =
 * New Two-Factor Login (2FA) module: after the password, users with 2FA enter a 6-digit code from Google Authenticator, Microsoft Authenticator, Authy, 1Password or any other TOTP app (RFC 6238). Works with every login that goes through wp_signon() (wp-login.php, WooCommerce) and with the Login Page module.
