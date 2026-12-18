@@ -37,6 +37,10 @@ document.querySelectorAll( '.smrk-tab-bar[data-tab-group]' ).forEach( function (
 	var buttons = bar.querySelectorAll( '.smrk-tab[data-tab]' );
 	var panels  = document.querySelectorAll( '.smrk-tab-panel[data-tab-group="' + group + '"]' );
 
+	// Volitelně <input type="hidden" data-smrk-active-tab="x"> — odešle aktivní záložku,
+	// server po uložení přesměruje s #x-<tab> a stejná záložka se znovu otevře.
+	var activeInputs = document.querySelectorAll( 'input[data-smrk-active-tab="' + group + '"]' );
+
 	buttons.forEach( function ( btn ) {
 		btn.addEventListener( 'click', function () {
 			var tab = btn.getAttribute( 'data-tab' );
@@ -48,8 +52,20 @@ document.querySelectorAll( '.smrk-tab-bar[data-tab-group]' ).forEach( function (
 			panels.forEach( function ( panel ) {
 				panel.hidden = panel.getAttribute( 'data-tab' ) !== tab;
 			} );
+
+			activeInputs.forEach( function ( input ) {
+				input.value = group + '-' + tab;
+			} );
 		} );
 	} );
+
+	if ( window.location.hash.indexOf( '#' + group + '-' ) === 0 ) {
+		var initial = bar.querySelector( '.smrk-tab[data-tab="' + CSS.escape( window.location.hash.slice( group.length + 2 ) ) + '"]' );
+
+		if ( initial ) {
+			initial.click();
+		}
+	}
 } );
 
 // Potvrzení před nevratnou akcí (smazání, obnova zálohy…) — odkaz/tlačítko

@@ -581,6 +581,262 @@
       font-weight: 600;
       white-space: nowrap;
     }
+
+    // Zabezpečení — přepínače s popisem pod názvem a řádky s číselnými poli uprostřed věty.
+    .smrk-sec-options label,
+    .smrk-sec-inline label {
+      white-space: normal;
+    }
+
+    .smrk-sec-options label {
+      align-items: flex-start;
+
+      input[type="checkbox"] {
+        top: 2px;
+        flex: 0 0 auto;
+      }
+
+      .description {
+        display: block;
+        margin-top: 2px;
+      }
+    }
+
+    .smrk-sec-options label + label {
+      margin-top: 6px;
+    }
+
+    .smrk-sec-inline label {
+      flex-wrap: wrap;
+      gap: 6px;
+      line-height: 2;
+    }
+
+    .smrk-sec-inline .description {
+      margin: 0;
+    }
+  }
+
+  .smrk-security {
+    > .smrk-tab-panel,
+    > form > .smrk-tab-panel {
+      max-width: 860px;
+    }
+
+    > .smrk-tab-panel[data-tab="log"] {
+      max-width: none;
+    }
+
+    .smrk-tab-panel > h2:first-child {
+      margin-top: 0;
+    }
+  }
+
+  // Přehled Zabezpečení — dlaždice statistik a kontroly webu s ikonami.
+  .smrk-sec-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .smrk-sec-stat {
+    --smrk-sec-tone: #50575e;
+    --smrk-sec-tone-bg: #f0f0f1;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-radius: 8px;
+    padding: 16px 18px;
+
+    &--red {
+      --smrk-sec-tone: #d63638;
+      --smrk-sec-tone-bg: #fcf0f1;
+    }
+
+    &--orange {
+      --smrk-sec-tone: #b26200;
+      --smrk-sec-tone-bg: #fcf9e8;
+    }
+
+    &--blue {
+      --smrk-sec-tone: #2271b1;
+      --smrk-sec-tone-bg: #f0f6fc;
+    }
+  }
+
+  // Na mobilu dvě dlaždice vedle sebe, ikona nad číslem.
+  @media (max-width: 600px) {
+    .smrk-sec-stats {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .smrk-sec-stat {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+    }
+  }
+
+  .smrk-sec-stat__icon,
+  .smrk-sec-check__icon {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  .smrk-sec-stat__icon {
+    width: 44px;
+    height: 44px;
+    font-size: 24px;
+    color: var(--smrk-sec-tone);
+    background: var(--smrk-sec-tone-bg);
+  }
+
+  .smrk-sec-stat__body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .smrk-sec-stat__value {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #1d2327;
+  }
+
+  .smrk-sec-stat__label {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #646970;
+  }
+
+  .smrk-sec-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin: 0 0 12px;
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  .smrk-sec-score {
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a7a34;
+    background: #edfaef;
+
+    &.is-bad {
+      color: #8a4d00;
+      background: #fcf9e8;
+    }
+  }
+
+  .smrk-sec-checks {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 12px;
+    margin: 0 0 28px;
+  }
+
+  .smrk-sec-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 0;
+    padding: 14px 16px;
+    background: #fff;
+    border: 1px solid #dcdcde;
+    border-top: 3px solid #00a32a;
+    border-radius: 8px;
+    font-size: 13px;
+
+    &.is-bad {
+      border-top-color: #dba617;
+    }
+
+    &.is-bad .smrk-sec-check__icon {
+      color: #8a4d00;
+      background: #fcf9e8;
+    }
+
+    &.is-bad .smrk-sec-check__status {
+      color: #8a4d00;
+    }
+  }
+
+  .smrk-sec-check__icon {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    color: #1a7a34;
+    background: #edfaef;
+  }
+
+  .smrk-sec-check__body {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    line-height: 1.4;
+  }
+
+  .smrk-sec-check__status {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #1a7a34;
+
+    .dashicons {
+      width: 16px;
+      height: 16px;
+      font-size: 16px;
+    }
+  }
+
+  .smrk-sec-check__hint {
+    color: #646970;
+  }
+
+  .smrk-sec-filter {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .smrk-sec-actions,
+  .smrk-sec-nowrap {
+    white-space: nowrap;
+  }
+
+  .smrk-sec-uri code,
+  .smrk-sec-detail {
+    word-break: break-all;
+  }
+
+  // Tabulky na mobilu posouvat vodorovně, ať nerozšiřují celou stránku.
+  .smrk-sec-table-wrap {
+    overflow-x: auto;
+  }
+
+  .smrk-sec-table-wrap + .description {
+    margin: 12px 0;
   }
 
   // Stejný tvar jako .button.button-small, jen v červené — pro destruktivní

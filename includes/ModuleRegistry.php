@@ -19,6 +19,7 @@ use Smrk\Modules\Monitor404\Monitor404Module;
 use Smrk\Modules\Redirects\RedirectsModule;
 use Smrk\Modules\Reorder\ReorderModule;
 use Smrk\Modules\SearchReplace\SearchReplaceModule;
+use Smrk\Modules\Security\SecurityModule;
 use Smrk\Modules\Seo\SeoModule;
 use Smrk\Modules\SvgUpload\SvgUploadModule;
 use Smrk\Modules\TwoFactor\TwoFactorModule;
@@ -101,6 +102,12 @@ class ModuleRegistry {
 				'description' => __( 'Dvoufázové přihlášení kódem z aplikace (Google Authenticator, Authy…) se záložními kódy.', 'smrk-toolkit' ),
 				'icon'        => 'dashicons-smartphone',
 				'class'       => TwoFactorModule::class,
+			),
+			'security'          => array(
+				'label'       => __( 'Zabezpečení', 'smrk-toolkit' ),
+				'description' => __( 'Firewall proti běžným útokům, ochrana přihlášení proti hádání hesel, blokace IP adres, zpevnění WordPressu a log událostí.', 'smrk-toolkit' ),
+				'icon'        => 'dashicons-shield-alt',
+				'class'       => SecurityModule::class,
 			),
 			'media-folders'     => array(
 				'label'       => __( 'Média adresáře', 'smrk-toolkit' ),

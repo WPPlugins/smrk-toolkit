@@ -2,9 +2,9 @@
 Contributors: smrk, hexcross
 Tags: duplicate, admin, productivity, seo, redirects
 Requires at least: 6.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.3.1
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,7 @@ SMRK Toolkit replaces a handful of small plugins with a single one. Each module 
 * **Czech Typography** — non-breaking spaces after single-letter Czech prepositions/conjunctions.
 * **Login Page** — moves the login form to a custom URL.
 * **Two-Factor Login (2FA)** — a one-time code from Google Authenticator, Microsoft Authenticator, Authy, 1Password or any other TOTP app after the password, with one-time recovery codes and optional enforcement per role.
+* **Security** — a lightweight application firewall (SQL injection, XSS, path traversal, PHP code injection, probes for .env/.git/backups, known vulnerability scanners) with a log-only mode and automatic temporary bans, brute-force login protection, permanent IP block/allow lists with CIDR ranges, WordPress hardening (XML-RPC, user enumeration, version, file editor, security headers), an event log and a quick site audit. No external service.
 * **Media Folders** — organizes the Media Library into folders.
 * **Monitor 404** — logs 404 hits so you can turn the frequent ones into redirects.
 * **SVG Upload** — allows SVG uploads, sanitized against XSS on the way in.
@@ -61,6 +62,14 @@ Use one of your recovery codes in the code field instead of the app code (each w
 = How are the 2FA secrets stored? =
 
 The TOTP secret is encrypted in the database (libsodium secretbox) with a key derived from the salts in wp-config.php, or from the constant `SMRK_2FA_KEY` if you define it. Recovery codes are stored only as password hashes. The QR code is drawn in your browser — the secret is never sent to any outside service. If the salts change, log in with a recovery code and pair the app again. Application passwords (REST API, XML-RPC) are not subject to 2FA; the regular account password of a user with 2FA is refused there.
+
+= The Security module blocked me / my office. What now? =
+
+A logged-in Administrator is never blocked by the firewall or the IP lists, and your own IP address cannot be added to the block list. If you are locked out of the login, wait until the temporary ban ends, or add `define( 'SMRK_SECURITY_DISABLE', true );` to wp-config.php — the Security module is switched off until you remove the constant. Then unblock the address in SMRK → Security → Overview and add your office IP to the always-allowed list. If the site is behind Cloudflare or another proxy, set the IP source on the IP addresses tab, otherwise every visitor shares the proxy's address.
+
+= Does the Security module replace Wordfence? =
+
+It covers the everyday part: request filtering, login brute-force protection, IP blocking, hardening and an event log, all inside WordPress without any external service. It does not scan files for malware and it runs when WordPress loads (not from auto_prepend_file), so pages served by Cache Lite straight from disk are not inspected.
 
 = Is it safe to run Search & Replace across the whole database? =
 
@@ -111,6 +120,14 @@ Bundled third-party libraries:
 3. The Cookie Consent module's frontend banner.
 
 == Changelog ==
+
+= 1.4.0 =
+* New Security module: an application firewall checks the URL, GET/POST parameters and User-Agent of every request for SQL injection, XSS, path traversal, PHP code injection, php:// and similar wrappers, probes for sensitive files (.env, .git, SQL dumps, backups, debug.log) and known vulnerability scanners. Block or log-only mode, each rule can be switched off, logged-in editors are skipped by default.
+* Automatic temporary ban of an IP address after repeated firewall hits (default 5 in 10 minutes, 60 minutes).
+* Login protection for wp-login.php, WooCommerce, XML-RPC and REST API passwords: after 5 failed attempts in 15 minutes the IP cannot log in for 60 minutes, optionally an instant ban for non-existent usernames, and one generic error message that does not reveal which accounts exist.
+* Permanent IP block list and always-allowed list (single addresses or CIDR ranges, IPv4 and IPv6), IP source selectable for sites behind Cloudflare or a proxy. A logged-in Administrator is never blocked and cannot block their own address.
+* Hardening options: disable XML-RPC, hide usernames (?author=, REST /wp/v2/users, author sitemap, oEmbed), hide the WordPress version, disable the theme/plugin file editor, security headers (nosniff, X-Frame-Options, Referrer-Policy).
+* Overview with 7-day statistics shown as icon tiles, current bans (unblock or block permanently), a quick audit of the site settings (icon tiles, items that need attention first) and an event log with filters (kept for 30 days). Emergency constant SMRK_SECURITY_DISABLE.
 
 = 1.3.1 =
 * Fix: Cache Lite no longer hits the PHP time limit when saving or duplicating a post on sites with a large page cache. URLs to purge are merged and the cache directory is scanned once, after the response is sent.

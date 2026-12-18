@@ -20,6 +20,12 @@ foreach ( \Smrk\Modules\TwoFactor\UserTwoFactor::META_KEYS as $smrk_2fa_meta_key
 	delete_metadata( 'user', 0, $smrk_2fa_meta_key, '', true );
 }
 
+// Zabezpečení — log událostí a dočasné blokace IP.
+global $wpdb;
+$wpdb->query( 'DROP TABLE IF EXISTS ' . $wpdb->prefix . 'smrk_security_log' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange
+delete_option( 'smrk_security_lockouts' );
+wp_clear_scheduled_hook( 'smrk_security_prune' );
+
 // Drop-in včasné cache a jeho konfigurace (deaktivace je už měla smazat) — advanced-cache.php
 // jen se značkou SMRK, cizí soubor jiného cache pluginu zůstává.
 $smrk_dropin = WP_CONTENT_DIR . '/advanced-cache.php';
